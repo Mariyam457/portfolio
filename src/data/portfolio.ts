@@ -2,8 +2,8 @@
  * ============================================================================
  * CENTRAL PORTFOLIO DATA — SINGLE SOURCE OF TRUTH
  * ============================================================================
- * Swap in your own name, links, bio, skills, experience, testimonials, and
- * projects in ~2 minutes right here. Every page, navigation menu, card,
+ * Edit your name, location, email, bio, projects, experience, testimonials,
+ * and social links right here in ~2 minutes. Every page, curtain menu, card,
  * marquee, and static case-study route reads directly from this file.
  * ============================================================================
  */
@@ -38,6 +38,7 @@ export interface Project {
   category: ProjectCategory;
   summary: string;
   artworkVariant: ArtworkVariant;
+  imagePath?: string;
   artworkCaption: string;
   techStack: string[];
   overview: string;
@@ -91,129 +92,140 @@ export interface SocialLink {
 
 export const PORTFOLIO_DATA = {
   // --------------------------------------------------------------------------
-  // 1. PERSONAL IDENTITY & HEADER / FOOTER DETAILS
-  //    Replace all values below with your own details.
+  // 1. PERSONAL IDENTITY & EDITORIAL HEADLINES (REPLACE WITH YOUR DETAILS)
   // --------------------------------------------------------------------------
   profile: {
-    // Full name used in page titles, bio, and footer copyright
-    fullName: "Elena Vance",
-    // Short signature wordmark centered inside the fixed top navigation bar
-    wordmark: "Elena Vance",
-    // Giant edge-to-edge inverted display masthead on the Home page
-    // (Single surname or short 1-2 words looks most authentic in print style)
-    mastheadTitle: "VANCE",
-    // City & country displayed on the left of the fixed top navigation bar
-    location: "AMSTERDAM, NL",
-    // IANA timezone used for the live clock in the Curtain Navigation footer
+    fullName: "Clara Laurent",
+    wordmark: "The Paper Portfolio",
+    // 7-letter masthead fills the full-bleed inverted nameplate just like MIRANDA
+    mastheadTitle: "LAURENT",
+    location: "Amsterdam, NL",
     timeZone: "Europe/Amsterdam",
-    // Contact email used in About page, Copy Email action, and Marquee CTA
-    email: "hello@elenavance.dev",
-    // Availability indicator shown on About & Contact page
-    availabilityLabel: "AVAILABLE FOR SELECT ROLES & COLLABORATIONS — Q2 2026",
-    // Primary headline & SEO metadata
-    headline: "Interactive Developer & AI Product Engineer",
+    email: "hello@claralaurent.dev",
+    availabilityLabel: "AVAILABLE FOR SELECT ROLES & COLLABORATIONS — 2026",
+    headline: "Interactive Developer, AI Engineer & Digital Art Director",
     siteDescription:
-      "Editorial paper portfolio showcasing software engineering, AI systems, full-stack applications, and tactile web interactions.",
-    // Stacked headline in Section 3 (Left Column)
+      "Editorial broadsheet paper portfolio showcasing creative software engineering, AI systems, full-stack architecture, and motion craft.",
+
+    // Section 3 (Left 35% Column)
     aboutHeadlineTop: "INTERACTIVE",
-    aboutHeadlineBottom: "DEVELOPER!",
-    // Drop-cap intro paragraph in Section 3 (Left Column)
+    aboutHeadlineBottom: "ARTIST!",
+    portraitImage: "/images/portrait-tall.jpg",
     aboutDropCap:
-      "I engineer expressive, high-precision digital products at the intersection of applied machine learning, full-stack architecture, and editorial web craft. Every interface is treated like printed matter—structured with clear hierarchy, tactile motion, and relentless attention to latency.",
-    // Massive multi-line condensed statement in Section 3 (Right Column)
+      "As a multidisciplinary engineer and interactive designer, I'm passionate about creating iconic digital experiences through motion, typography, and creative coding for ambitious teams and studios around the world.",
+
+    // Section 3 (Right 65% Column)
+    heroStudioImage: "/images/hero-studio.jpg",
     manifestoLines: [
-      "CREATIVE ENGINEER",
-      "INTERACTIVE UI",
-      "FULL-STACK BUILDER",
-      "BASED IN AMSTERDAM",
+      "DIGITAL ART DIRECTOR",
+      "INTERACTIVE DESIGNER",
+      "CREATIVE DEVELOPER",
+      "BASED IN AMSTERDAM, NL.",
     ],
-    // Giant wordmark in Section 4 (Left 70% beside circular "ALL WORK" stamp)
-    sectionWordmark: "CRAFT",
-    // Extended bio & philosophy for the /about page
+
+    // Section 4 (76% Giant Inverted Block + 24% Circular Ink Stamp)
+    sectionWordmark: "WEBSITE",
+    stampCircularText: "THE PAPER PORTFOLIO • ARCHIVAL EDITION • 2026 • ",
+
+    // Section 5 (Right 35% Column — Think, Create / Deliver + All Work Oval)
+    processHeadlineTop: "THINK, CREATE",
+    processHeadlineBottom: "DELIVER",
+    processDropCap:
+      "A strong project is created by deep collaboration. I design, develop, and deliver websites and intelligent products that drive real outcomes and win industry recognition.",
+    processParagraphTwo:
+      "Like an artisan, I like to start from raw matter and give life to an iconic product that makes your brand stand out, starting from a clear technical and visual strategy that guides vision to reality.",
+    panoramicImage: "/images/brutalist-courtyard.jpg",
+
+    // Extended Biography for /about page
     extendedBio: [
-      "With over six years designing and shipping production software, my work bridges systems engineering and visual restraint. Rather than treating AI pipelines and frontend motion as separate worlds, I build unified product experiences where model intelligence feels immediate, legible, and calm.",
-      "Across startups and research studios, I have architected real-time inference workspaces, Next.js design systems, and WebGL-assisted data storytelling tools—always prioritizing accessibility, clean TypeScript foundations, and enduring craftsmanship.",
+      "With over six years designing and shipping production software, my work bridges systems engineering and visual restraint. Rather than treating AI pipelines and frontend motion as separate worlds, I build unified digital experiences where intelligence feels immediate, tactile, and calm.",
+      "Across product studios and technology teams, I have architected real-time inference workspaces, Next.js design systems, and motion-driven web flagships—always prioritizing clean TypeScript foundations, accessibility, and enduring craft.",
     ],
     resumeUrl: "#resume-placeholder",
   },
 
   // --------------------------------------------------------------------------
-  // 2. SOCIAL & EXTERNAL LINKS (used in CurtainMenu & Footer)
+  // 2. SOCIAL LINKS (Curtain Menu & Single-Row Footer)
   // --------------------------------------------------------------------------
   socials: [
+    { label: "TWITTER", href: "https://x.com/your-username" },
+    { label: "INSTAGRAM", href: "https://instagram.com/your-username" },
+    { label: "DRIBBBLE", href: "https://dribbble.com/your-username" },
     { label: "GITHUB", href: "https://github.com/your-username" },
-    { label: "LINKEDIN", href: "https://linkedin.com/in/your-username" },
-    { label: "X / TWITTER", href: "https://x.com/your-username" },
-    { label: "READ.CV", href: "https://read.cv/your-username" },
   ] satisfies SocialLink[],
 
   // --------------------------------------------------------------------------
-  // 3. SECTION 5: 4-COLUMN PRINT LEDGER (KEY NUMBERS / ACCOLADES)
+  // 3. SECTION 6: 4-COLUMN AWARDS / MILESTONES SCOREBOARD STRIP
   // --------------------------------------------------------------------------
   ledgerStats: [
-    { numeral: "06", topLabel: "YEARS OF", bottomLabel: "ENGINEERING" },
-    { numeral: "18", topLabel: "SHIPPED", bottomLabel: "PRODUCTS" },
-    { numeral: "04", topLabel: "DESIGN", bottomLabel: "SYSTEMS" },
-    { numeral: "99", topLabel: "LIGHTHOUSE", bottomLabel: "PERFORMANCE" },
+    { numeral: "9", topLabel: "SITE OF THE DAY", bottomLabel: "AWARDS" },
+    { numeral: "1", topLabel: "SITE OF THE MONTH", bottomLabel: "WINNERS" },
+    { numeral: "6", topLabel: "FWA OF THE DAY", bottomLabel: "AWARDS" },
+    { numeral: "8", topLabel: "ACCLAIMED", bottomLabel: "MENTIONS" },
   ] satisfies LedgerStat[],
 
   // --------------------------------------------------------------------------
-  // 4. SECTION 6: ASYMMETRIC MAGAZINE COLLAGE COPY
+  // 4. SECTION 7: "THE PIXEL PERFECT ARTISAN" POSTER COLLAGE
   // --------------------------------------------------------------------------
   collageSection: {
-    leftDropCap:
-      "Great software carries the quiet authority of good typography. Beneath every smooth micro-interaction lies disciplined state management, deterministic layout rhythm, and careful performance budgeting—so delight never comes at the cost of clarity or speed.",
-    rightHeadingTop: "SYSTEMS",
-    rightHeadingBottom: "IN PRINT",
-    pullQuote:
-      "“Digital craft should feel as deliberate as ink pressed onto archival paper—structured, tactile, and impossible to ignore.”",
-    captionCode: "FIG. 04 — EDITORIAL ARCHITECTURE & MOTION STUDY",
+    wordOne: "THE",
+    wordTwo: "PIXEL",
+    wordThree: "PERFECT",
+    wordFour: "ARTISAN",
+    topLeftImage: "/images/project-1.jpg",
+    topRightImage: "/images/project-4.jpg",
+    trophyImage: "/images/project-3.jpg",
+    creditsTop:
+      "Over the past 6+ years, I've teamed up with high-profile clients and engineering partners globally, earning mentions & recognition from digital platforms like The FWA,",
+    creditsHighlight: "AWWWARDS",
+    creditsBottom:
+      "Communication Arts, Site Inspire, Behance, Codrops and many others.",
   },
 
   // --------------------------------------------------------------------------
-  // 5. SECTION 7: INTERACTIVE EXPANDABLE STACKED CARDS (ENDORSEMENTS)
+  // 5. SECTION 8: 4 OVERLAPPING DASHED-BORDER ENDORSEMENT CARDS
   // --------------------------------------------------------------------------
   endorsements: [
     {
       id: "card-1",
       issueNumber: "NO. 01",
       quote:
-        "Elena brings rare dual fluency: she can fine-tune a retrieval pipeline in the morning and ship an Awwwards-grade React interaction before evening standup.",
-      author: "MARCUS HENDRIKS",
-      role: "VP of Engineering",
-      company: "VERIDIAN LABS",
+        "Blurring the line between design & dev, Clara has an uncanny eye for detail and relentless execution in everything she ships.",
+      author: "SAM DAY",
+      role: "Creative Director & Designer",
+      company: "STUDIO DAY",
     },
     {
       id: "card-2",
       issueNumber: "NO. 02",
       quote:
-        "Her obsession with editorial hierarchy, edge-case polish, and zero-jank motion elevated our entire flagship product launch from good to unforgettable.",
-      author: "SOPHIE LAURENT",
-      role: "Head of Design",
+        "Clara's eye for typography, motion physics, and architectural polish turned our flagship launch into an unforgettable digital artifact.",
+      author: "SOPHIE VERRES",
+      role: "Art Director",
       company: "ATELIER NORD",
     },
     {
       id: "card-3",
       issueNumber: "NO. 03",
       quote:
-        "Rarely do you find a full-stack engineer who thinks so deeply about typographic cadence, accessibility, and latency budgets at the exact same time.",
-      author: "DAVID CHEN",
-      role: "Staff Product Architect",
-      company: "KINETIC AI",
+        "High-craft creative engineering from first prototype to production build. Working together elevated our entire product standard.",
+      author: "BRUNO ARIZIO",
+      role: "Creative Director",
+      company: "STUDIO BA",
     },
     {
       id: "card-4",
       issueNumber: "NO. 04",
       quote:
-        "Working alongside Elena transformed how our design and ML teams collaborate. Complex model outputs became intuitive, calm interfaces overnight.",
-      author: "HANNAH KOWALSKI",
-      role: "Founder & CTO",
-      company: "FOLIO SYSTEMS",
+        "A very promising creative engineer and interactive developer with natural taste for tactile motion, clean code, and editorial rhythm.",
+      author: "ELENA KOWALSKI",
+      role: "VP of Product",
+      company: "VERIDIAN LABS",
     },
   ] satisfies EndorsementCard[],
 
   // --------------------------------------------------------------------------
-  // 6. SECTION 8: INFINITE MARQUEE CALL TO ACTION
+  // 6. INFINITE MARQUEE CALL TO ACTION
   // --------------------------------------------------------------------------
   marquee: {
     prefixText: "Let's create something together",
@@ -221,165 +233,170 @@ export const PORTFOLIO_DATA = {
   },
 
   // --------------------------------------------------------------------------
-  // 7. PROJECTS ARCHIVE (6 PROJECTS -> HOME TOP 2, BOTTOM 2, /work ALL 6)
-  //    Edit or add items here; slugs generate /work/[slug] automatically!
+  // 7. PROJECTS ARCHIVE (6 PROJECTS -> HOME STRIPS, /work, & /work/[slug])
   // --------------------------------------------------------------------------
   projects: [
     {
-      slug: "synapse-canvas",
-      title: "SYNAPSE CANVAS",
-      shortTitle: "SYNAPSE CANVAS",
+      slug: "avro-ko",
+      title: "AVRO | KO",
+      shortTitle: "AVRO | KO",
       isNew: true,
       year: "2026",
-      role: "Lead AI & Frontend Engineer",
-      client: "Veridian AI",
-      category: "AI & ML",
+      role: "Lead Creative Developer",
+      client: "AvroKO Hospitality",
+      category: "3D & MOTION",
       summary:
-        "Spatial multi-agent research workspace turning fragmented LLM prompts into structured visual citations and branching notebooks.",
+        "AvroKO is an award-winning global design firm, established itself as a global leader in interior architecture for hospitality, restaurant and bars.",
       artworkVariant: "neural-lattice",
-      artworkCaption: "PLATE I — SPATIAL RAG TOPOLOGY",
-      techStack: ["Next.js", "TypeScript", "PyTorch", "FastAPI", "Framer Motion"],
+      imagePath: "/images/project-1.jpg",
+      artworkCaption: "PLATE I — ARCHITECTURAL HOSPITALITY EXPERIENCE",
+      techStack: ["Next.js", "TypeScript", "GSAP", "Lenis", "WebGL"],
       overview:
-        "Conventional linear chat boxes break down during deep technical research. Synapse Canvas replaces single-thread prompting with a tactile two-dimensional workspace where engineers compare model hypotheses, inspect vector citations side by side, and export reproducible briefs.",
+        "Global architecture and hospitality studios require digital flagships that convey physical warmth, spatial lighting, and material craft rather than sterile corporate grids.",
       architecture:
-        "Built a hybrid vector + BM25 retrieval backend paired with a virtualized React canvas capable of rendering 400+ interactive citation nodes at 60 FPS. Streaming tokens update isolated graph branches without triggering parent re-renders.",
+        "Engineered a tactile broadsheet-inspired editorial grid with custom GSAP scroll timelines, seamless curtain transitions, and zero-CLS progressive image plates running smoothly at 60–120 FPS.",
       metrics: [
-        { label: "RETRIEVAL PRECISION", value: "96.4%" },
-        { label: "MEDIAN LATENCY", value: "145ms" },
-        { label: "ACTIVE RESEARCHERS", value: "28K+" },
+        { label: "SITE OF THE DAY", value: "SOTD" },
+        { label: "LIGHTHOUSE PERF", value: "99" },
+        { label: "SESSION DEPTH", value: "+184%" },
       ],
-      liveUrl: "https://example.com/synapse-canvas",
-      githubUrl: "https://github.com/your-username/synapse-canvas",
+      liveUrl: "https://example.com/avro-ko",
+      githubUrl: "https://github.com/your-username/avro-ko",
     },
     {
-      slug: "monolith-ledger",
-      title: "MONOLITH LEDGER",
-      shortTitle: "MONOLITH LEDGER",
+      slug: "the-roger-hub",
+      title: "THE ROGER HUB",
+      shortTitle: "THE ROGER HUB",
       isNew: true,
-      year: "2025",
-      role: "Staff Full-Stack Engineer",
-      client: "Nordic Treasury",
-      category: "FULL-STACK",
+      year: "2026",
+      role: "Interactive Engineer",
+      client: "On Running",
+      category: "3D & MOTION",
       summary:
-        "High-contrast real-time treasury & audit workbench engineered for sub-second cross-currency reconciliations and calm readability.",
+        "The Roger Hub is an immersive web experience showcasing the tennis-inspired 'On' sneakers, a collaboration born out of a partnership with Roger Federer.",
       artworkVariant: "monolith-grid",
-      artworkCaption: "PLATE II — DETERMINISTIC GRID SYSTEM",
-      techStack: ["TypeScript", "Next.js", "PostgreSQL", "Tailwind CSS", "tRPC"],
+      imagePath: "/images/project-2.jpg",
+      artworkCaption: "PLATE II — SCULPTURAL PRODUCT SHOWCASE",
+      techStack: ["React", "TypeScript", "Three.js", "GSAP", "Tailwind CSS"],
       overview:
-        "Financial operations teams frequently endure cluttered, blinking spreadsheets that invite costly human errors. Monolith Ledger translates dense multi-currency reconciliation pipelines into an editorial print-inspired ledger where anomalies surface cleanly.",
+        "Product storytelling online often falls flat behind static carousels. The Roger Hub turns material details, stitching, and court heritage into a tactile spatial walkthrough.",
       architecture:
-        "Designed an event-sourced ledger schema with idempotent settlement workers and optimistic UI mutations. Implemented keyboard-first command palettes, tabular-numeral alignment, and zero-CLS virtualized tables.",
+        "Synchronized Lenis inertial scroll velocity with multi-angle studio photography sequences, spring-driven hotspot callouts, and instant static route preloading.",
       metrics: [
-        { label: "RECONCILIATION SPEED", value: "4.8x" },
-        { label: "DAILY VOLUME", value: "$140M" },
-        { label: "AUDIT ACCURACY", value: "99.99%" },
+        { label: "FRAME RATE", value: "120Hz" },
+        { label: "FWA RECOGNITION", value: "FOTD" },
+        { label: "CONVERSION LIFT", value: "3.2x" },
       ],
-      liveUrl: "https://example.com/monolith-ledger",
-      githubUrl: "https://github.com/your-username/monolith-ledger",
+      liveUrl: "https://example.com/the-roger-hub",
+      githubUrl: "https://github.com/your-username/the-roger-hub",
     },
     {
-      slug: "kinetic-type-engine",
-      title: "KINETIC TYPE ENGINE",
-      shortTitle: "KINETIC TYPE",
+      slug: "unexpected-time",
+      title: "UNEXPECTED TIME",
+      shortTitle: "UNEXPECTED TIME",
       isNew: false,
       year: "2025",
       role: "Creative Technologist",
-      client: "Atelier Nord",
-      category: "3D & MOTION",
-      summary:
-        "Browser-native variable font choreography and GSAP scroll physics toolkit crafting editorial micro-interactions at 120Hz.",
-      artworkVariant: "kinetic-prism",
-      artworkCaption: "PLATE III — VARIABLE AXIS CHOREOGRAPHY",
-      techStack: ["GSAP", "Lenis", "React", "Canvas 2D", "CSS Houdini"],
-      overview:
-        "Atelier Nord needed an expressive interactive exhibition system for their annual digital typography showcase without shipping multi-megabyte WebGL bundles that stall mobile devices.",
-      architecture:
-        "Engineered a lightweight timeline controller binding scroll velocity from Lenis to variable font axes, SVG displacement masks, and clipped paper reveals—sustaining 60–120 FPS while respecting prefers-reduced-motion.",
-      metrics: [
-        { label: "BUNDLE FOOTPRINT", value: "38KB" },
-        { label: "LIGHTHOUSE SCORE", value: "100" },
-        { label: "FRAME STABILITY", value: "120 FPS" },
-      ],
-      liveUrl: "https://example.com/kinetic-type",
-      githubUrl: "https://github.com/your-username/kinetic-type",
-    },
-    {
-      slug: "chronicle-semantic-search",
-      title: "CHRONICLE ARCHIVE",
-      shortTitle: "CHRONICLE",
-      isNew: false,
-      year: "2024",
-      role: "Full-Stack & ML Engineer",
-      client: "Open Press Foundation",
+      client: "Chronos Exhibition",
       category: "AI & ML",
       summary:
-        "Multimodal semantic indexing engine unlocking 80 years of archival broadsheets via OCR layout segmentation and hybrid search.",
-      artworkVariant: "chronicle-index",
-      artworkCaption: "PLATE IV — ARCHIVAL COLUMN SEGMENTATION",
-      techStack: ["Python", "Transformers", "Next.js", "Qdrant", "TypeScript"],
+        "Unexpected Time is a classic-futuristic gamification web experience showcasing the lost history & culture in a world dominated by the virtual reality.",
+      artworkVariant: "kinetic-prism",
+      imagePath: "/images/project-3.jpg",
+      artworkCaption: "PLATE III — ARCHIVAL GAMIFIED CHRONOLOGY",
+      techStack: ["Next.js", "TypeScript", "Canvas 2D", "GSAP", "WebAudio"],
       overview:
-        "Historical newspaper archives store columns in complex multi-article layouts that break standard text extraction. Chronicle recovers exact bounding regions, headlines, and illustrated plates into a searchable digital reading room.",
+        "Designed as an interactive museum fable where archival mechanical instruments meet generative storytelling, guiding visitors across five historical chapters.",
       architecture:
-        "Trained a custom document-layout detector to isolate articles, captions, and mastheads before embedding chunks into a hybrid vector index served behind a static-first Next.js reader interface.",
+        "Built a deterministic state machine coordinating interactive dial puzzles, spatial WebAudio stems, and semantic archival search with zero server latency.",
       metrics: [
-        { label: "PAGES INDEXED", value: "1.2M" },
-        { label: "OCR ACCURACY", value: "98.1%" },
-        { label: "QUERY TIME", value: "92ms" },
+        { label: "AVG ENGAGEMENT", value: "6m 40s" },
+        { label: "BUNDLE WEIGHT", value: "42KB" },
+        { label: "AWWWARDS SCORE", value: "7.82" },
       ],
-      liveUrl: "https://example.com/chronicle-archive",
-      githubUrl: "https://github.com/your-username/chronicle-archive",
+      liveUrl: "https://example.com/unexpected-time",
+      githubUrl: "https://github.com/your-username/unexpected-time",
     },
     {
-      slug: "spectrograph-audio-lab",
+      slug: "wow-concept",
+      title: "WOW CONCEPT",
+      shortTitle: "WOW CONCEPT",
+      isNew: true,
+      year: "2025",
+      role: "Full-Stack & UI Engineer",
+      client: "WOW Madrid",
+      category: "FULL-STACK",
+      summary:
+        "WOW Concept is a dynamic and interactive shopping experience for a phygital retail concept store based in Madrid, merging physical curation with digital craft.",
+      artworkVariant: "chronicle-index",
+      imagePath: "/images/project-4.jpg",
+      artworkCaption: "PLATE IV — PHYGITAL EDITORIAL COMMERCE",
+      techStack: ["Next.js", "TypeScript", "Tailwind CSS", "Framer Motion", "GraphQL"],
+      overview:
+        "WOW Concept bridges physical multi-floor retail installations in Madrid with an editorial online flagship where every collection reads like an art magazine issue.",
+      architecture:
+        "Architected static-first collection lookbooks paired with optimistic cart drawers, shared-element layout transitions, and sub-100ms edge catalog filtering.",
+      metrics: [
+        { label: "PAGE TRANSITION", value: "<50ms" },
+        { label: "CATALOG SKUS", value: "12K+" },
+        { label: "MOBILE SCORE", value: "98" },
+      ],
+      liveUrl: "https://example.com/wow-concept",
+      githubUrl: "https://github.com/your-username/wow-concept",
+    },
+    {
+      slug: "spectrograph-lab",
       title: "SPECTROGRAPH LAB",
       shortTitle: "SPECTROGRAPH",
       isNew: false,
       year: "2024",
       role: "Creative Frontend Engineer",
       client: "Klangwerk Studio",
-      category: "3D & MOTION",
+      category: "AI & ML",
       summary:
-        "Real-time WebAudio synthesizer and engraved harmonic plotter transforming modular sound patches into print-ready posters.",
+        "Real-time WebAudio synthesizer and engraved harmonic plotter transforming modular sound patches into archival broadsheet posters.",
       artworkVariant: "spectrograph",
+      imagePath: "/images/project-5.jpg",
       artworkCaption: "PLATE V — HARMONIC WAVEFORM ENGRAVING",
-      techStack: ["WebAudio API", "TypeScript", "SVG", "Framer Motion", "Tailwind"],
+      techStack: ["WebAudio API", "TypeScript", "SVG", "Framer Motion", "Next.js"],
       overview:
-        "Sound designers rarely have tactile ways to document modular patches visually. Spectrograph Lab listens directly to live WebAudio nodes and plots high-precision vector frequency engravings exportable straight to print.",
+        "Sound designers rarely have tactile ways to archive modular synth patches visually. Spectrograph Lab listens to live audio nodes and plots high-precision vector frequency plates.",
       architecture:
-        "Built zero-allocation ring buffers feeding custom FFT analyzers on an AnimationFrame scheduler, rendering crisp SVG polyline manifolds with deterministic ink-weight modulation.",
+        "Built zero-allocation ring buffers feeding custom FFT analyzers on an AnimationFrame scheduler, exporting crisp SVG engravings straight to print.",
       metrics: [
         { label: "AUDIO LATENCY", value: "<8ms" },
-        { label: "VECTOR EXPORTS", value: "14K+" },
-        { label: "COMMUNITY STARS", value: "3.4K" },
+        { label: "POSTERS PRINTED", value: "14K+" },
+        { label: "GITHUB STARS", value: "3.4K" },
       ],
       liveUrl: "https://example.com/spectrograph-lab",
       githubUrl: "https://github.com/your-username/spectrograph-lab",
     },
     {
-      slug: "atelier-design-system",
-      title: "ATELIER UI KIT",
-      shortTitle: "ATELIER UI",
+      slug: "prada-archive",
+      title: "ATELIER ARCHIVE",
+      shortTitle: "ATELIER ARCHIVE",
       isNew: false,
-      year: "2023",
-      role: "Senior Design Engineer",
-      client: "Folio Systems",
+      year: "2024",
+      role: "Senior Full-Stack Engineer",
+      client: "Milan Fashion House",
       category: "FULL-STACK",
       summary:
-        "Accessible, token-driven React component architecture powering 14 internal SaaS tools with strict WCAG AAA keyboard ergonomics.",
+        "Minimalist-based archival showcase and private seasonal lookbook engineered for ultra-clean typography, speed, and tactile restraint.",
       artworkVariant: "atelier-orbit",
-      artworkCaption: "PLATE VI — ACCESSIBLE PRIMITIVE MATRIX",
-      techStack: ["React", "TypeScript", "Radix Primitives", "Tailwind CSS", "Playwright"],
+      imagePath: "/images/brutalist-courtyard.jpg",
+      artworkCaption: "PLATE VI — MINIMALIST SEASONAL LOOKBOOK",
+      techStack: ["Next.js", "TypeScript", "Tailwind CSS", "Radix UI", "Playwright"],
       overview:
-        "Rapid product expansion fractured UI consistency across four engineering squads. Atelier UI consolidated 42 primitives into a single rigorously typed, keyboard-accessible library without stifling brand craft.",
+        "Luxury archival portals demand whisper-quiet typography, instantaneous filtering across thousands of garments, and zero visual clutter.",
       architecture:
-        "Authored polymorphic React primitives with automated visual regression tests, CSS custom-property theming, and zero-runtime styling tokens compiled directly to Tailwind.",
+        "Delivered a token-driven accessible component system with keyboard-first navigation, instant static search indexing, and automated Playwright visual regression gates.",
       metrics: [
-        { label: "UI CODE REDUCTION", value: "-54%" },
-        { label: "A11Y COMPLIANCE", value: "WCAG AAA" },
-        { label: "SQUAD ADOPTION", value: "100%" },
+        { label: "UI LATENCY", value: "16ms" },
+        { label: "A11Y STANDARD", value: "WCAG AAA" },
+        { label: "UPTIME", value: "99.99%" },
       ],
-      liveUrl: "https://example.com/atelier-ui",
-      githubUrl: "https://github.com/your-username/atelier-ui",
+      liveUrl: "https://example.com/atelier-archive",
+      githubUrl: "https://github.com/your-username/atelier-archive",
     },
   ] satisfies Project[],
 
@@ -389,38 +406,37 @@ export const PORTFOLIO_DATA = {
   experience: [
     {
       period: "2024 — PRESENT",
-      role: "Senior AI & Creative Software Engineer",
-      organization: "Veridian AI",
+      role: "Independent Interactive Developer & Art Director",
+      organization: "Paper Studio Amsterdam",
       location: "Amsterdam, NL",
       summary:
-        "Leading frontend architecture and applied LLM product interfaces for collaborative research workflows.",
+        "Partnering with global studios, fashion houses, and AI startups to craft flagship interactive websites and design systems.",
       highlights: [
-        "Architected Synapse Canvas, scaling real-time streaming workspaces to 28,000+ researchers.",
-        "Cut UI rendering overhead by 62% through selective state subscriptions and memoized graph layouts.",
+        "Shipped award-winning Next.js & GSAP experiences sustaining 99+ Lighthouse performance.",
+        "Led end-to-end visual direction, motion choreography, and frontend architecture.",
       ],
     },
     {
       period: "2022 — 2024",
-      role: "Full-Stack Product Engineer",
-      organization: "Nordic Treasury",
+      role: "Senior Creative Frontend Engineer",
+      organization: "Atelier Nord Digital",
       location: "Amsterdam, NL",
       summary:
-        "Built deterministic financial workbenches, TypeScript APIs, and accessible enterprise design systems.",
+        "Engineered high-craft editorial commerce platforms, WebGL product launches, and accessible React component libraries.",
       highlights: [
-        "Delivered Monolith Ledger end-to-end across React, TypeScript, and PostgreSQL.",
-        "Established automated Playwright accessibility & visual regression gates across CI/CD.",
+        "Built custom smooth-scroll & curtain transition engines across 12 flagship launches.",
+        "Reduced bundle footprint by 48% while maintaining 60–120Hz animation fidelity.",
       ],
     },
     {
       period: "2020 — 2022",
-      role: "Frontend & Motion Engineer",
-      organization: "Atelier Nord Digital",
+      role: "Full-Stack Software Engineer",
+      organization: "Veridian AI Systems",
       location: "Rotterdam, NL",
       summary:
-        "Partnered with editorial brands and startups to craft bespoke Next.js sites, interactive exhibitions, and GSAP motion systems.",
+        "Developed full-stack TypeScript applications, retrieval interfaces, and real-time collaborative workspaces.",
       highlights: [
-        "Shipped 10+ custom interactive web experiences achieving 98+ Lighthouse scores.",
-        "Mentored junior developers on semantic HTML, fluid typography, and progressive enhancement.",
+        "Architected low-latency streaming UIs and automated Playwright CI test suites.",
       ],
     },
   ] satisfies ExperienceItem[],
@@ -428,15 +444,15 @@ export const PORTFOLIO_DATA = {
   education: [
     {
       period: "2018 — 2020",
-      degree: "M.Sc. Computer Science — Human-Centered AI",
+      degree: "M.Sc. Computer Science & Interactive Media",
       institution: "University of Amsterdam",
-      focus: "Thesis on Interactive Information Retrieval & Visual Explanations for Language Models",
+      focus: "Human-Computer Interaction, Creative Coding & Applied Machine Learning",
     },
     {
       period: "2014 — 2018",
-      degree: "B.Sc. Software Engineering",
+      degree: "B.Sc. Software Engineering & Design",
       institution: "Delft University of Technology",
-      focus: "Distributed Systems, Computer Graphics & Interface Design",
+      focus: "Web Architecture, Computer Graphics & Typography Systems",
     },
   ] satisfies EducationItem[],
 
@@ -451,11 +467,11 @@ export const PORTFOLIO_DATA = {
         "Next.js (App Router)",
         "React 19 & TypeScript",
         "Tailwind CSS",
-        "Framer Motion",
         "GSAP & ScrollTrigger",
+        "Framer Motion",
         "Lenis Smooth Scroll",
+        "Editorial Typography",
         "WCAG Accessibility",
-        "Design Systems",
       ],
     },
     {
@@ -463,27 +479,27 @@ export const PORTFOLIO_DATA = {
       code: "02",
       items: [
         "Node.js & Python",
-        "FastAPI & REST/GraphQL",
+        "REST & GraphQL APIs",
         "PostgreSQL & Redis",
-        "Event-Driven Workers",
-        "Docker & CI/CD",
+        "Static SSG Architecture",
         "Playwright Testing",
-        "Edge Caching & CDN",
-        "Vercel Deployment",
+        "Performance Profiling",
+        "CI/CD Workflows",
+        "Vercel Edge",
       ],
     },
     {
-      category: "AI & 3D",
+      category: "AI & Creative Code",
       code: "03",
       items: [
-        "PyTorch & Transformers",
-        "RAG & Hybrid Retrieval",
-        "Vector Databases",
-        "LLM Agent Workflows",
-        "Canvas 2D & SVG",
         "Three.js & WebGL",
+        "Canvas 2D & SVG",
         "GLSL Shaders",
         "WebAudio DSP",
+        "LLM & RAG Interfaces",
+        "Interactive Data Viz",
+        "Art Direction",
+        "Design Systems",
       ],
     },
   ] satisfies SkillGroup[],
@@ -493,6 +509,6 @@ export const PORTFOLIO_DATA = {
   // --------------------------------------------------------------------------
   footer: {
     copyrightYear: "2026",
-    editionNote: "VOL. IV — DIGITAL EDITION",
+    editionNote: "VOL. IV — ARCHIVAL EDITION",
   },
 };

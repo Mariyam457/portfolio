@@ -1,10 +1,10 @@
 "use client";
 
-import { useEffect, useRef } from "react";
+import { useEffect, useId, useRef, useState } from "react";
 import Link from "next/link";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
-import { ArrowRight } from "lucide-react";
+import { ChevronLeft, ChevronRight } from "lucide-react";
 import { PORTFOLIO_DATA } from "@/data/portfolio";
 import { EditorialArtwork } from "./EditorialArtwork";
 import { Marquee } from "./Marquee";
@@ -13,11 +13,11 @@ import { StackedCards } from "./StackedCards";
 
 gsap.registerPlugin(ScrollTrigger);
 
-function renderDropCap(text: string) {
+function DropCapText({ text }: { text: string }) {
   const firstChar = text.charAt(0);
   const rest = text.slice(1);
   return (
-    <p className="font-editorial text-xl leading-[1.45] text-[#1D1D1B]/90 sm:text-2xl">
+    <p className="font-editorial text-[1.24rem] leading-[1.36] text-[#1C1C19] sm:text-[1.42rem]">
       <span aria-hidden="true" className="paper-drop-cap">
         {firstChar}
       </span>
@@ -29,10 +29,37 @@ function renderDropCap(text: string) {
 
 export function HomeClient() {
   const rootRef = useRef<HTMLDivElement | null>(null);
+  const stampId = useId().replace(/:/g, "");
   const { profile, projects, ledgerStats, collageSection } = PORTFOLIO_DATA;
 
+  // Draggable Top 3-Column Carousel
+  const pairCount = Math.max(1, Math.floor(projects.length / 2));
+  const [pairIndex, setPairIndex] = useState(0);
+  const dragStartXRef = useRef<number | null>(null);
+
+  const cycleNext = () => setPairIndex((prev) => (prev + 1) % pairCount);
+  const cyclePrev = () =>
+    setPairIndex((prev) => (prev - 1 + pairCount) % pairCount);
+
+  const handlePointerDown = (e: React.PointerEvent<HTMLDivElement>) => {
+    dragStartXRef.current = e.clientX;
+  };
+
+  const handlePointerUp = (e: React.PointerEvent<HTMLDivElement>) => {
+    if (dragStartXRef.current === null) return;
+    const delta = e.clientX - dragStartXRef.current;
+    dragStartXRef.current = null;
+    if (Math.abs(delta) > 45) {
+      if (delta < 0) cycleNext();
+      else cyclePrev();
+    }
+  };
+
   const masthead = profile.mastheadTitle.trim();
-  const mastheadVw = Math.min(31, Math.max(12, Math.round(162 / Math.max(masthead.length, 4))));
+  const mastheadVw = Math.min(
+    33,
+    Math.max(13, Math.round(184 / Math.max(masthead.length, 4)))
+  );
 
   useEffect(() => {
     const prefersReducedMotion = window.matchMedia(
@@ -44,15 +71,15 @@ export function HomeClient() {
       gsap.utils.toArray<HTMLElement>("[data-reveal]").forEach((el) => {
         gsap.fromTo(
           el,
-          { y: 26, opacity: 0 },
+          { y: 24, opacity: 0 },
           {
             y: 0,
             opacity: 1,
-            duration: 0.75,
+            duration: 0.72,
             ease: "power3.out",
             scrollTrigger: {
               trigger: el,
-              start: "top 86%",
+              start: "top 88%",
               once: true,
             },
           }
@@ -80,150 +107,160 @@ export function HomeClient() {
     return () => ctx.revert();
   }, []);
 
-  const topLeftProject = projects[0];
-  const topRightProject = projects[1];
-  const bottomLeftProject = projects[2];
-  const bottomRightProject = projects[3];
+  const leftFeatured = projects[(pairIndex * 2) % projects.length];
+  const rightFeatured = projects[(pairIndex * 2 + 1) % projects.length];
+  const upcomingProject = projects[2];
+  const bottomLeftProject = projects[3];
+  const bottomRightProject = projects[4];
 
   return (
-    <div ref={rootRef} className="bg-[#C4BCB3] text-[#1D1D1B]">
+    <div ref={rootRef} className="bg-[#C4BCB3] text-[#1C1C19]">
       {/* =====================================================================
-          SECTION 1: TOP 3-COLUMN FEATURED STRIP
+          FIRST FOLD (100vh): TOP 3-COLUMN DRAGGABLE STRIP + GIANT MASTHEAD
          ===================================================================== */}
-      <section
-        aria-label="Featured releases"
-        className="border-b border-[rgba(29,29,27,0.35)] px-5 py-8 sm:px-8 sm:py-10 md:px-10"
-      >
-        <div className="mx-auto grid max-w-[1800px] grid-cols-1 gap-8 lg:grid-cols-12 lg:gap-0">
-          {/* Left Column: Featured Project #1 */}
-          <div className="lg:col-span-4 lg:pr-8">
-            {topLeftProject && <ProjectCard project={topLeftProject} />}
-          </div>
-
-          {/* Center Column: ALL WORK! */}
-          <div className="flex flex-col items-center justify-center border-y border-[rgba(29,29,27,0.35)] py-8 text-center lg:col-span-4 lg:border-x lg:border-y-0 lg:px-8 lg:py-4">
-            <span className="font-mono text-[10px] tracking-[0.2em] text-[#C03F13] uppercase">
-              INDEX EDITION — {PORTFOLIO_DATA.footer.copyrightYear}
-            </span>
-            <Link
-              href="/work"
-              data-cursor="OPEN"
-              className="group mt-3 inline-block"
-            >
-              <h2 className="font-display text-5xl leading-[0.88] tracking-[-0.03em] uppercase transition-colors duration-200 group-hover:text-[#C03F13] sm:text-6xl xl:text-[4.5rem]">
-                ALL WORK!
-              </h2>
-            </Link>
-            <p className="mt-4 max-w-[280px] font-serif text-2xl leading-[1.15] text-[#1D1D1B] sm:text-[1.7rem]">
-              A curated dispatch of AI tools, full-stack systems & interactive craft.
-            </p>
-            <Link
-              href="/work"
-              data-cursor="OPEN"
-              className="mt-6 inline-flex items-center gap-2 rounded-full border border-[#1D1D1B] px-5 py-2 font-mono text-[11px] font-bold tracking-[0.14em] uppercase transition-colors duration-200 hover:bg-[#1D1D1B] hover:text-[#C4BCB3]"
-            >
-              <span>TIP: BROWSE ARCHIVE</span>
-              <ArrowRight className="h-3.5 w-3.5" />
-            </Link>
-          </div>
-
-          {/* Right Column: Featured Project #2 */}
-          <div className="lg:col-span-4 lg:pl-8">
-            {topRightProject && <ProjectCard project={topRightProject} />}
-          </div>
-        </div>
-      </section>
-
-      {/* =====================================================================
-          SECTION 2: GIANT FULL-WIDTH DISPLAY MASTHEAD
-         ===================================================================== */}
-      <section
-        aria-label="Masthead banner"
-        className="border-b border-[rgba(29,29,27,0.35)] px-3 py-5 sm:px-6 sm:py-7 md:px-10"
-      >
-        <div className="mx-auto max-w-[1800px] overflow-hidden bg-[#1D1D1B] px-2 py-4 text-center text-[#C4BCB3] sm:py-6">
-          <h1
-            style={{
-              fontSize: `clamp(4.1rem, ${mastheadVw}vw, 24rem)`,
-            }}
-            className="font-display leading-[0.83] tracking-[-0.04em] whitespace-nowrap uppercase select-none"
-          >
-            {masthead}
-          </h1>
-        </div>
-      </section>
-
-      {/* =====================================================================
-          SECTION 3: SPLIT EDITORIAL ABOUT + MANIFESTO (35% / 65%)
-         ===================================================================== */}
-      <section
-        aria-label="Editorial profile and manifesto"
-        className="border-b border-[rgba(29,29,27,0.35)] px-5 py-12 sm:px-8 sm:py-16 md:px-10"
-      >
-        <div className="mx-auto grid max-w-[1800px] grid-cols-1 gap-10 lg:grid-cols-12 lg:gap-0">
-          {/* Left 35% (~4 cols): Headline + Portrait + Drop-Cap Bio */}
-          <div
-            data-reveal
-            className="flex flex-col gap-6 lg:col-span-4 lg:border-r lg:border-[rgba(29,29,27,0.35)] lg:pr-9"
-          >
-            <div>
-              <h2 className="font-display text-[clamp(3rem,5.4vw,5.2rem)] leading-[0.88] tracking-[-0.03em] uppercase">
-                <span className="block">{profile.aboutHeadlineTop}</span>
-                <span className="block border-b border-[rgba(29,29,27,0.35)] pb-3">
-                  {profile.aboutHeadlineBottom}
-                </span>
-              </h2>
+      <div className="flex flex-col border-b border-[rgba(28,28,25,0.44)] lg:min-h-[calc(100vh-76px)]">
+        {/* SECTION 1: Top 3-Column Draggable Featured Strip */}
+        <section
+          aria-label="Featured releases carousel"
+          onPointerDown={handlePointerDown}
+          onPointerUp={handlePointerUp}
+          data-cursor="DRAG"
+          className="px-[2%] py-5 sm:py-6"
+        >
+          <div className="mx-auto grid max-w-[1920px] grid-cols-1 gap-7 lg:grid-cols-12 lg:gap-0">
+            <div className="lg:col-span-4 lg:pr-7">
+              {leftFeatured && <ProjectCard project={leftFeatured} />}
             </div>
 
-            <div className="aspect-[4/5] w-full overflow-hidden border border-[#1D1D1B] bg-[#CDC6BE]">
+            {/* Center Column: ALL WORK! */}
+            <div className="flex flex-col items-center justify-center border-y border-[rgba(28,28,25,0.44)] py-6 text-center select-none lg:col-span-4 lg:border-x lg:border-y-0 lg:px-7 lg:py-2">
+              <Link href="/work" data-cursor="OPEN" className="group inline-block">
+                <h2 className="font-canopee-like text-[clamp(3rem,4.7vw,4.7rem)] leading-[0.84] text-[#1C1C19] transition-colors duration-200 group-hover:text-[#B43B12]">
+                  ALL WORK!
+                </h2>
+              </Link>
+              <p className="mt-3 max-w-[310px] font-serif text-[clamp(1.7rem,2.45vw,2.45rem)] leading-[1.06] text-[#1C1C19]">
+                A Featured selection
+                <br />
+                the latest work –
+                <br />
+                of the last years.
+              </p>
+
+              <div className="mt-5 flex items-center gap-2.5 font-editorial text-[15px] text-[#1C1C19]/85">
+                <button
+                  type="button"
+                  onClick={cyclePrev}
+                  aria-label="Previous featured projects"
+                  className="inline-flex h-6 w-6 items-center justify-center border border-[#1C1C19]/35 transition-colors hover:bg-[#1C1C19] hover:text-[#C4BCB3]"
+                >
+                  <ChevronLeft className="h-3.5 w-3.5" />
+                </button>
+                <span>
+                  <strong className="font-bold uppercase tracking-[0.04em]">
+                    TIP!
+                  </strong>{" "}
+                  Drag sideways to navigate
+                </span>
+                <button
+                  type="button"
+                  onClick={cycleNext}
+                  aria-label="Next featured projects"
+                  className="inline-flex h-6 w-6 items-center justify-center border border-[#1C1C19]/35 transition-colors hover:bg-[#1C1C19] hover:text-[#C4BCB3]"
+                >
+                  <ChevronRight className="h-3.5 w-3.5" />
+                </button>
+              </div>
+            </div>
+
+            <div className="lg:col-span-4 lg:pl-7">
+              {rightFeatured && <ProjectCard project={rightFeatured} />}
+            </div>
+          </div>
+        </section>
+
+        {/* SECTION 2: Colossal Edge-to-Edge Inverted Nameplate */}
+        <section
+          aria-label="Broadsheet masthead"
+          className="flex flex-1 items-end px-[2%] pb-6 pt-1"
+        >
+          <div className="mx-auto w-full max-w-[1920px] overflow-hidden bg-[#1C1C19] px-3 py-2.5 text-center text-[#C4BCB3] sm:py-4">
+            <h1
+              style={{
+                fontSize: `clamp(4.4rem, ${mastheadVw}vw, 27rem)`,
+              }}
+              className="font-canopee-like leading-[0.78] tracking-[-0.035em] whitespace-nowrap select-none"
+            >
+              {masthead}
+            </h1>
+          </div>
+        </section>
+      </div>
+
+      {/* =====================================================================
+          SECTION 3: SPLIT "INTERACTIVE ARTIST!" + STUDIO HERO (35% / 65%)
+         ===================================================================== */}
+      <section
+        aria-label="Editorial profile and studio manifesto"
+        className="border-b border-[rgba(28,28,25,0.44)] px-[2%] py-10 sm:py-12 md:py-14"
+      >
+        <div className="mx-auto grid max-w-[1920px] grid-cols-1 gap-10 lg:grid-cols-12 lg:gap-0">
+          {/* Left 35% (~4 cols): Stacked Display + Portrait + Drop-Cap Bio */}
+          <div
+            data-reveal
+            className="flex flex-col gap-6 lg:col-span-4 lg:border-r lg:border-[rgba(28,28,25,0.44)] lg:pr-8"
+          >
+            <h2 className="text-center font-canopee-like leading-[0.82] text-[#1C1C19]">
+              <span className="relative inline-block text-[clamp(3.3rem,5.4vw,5.4rem)]">
+                {profile.aboutHeadlineTop}
+                <span
+                  aria-hidden="true"
+                  className="pointer-events-none absolute right-0 top-[54%] left-0 h-[2px] bg-[#1C1C19]/45"
+                />
+              </span>
+              <span className="block text-[clamp(4.8rem,8.4vw,8.6rem)]">
+                {profile.aboutHeadlineBottom}
+              </span>
+            </h2>
+
+            <div className="aspect-[3/4] w-full overflow-hidden border border-[#1C1C19] bg-[#B8AEA1]">
               <div data-parallax className="h-[110%] w-full -translate-y-[5%]">
                 <EditorialArtwork
                   variant="editorial-portrait"
+                  imageSrc={profile.portraitImage}
                   caption={`${profile.fullName} — Portrait`}
                 />
               </div>
             </div>
 
-            <div>{renderDropCap(profile.aboutDropCap)}</div>
-
             <div className="pt-1">
-              <Link
-                href="/about"
-                data-cursor="READ"
-                className="inline-flex items-center gap-2 border-b border-[#1D1D1B] pb-1 font-mono text-xs font-bold tracking-[0.14em] uppercase transition-colors hover:border-[#C03F13] hover:text-[#C03F13]"
-              >
-                <span>READ FULL BIOGRAPHY</span>
-                <ArrowRight className="h-3.5 w-3.5" />
-              </Link>
+              <DropCapText text={profile.aboutDropCap} />
             </div>
           </div>
 
-          {/* Right 65% (~8 cols): Framed Artwork + Multi-line Condensed Statement */}
+          {/* Right 65% (~8 cols): Large Framed Studio Photo + 4 Stacked Manifesto Lines */}
           <div
             data-reveal
-            className="flex flex-col justify-between gap-8 lg:col-span-8 lg:pl-9"
+            className="flex flex-col justify-between gap-8 lg:col-span-8 lg:pl-8"
           >
-            <div className="aspect-[16/9] w-full overflow-hidden border border-[#1D1D1B] bg-[#CDC6BE]">
+            <div className="aspect-[16/10] w-full overflow-hidden border border-[#1C1C19] bg-[#B8AEA1]">
               <div data-parallax className="h-[110%] w-full -translate-y-[5%]">
                 <EditorialArtwork
                   variant="manifesto-plate"
-                  caption="Engineering & Editorial Craft"
+                  imageSrc={profile.heroStudioImage}
+                  caption="Studio Editorial Plate"
                 />
               </div>
             </div>
 
-            <div className="flex flex-col gap-2 pt-2">
-              {profile.manifestoLines.map((line, index) => (
-                <div
+            <div className="flex flex-col">
+              {profile.manifestoLines.map((line) => (
+                <p
                   key={line}
-                  className={`border-b border-[rgba(29,29,27,0.35)] pb-2 ${
-                    index === profile.manifestoLines.length - 1 ? "border-b-0 pb-0" : ""
-                  }`}
+                  className="border-b border-[rgba(28,28,25,0.28)] py-1 font-canopee-like text-[clamp(2.8rem,6.5vw,7.1rem)] leading-[0.86] text-[#1C1C19] last:border-b-0"
                 >
-                  <p className="font-display text-[clamp(2.5rem,5.9vw,6.2rem)] leading-[0.88] tracking-[-0.03em] text-[#1D1D1B] uppercase">
-                    {line}
-                  </p>
-                </div>
+                  {line}
+                </p>
               ))}
             </div>
           </div>
@@ -231,72 +268,236 @@ export function HomeClient() {
       </section>
 
       {/* =====================================================================
-          SECTION 4: MASSIVE WORDMARK + CIRCULAR "ALL WORK" STAMP ROW
+          SECTION 4: COLOSSAL "WEBSITE" BANNER (76%) + ROTATING POSTAL STAMP (24%)
          ===================================================================== */}
       <section
-        aria-label="Portfolio showcase entry"
-        className="border-b border-[rgba(29,29,27,0.35)] px-5 py-10 sm:px-8 sm:py-12 md:px-10"
+        aria-label="Website banner and archival stamp"
+        className="border-b border-[rgba(28,28,25,0.44)] px-[2%] py-8 sm:py-10"
       >
-        <div className="mx-auto grid max-w-[1800px] grid-cols-1 items-center gap-8 lg:grid-cols-10">
-          {/* Left 70%: Giant Display Banner Word */}
+        <div className="mx-auto grid max-w-[1920px] grid-cols-1 items-center gap-8 lg:grid-cols-12">
           <div
             data-reveal
-            className="overflow-hidden bg-[#1D1D1B] px-6 py-5 text-[#C4BCB3] lg:col-span-7"
+            className="overflow-hidden bg-[#1C1C19] px-4 py-3 text-center text-[#C4BCB3] lg:col-span-9"
           >
-            <p className="font-display text-[clamp(4.5rem,14vw,15rem)] leading-[0.82] tracking-[-0.04em] uppercase">
+            <p className="font-canopee-like text-[clamp(5rem,17.5vw,19rem)] leading-[0.78] tracking-[-0.04em] select-none">
               {profile.sectionWordmark}
             </p>
           </div>
 
-          {/* Right 30%: Pill/Circular Outline Stamp Button w/ Smooth Arrow Sweep */}
-          <div data-reveal className="flex justify-center lg:col-span-3">
+          {/* Right 24%: Vintage Circular Rotating Postal Ink Stamp */}
+          <div data-reveal className="flex items-center justify-center lg:col-span-3">
             <Link
               href="/work"
               data-cursor="OPEN"
-              className="group relative flex h-44 w-full max-w-[340px] items-center justify-center overflow-hidden rounded-full border border-[#1D1D1B] bg-[#CDC6BE]/65 px-8 transition-colors duration-300 hover:bg-[#1D1D1B] hover:text-[#C4BCB3] sm:h-48"
+              aria-label="Explore archival works"
+              className="group relative flex h-48 w-48 items-center justify-center sm:h-56 sm:w-56"
             >
-              {/* Arrow sweeping smoothly */}
-              <span className="inline-flex items-center gap-4">
-                <span className="font-display text-4xl tracking-[-0.02em] uppercase transition-transform duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:-translate-x-2 sm:text-5xl">
-                  ALL WORK
-                </span>
-                <span className="relative flex h-9 w-11 items-center justify-center overflow-hidden">
-                  <ArrowRight className="h-8 w-8 transition-transform duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:translate-x-12" />
-                  <ArrowRight className="absolute -translate-x-12 h-8 w-8 text-[#C03F13] transition-transform duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:translate-x-0" />
-                </span>
-              </span>
+              <svg
+                viewBox="0 0 220 220"
+                className="animate-paper-stamp h-full w-full text-[#1C1C19] transition-colors duration-300 group-hover:text-[#B43B12]"
+              >
+                <defs>
+                  <path
+                    id={`stamp-circle-${stampId}`}
+                    d="M 110, 110 m -78, 0 a 78,78 0 1,1 156,0 a 78,78 0 1,1 -156,0"
+                  />
+                </defs>
+                <circle
+                  cx="110"
+                  cy="110"
+                  r="102"
+                  fill="none"
+                  stroke="currentColor"
+                  strokeWidth="2"
+                />
+                <circle
+                  cx="110"
+                  cy="110"
+                  r="94"
+                  fill="none"
+                  stroke="currentColor"
+                  strokeWidth="1.2"
+                  strokeDasharray="4 3"
+                />
+                <circle
+                  cx="110"
+                  cy="110"
+                  r="58"
+                  fill="none"
+                  stroke="currentColor"
+                  strokeWidth="1.4"
+                />
+                <text
+                  fill="currentColor"
+                  fontSize="12.5"
+                  fontFamily="monospace"
+                  fontWeight="bold"
+                  letterSpacing="3.1"
+                >
+                  <textPath href={`#stamp-circle-${stampId}`} startOffset="0%">
+                    {profile.stampCircularText}
+                  </textPath>
+                </text>
+              </svg>
+              {/* Stationary central compass star */}
+              <svg
+                viewBox="0 0 64 64"
+                aria-hidden="true"
+                className="pointer-events-none absolute h-14 w-14 text-[#1C1C19] transition-transform duration-500 group-hover:scale-110 group-hover:text-[#B43B12]"
+              >
+                <path
+                  d="M32 4 L37 27 L60 32 L37 37 L32 60 L27 37 L4 32 L27 27 Z"
+                  fill="currentColor"
+                />
+                <circle cx="32" cy="32" r="5" fill="#C4BCB3" />
+              </svg>
             </Link>
           </div>
         </div>
       </section>
 
       {/* =====================================================================
-          SECTION 5: 4-COLUMN PRINT LEDGER (KEY NUMBERS / ACCOLADES)
+          SECTION 5: THE ICONIC 65% / 35% SPLIT
+          LEFT: UPCOMING NEXT + PROJECT #3 + LARGE PANORAMIC PHOTO
+          RIGHT: THINK, CREATE / DELIVER + ARTISAN COPY + OVAL "All Work" STAMP
          ===================================================================== */}
       <section
-        aria-label="Key milestones ledger"
-        className="border-b border-[rgba(29,29,27,0.35)] px-5 py-10 sm:px-8 md:px-10"
+        aria-label="Upcoming release and creative philosophy"
+        className="border-b border-[rgba(28,28,25,0.44)] px-[2%] py-10 sm:py-12 md:py-14"
       >
-        <div className="mx-auto grid max-w-[1800px] grid-cols-1 divide-y divide-[rgba(29,29,27,0.35)] sm:grid-cols-2 sm:divide-x sm:divide-y-0 lg:grid-cols-4">
+        <div className="mx-auto grid max-w-[1920px] grid-cols-1 gap-10 lg:grid-cols-12 lg:gap-0">
+          {/* Left 65% (~8 cols) */}
+          <div
+            data-reveal
+            className="flex flex-col justify-between gap-9 lg:col-span-8 lg:border-r lg:border-[rgba(28,28,25,0.44)] lg:pr-8"
+          >
+            {/* Top 2-Column Sub-Grid */}
+            <div className="grid grid-cols-1 gap-8 md:grid-cols-12 md:gap-0">
+              <div className="flex flex-col justify-between md:col-span-5 md:border-r md:border-[rgba(28,28,25,0.44)] md:pr-6">
+                <div>
+                  <h2 className="font-canopee-like text-[clamp(2.8rem,4.4vw,4.4rem)] leading-[0.84]">
+                    UPCOMING NEXT
+                  </h2>
+                  <p className="mt-3 font-serif text-[clamp(1.55rem,2.2vw,2.25rem)] leading-[1.1] text-[#1C1C19]">
+                    Fresh entry – A selected
+                    <br />
+                    work from the latest
+                    <br />
+                    digital releases.
+                  </p>
+                </div>
+                <p className="mt-6 font-editorial text-[15px] text-[#1C1C19]/85">
+                  <strong className="font-bold uppercase tracking-[0.04em]">
+                    TIP!
+                  </strong>{" "}
+                  Click on the image to explore
+                </p>
+              </div>
+
+              <div className="md:col-span-7 md:pl-6">
+                {upcomingProject && <ProjectCard project={upcomingProject} compact />}
+              </div>
+            </div>
+
+            {/* Bottom Panoramic Architectural Plate */}
+            <div className="aspect-[16/10] w-full overflow-hidden border border-[#1C1C19] bg-[#B8AEA1]">
+              <div data-parallax className="h-[110%] w-full -translate-y-[5%]">
+                <EditorialArtwork
+                  variant="atelier-orbit"
+                  imageSrc={profile.panoramicImage}
+                  caption="Architectural Courtyard Plate"
+                />
+              </div>
+            </div>
+          </div>
+
+          {/* Right 35% (~4 cols): THINK, CREATE / DELIVER + Copy + Giant Oval Stamp */}
+          <div
+            data-reveal
+            className="flex flex-col justify-between gap-7 lg:col-span-4 lg:pl-8"
+          >
+            <div>
+              <h2 className="font-canopee-like leading-[0.83] text-[#1C1C19]">
+                <span className="relative inline-block text-[clamp(3.1rem,5vw,5.1rem)]">
+                  {profile.processHeadlineTop}
+                  <span
+                    aria-hidden="true"
+                    className="pointer-events-none absolute right-0 top-[54%] left-0 h-[2px] bg-[#1C1C19]/45"
+                  />
+                </span>
+                <span className="block text-[clamp(4.6rem,7.8vw,8rem)]">
+                  {profile.processHeadlineBottom}
+                </span>
+              </h2>
+
+              <div className="mt-6">
+                <DropCapText text={profile.processDropCap} />
+              </div>
+
+              <p className="mt-5 font-editorial text-[1.22rem] leading-[1.36] text-[#1C1C19]/90 sm:text-[1.38rem]">
+                {profile.processParagraphTwo}
+              </p>
+            </div>
+
+            {/* THE SIGNATURE GIANT OVAL "All Work" BUTTON WITH SWEEPING ARROW */}
+            <div className="pt-3">
+              <Link
+                href="/work"
+                data-cursor="OPEN"
+                className="group relative flex h-[175px] w-full items-center justify-center overflow-hidden rounded-[50%] border border-[#1C1C19] bg-[#CBC3B9]/80 sm:h-[195px]"
+              >
+                <span className="font-serif text-[clamp(2.6rem,4vw,4.1rem)] leading-none tracking-[-0.02em] text-[#1C1C19] transition-transform duration-500 ease-[cubic-bezier(0.785,0.135,0.15,0.86)] group-hover:translate-x-[185%]">
+                  All Work
+                </span>
+
+                <span
+                  aria-hidden="true"
+                  className="pointer-events-none absolute inset-0 flex -translate-x-[120%] items-center justify-center transition-transform duration-500 ease-[cubic-bezier(0.785,0.135,0.15,0.86)] group-hover:translate-x-0"
+                >
+                  <svg
+                    viewBox="0 0 220 48"
+                    className="w-[56%] text-[#1C1C19]"
+                    fill="none"
+                    stroke="currentColor"
+                    strokeWidth="2.4"
+                    strokeLinecap="round"
+                    strokeLinejoin="round"
+                  >
+                    <line x1="6" y1="24" x2="210" y2="24" />
+                    <polyline points="184 6 210 24 184 42" />
+                  </svg>
+                </span>
+              </Link>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* =====================================================================
+          SECTION 6: 4-COLUMN AWARDS / MILESTONES SCOREBOARD STRIP
+         ===================================================================== */}
+      <section
+        aria-label="Awards and accolades scoreboard"
+        className="border-b border-[rgba(28,28,25,0.44)] px-[2%] py-6 sm:py-8"
+      >
+        <div className="mx-auto grid max-w-[1920px] grid-cols-2 gap-y-6 lg:grid-cols-4 lg:gap-y-0">
           {ledgerStats.map((stat, idx) => (
             <div
-              key={stat.bottomLabel}
+              key={`${stat.topLabel}-${stat.bottomLabel}`}
               data-reveal
-              className={`flex items-center justify-between gap-4 py-6 sm:px-6 lg:py-8 ${
-                idx === 2 ? "sm:border-t sm:border-[rgba(29,29,27,0.35)] lg:border-t-0" : ""
-              } ${
-                idx === 3 ? "sm:border-t sm:border-[rgba(29,29,27,0.35)] lg:border-t-0" : ""
+              className={`flex items-center justify-center gap-3.5 px-3 sm:gap-5 ${
+                idx > 0 ? "lg:border-l lg:border-[rgba(28,28,25,0.32)]" : ""
               }`}
             >
-              <div className="flex flex-col leading-none">
-                <span className="font-serif text-xl tracking-[0.02em] text-[#1D1D1B]/75 uppercase sm:text-2xl">
+              <div className="flex flex-col text-center leading-[0.95]">
+                <span className="font-serif text-[clamp(1.05rem,1.55vw,1.6rem)] uppercase tracking-[0.02em] text-[#1C1C19]/85">
                   {stat.topLabel}
                 </span>
-                <span className="mt-1 font-display text-3xl tracking-[-0.02em] uppercase sm:text-4xl">
+                <span className="font-canopee-like text-[clamp(1.85rem,2.9vw,3rem)] leading-[0.88]">
                   {stat.bottomLabel}
                 </span>
               </div>
-              <span className="font-display text-7xl leading-none tracking-[-0.04em] text-[#1D1D1B] sm:text-8xl">
+              <span className="font-canopee-like text-[clamp(4.4rem,7.8vw,8.2rem)] leading-[0.78] text-[#1C1C19]">
                 {stat.numeral}
               </span>
             </div>
@@ -305,115 +506,141 @@ export function HomeClient() {
       </section>
 
       {/* =====================================================================
-          SECTION 6: ASYMMETRIC MAGAZINE COLLAGE SECTION
+          SECTION 7: "THE PIXEL PERFECT ARTISAN + AWWWARDS" MAGAZINE SPREAD
          ===================================================================== */}
       <section
-        aria-label="Editorial magazine spread"
-        className="border-b border-[rgba(29,29,27,0.35)] px-5 py-14 sm:px-8 sm:py-16 md:px-10"
+        aria-label="The Pixel Perfect Artisan editorial collage"
+        className="border-b border-[rgba(28,28,25,0.44)] px-[2%] py-10 sm:py-12 md:py-14"
       >
-        <div className="mx-auto grid max-w-[1800px] grid-cols-1 gap-10 lg:grid-cols-12 lg:gap-10">
-          {/* Left Column: Overlapping graphic + drop-cap narrative */}
-          <div data-reveal className="flex flex-col justify-between gap-8 lg:col-span-5">
-            <div className="relative">
-              <div className="aspect-[4/3] w-[92%] overflow-hidden border border-[#1D1D1B] bg-[#CDC6BE]">
-                <EditorialArtwork
-                  variant="collage-detail"
-                  caption={collageSection.captionCode}
-                />
+        <div className="mx-auto max-w-[1920px] space-y-7">
+          {/* Top Half: [Photo + THE / PIXEL] on Left 50% | [Big Studio Photo] on Right 50% */}
+          <div className="grid grid-cols-1 gap-8 lg:grid-cols-12 lg:items-stretch">
+            <div
+              data-reveal
+              className="flex flex-col justify-between gap-4 lg:col-span-6"
+            >
+              <div className="grid grid-cols-12 items-center gap-4 sm:gap-6">
+                <div className="col-span-5 aspect-[4/3] overflow-hidden border border-[#1C1C19] bg-[#B8AEA1]">
+                  <EditorialArtwork
+                    variant="collage-detail"
+                    imageSrc={collageSection.topLeftImage}
+                    caption="Architectural Detail"
+                  />
+                </div>
+                <div className="col-span-7">
+                  <p className="font-canopee-like text-[clamp(5.4rem,16vw,17rem)] leading-[0.74] tracking-[-0.04em]">
+                    {collageSection.wordOne}
+                  </p>
+                </div>
               </div>
-              <div className="relative -mt-12 ml-auto w-[72%] border border-[#1D1D1B] bg-[#C4BCB3] p-5 shadow-[6px_6px_0px_#1D1D1B]">
-                <span className="font-mono text-[10px] font-bold tracking-[0.16em] text-[#C03F13] uppercase">
-                  {collageSection.captionCode}
-                </span>
-                <p className="mt-2 font-serif text-xl leading-[1.2] italic">
-                  Deterministic systems disguised as vintage printmaking.
-                </p>
-              </div>
+
+              <p className="font-canopee-like text-[clamp(5.8rem,17.5vw,18.5rem)] leading-[0.75] tracking-[-0.04em]">
+                {collageSection.wordTwo}
+              </p>
             </div>
 
-            <div className="pt-2">{renderDropCap(collageSection.leftDropCap)}</div>
-          </div>
-
-          {/* Right Column: Tall showcase card + bold pull-quote */}
-          <div
-            data-reveal
-            className="flex flex-col justify-between gap-8 lg:col-span-7 lg:border-l lg:border-[rgba(29,29,27,0.35)] lg:pl-10"
-          >
-            <div className="grid grid-cols-1 gap-6 md:grid-cols-12 md:items-end">
-              <div className="aspect-[4/5] w-full overflow-hidden border border-[#1D1D1B] bg-[#1D1D1B] md:col-span-6">
-                <div data-parallax className="h-[108%] w-full -translate-y-[4%]">
+            <div data-reveal className="lg:col-span-6">
+              <div className="aspect-[4/3] h-full w-full overflow-hidden border border-[#1C1C19] bg-[#B8AEA1]">
+                <div data-parallax className="h-[110%] w-full -translate-y-[5%]">
                   <EditorialArtwork
                     variant="collage-specimen"
-                    caption="Architectural Print Specimen"
-                    inverted
+                    imageSrc={collageSection.topRightImage}
+                    caption="Editorial Fashion Specimen"
                   />
                 </div>
               </div>
-              <div className="flex flex-col justify-between gap-6 md:col-span-6">
-                <div>
-                  <span className="rounded-sm bg-[#C03F13] px-2 py-0.5 font-mono text-[10px] font-bold tracking-[0.15em] text-[#C4BCB3] uppercase">
-                    CRAFT NOTE
-                  </span>
-                  <h2 className="mt-3 font-display text-[clamp(3.2rem,5.8vw,5.75rem)] leading-[0.86] tracking-[-0.03em] uppercase">
-                    <span className="block">{collageSection.rightHeadingTop}</span>
-                    <span className="block">{collageSection.rightHeadingBottom}</span>
-                  </h2>
-                </div>
-                <blockquote className="border-t border-[rgba(29,29,27,0.35)] pt-5 font-serif text-2xl leading-[1.25] italic sm:text-3xl">
-                  {collageSection.pullQuote}
-                </blockquote>
-              </div>
+            </div>
+          </div>
+
+          {/* Lower Row 1: [Trophy/Instrument Plate] + Colossal "PERFECT" */}
+          <div
+            data-reveal
+            className="grid grid-cols-1 items-center gap-6 pt-2 md:grid-cols-12"
+          >
+            <div className="aspect-[16/10] overflow-hidden border border-[#1C1C19] bg-[#B8AEA1] md:col-span-4">
+              <EditorialArtwork
+                variant="kinetic-prism"
+                imageSrc={collageSection.trophyImage}
+                caption="Craft Instrument Plate"
+              />
+            </div>
+            <div className="md:col-span-8">
+              <p className="font-canopee-like text-[clamp(5.2rem,16.5vw,18rem)] leading-[0.75] tracking-[-0.04em]">
+                {collageSection.wordThree}
+              </p>
+            </div>
+          </div>
+
+          {/* Lower Row 2: Inverted Dark Block "ARTISAN" (66%) + AWWWARDS Credits (34%) */}
+          <div
+            data-reveal
+            className="grid grid-cols-1 items-stretch gap-7 lg:grid-cols-12"
+          >
+            <div className="flex items-center justify-center overflow-hidden bg-[#1C1C19] px-4 py-3 text-[#C4BCB3] lg:col-span-8">
+              <p className="font-canopee-like text-[clamp(4.8rem,14.5vw,15.5rem)] leading-[0.78] tracking-[-0.04em] select-none">
+                {collageSection.wordFour}
+              </p>
+            </div>
+
+            <div className="flex flex-col justify-between gap-3 lg:col-span-4 lg:pl-2">
+              <p className="font-editorial text-[1.18rem] leading-[1.32] text-[#1C1C19]/90 sm:text-[1.3rem]">
+                {collageSection.creditsTop}
+              </p>
+              <p className="font-canopee-like text-[clamp(3.2rem,5.4vw,5.6rem)] leading-[0.84] text-[#1C1C19]">
+                {collageSection.creditsHighlight}
+              </p>
+              <p className="font-editorial text-[1.18rem] leading-[1.32] text-[#1C1C19]/90 sm:text-[1.3rem]">
+                {collageSection.creditsBottom}
+              </p>
             </div>
           </div>
         </div>
       </section>
 
       {/* =====================================================================
-          SECTION 7: INTERACTIVE EXPANDABLE STACKED CARDS
+          SECTION 8: 4 OVERLAPPING DASHED-BORDER ENDORSEMENT CARDS
          ===================================================================== */}
       <StackedCards />
 
       {/* =====================================================================
-          SECTION 8A: BOTTOM 3-COLUMN MINI SHOWCASE STRIP
+          SECTION 9: BOTTOM 3-COLUMN FEATURED STRIP + MARQUEE
          ===================================================================== */}
       <section
-        aria-label="More featured projects"
-        className="border-b border-[rgba(29,29,27,0.35)] px-5 py-10 sm:px-8 md:px-10"
+        aria-label="More archival works"
+        className="border-b border-[rgba(28,28,25,0.44)] px-[2%] py-7 sm:py-9"
       >
-        <div className="mx-auto grid max-w-[1800px] grid-cols-1 gap-8 lg:grid-cols-12 lg:gap-0">
-          <div className="lg:col-span-4 lg:pr-8">
-            {bottomLeftProject && <ProjectCard project={bottomLeftProject} compact />}
+        <div className="mx-auto grid max-w-[1920px] grid-cols-1 gap-7 lg:grid-cols-12 lg:gap-0">
+          <div className="lg:col-span-4 lg:pr-7">
+            {bottomLeftProject && <ProjectCard project={bottomLeftProject} />}
           </div>
 
-          <div className="flex flex-col items-center justify-center border-y border-[rgba(29,29,27,0.35)] py-8 text-center lg:col-span-4 lg:border-x lg:border-y-0 lg:px-8 lg:py-4">
-            <span className="font-mono text-[10px] tracking-[0.18em] text-[#1D1D1B]/65 uppercase">
-              COMPLETE CATALOGUE
-            </span>
-            <h3 className="mt-2 font-display text-4xl leading-[0.9] tracking-[-0.03em] uppercase sm:text-5xl">
-              {projects.length.toString().padStart(2, "0")} CASE STUDIES
-            </h3>
-            <p className="mt-3 max-w-[260px] font-editorial text-lg leading-[1.35] text-[#1D1D1B]/80">
-              Filter by AI & ML, Full-Stack, or 3D & Motion inside the full work ledger.
-            </p>
-            <Link
-              href="/work"
-              data-cursor="OPEN"
-              className="mt-5 inline-flex items-center gap-2 bg-[#1D1D1B] px-5 py-2.5 font-mono text-xs font-bold tracking-[0.14em] text-[#C4BCB3] uppercase transition-colors hover:bg-[#C03F13]"
-            >
-              <span>OPEN ARCHIVE</span>
-              <ArrowRight className="h-3.5 w-3.5" />
+          <div className="flex flex-col items-center justify-center border-y border-[rgba(28,28,25,0.44)] py-6 text-center lg:col-span-4 lg:border-x lg:border-y-0 lg:px-7 lg:py-2">
+            <Link href="/work" data-cursor="OPEN" className="group inline-block">
+              <h2 className="font-canopee-like text-[clamp(2.9rem,4.5vw,4.5rem)] leading-[0.84] transition-colors group-hover:text-[#B43B12]">
+                ALL WORK!
+              </h2>
             </Link>
+            <p className="mt-3 max-w-[300px] font-serif text-[clamp(1.6rem,2.3vw,2.3rem)] leading-[1.08] text-[#1C1C19]">
+              A Handpicked selection
+              <br />
+              whose craftsmanship –
+              <br />
+              stands the test of time.
+            </p>
+            <p className="mt-4 font-editorial text-[15px] text-[#1C1C19]/80">
+              <strong className="font-bold uppercase tracking-[0.04em]">
+                TIP!
+              </strong>{" "}
+              Click on a project to explore
+            </p>
           </div>
 
-          <div className="lg:col-span-4 lg:pl-8">
-            {bottomRightProject && <ProjectCard project={bottomRightProject} compact />}
+          <div className="lg:col-span-4 lg:pl-7">
+            {bottomRightProject && <ProjectCard project={bottomRightProject} />}
           </div>
         </div>
       </section>
 
-      {/* =====================================================================
-          SECTION 8B: INFINITE MARQUEE TICKER
-         ===================================================================== */}
       <Marquee />
     </div>
   );

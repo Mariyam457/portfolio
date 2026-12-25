@@ -26,87 +26,63 @@ export function Navbar() {
   return (
     <>
       <header
-        className={`fixed top-0 right-0 left-0 z-50 h-[84px] border-b transition-colors duration-300 ${
+        className={`fixed top-0 right-0 left-0 z-50 h-[76px] border-b transition-colors duration-300 ${
           menuOpen
-            ? "border-[#C4BCB3]/20 bg-[#1D1D1B] text-[#C4BCB3]"
-            : "border-[rgba(29,29,27,0.35)] bg-[#C4BCB3]/95 text-[#1D1D1B] backdrop-blur-[2px]"
+            ? "border-[#C4BCB3]/20 bg-[#1C1C19] text-[#C4BCB3]"
+            : "border-[rgba(28,28,25,0.45)] bg-[#C4BCB3]/96 text-[#1C1C19]"
         }`}
       >
-        <div className="mx-auto grid h-full max-w-[1800px] grid-cols-3 items-center px-5 sm:px-8 md:px-10">
-          {/* Left: City, Country */}
-          <div className="flex items-center gap-2.5">
-            <span
-              className={`hidden h-1.5 w-1.5 rounded-full sm:inline-block ${
-                menuOpen ? "bg-[#C03F13]" : "bg-[#1D1D1B]"
-              }`}
-            />
-            <span className="font-mono text-[10px] font-bold tracking-[0.16em] uppercase sm:text-xs">
+        <div className="mx-auto grid h-full max-w-[1920px] grid-cols-3 items-center px-[2.5%]">
+          {/* Left: Clean Editorial Location (No dot, no monospace) */}
+          <div className="flex items-center">
+            <span className="font-editorial text-[15px] font-medium tracking-[0.01em] sm:text-[17px]">
               {PORTFOLIO_DATA.profile.location}
             </span>
           </div>
 
-          {/* Center: Editorial Signature Wordmark */}
+          {/* Center: Classic Broadsheet Wordmark */}
           <div className="flex justify-center">
             <Link
               href="/"
               onClick={() => setOpenForPath(null)}
               data-cursor="HOME"
-              className="group inline-flex flex-col items-center leading-none"
+              className="group inline-flex items-center gap-2 whitespace-nowrap transition-opacity duration-200 hover:opacity-70"
             >
-              <span className="font-serif text-2xl italic tracking-[-0.02em] transition-opacity duration-200 group-hover:opacity-75 sm:text-3xl">
-                {PORTFOLIO_DATA.profile.wordmark}
-              </span>
-              <span className="mt-0.5 font-mono text-[8px] tracking-[0.26em] uppercase opacity-65">
-                PAPER FOLIO
+              <span
+                style={{ fontFamily: "var(--font-playfair), Georgia, serif" }}
+                className="text-[17px] font-bold tracking-[-0.025em] sm:text-[21px]"
+              >
+                The Paper Portfolio
               </span>
             </Link>
           </div>
 
-          {/* Right: Quick links + Animated Two-Line Hamburger -> X Button */}
-          <div className="flex items-center justify-end gap-4">
-            <nav aria-label="Quick links" className="hidden items-center gap-5 lg:flex">
-              <Link
-                href="/work"
-                className={`font-mono text-[11px] tracking-[0.14em] uppercase transition-colors hover:text-[#C03F13] ${
-                  pathname.startsWith("/work") ? "text-[#C03F13] underline underline-offset-4" : ""
-                }`}
-              >
-                WORK
-              </Link>
-              <Link
-                href="/about"
-                className={`font-mono text-[11px] tracking-[0.14em] uppercase transition-colors hover:text-[#C03F13] ${
-                  pathname === "/about" ? "text-[#C03F13] underline underline-offset-4" : ""
-                }`}
-              >
-                ABOUT
-              </Link>
-            </nav>
-
+          {/* Right: Bare Minimal Two-Line Hamburger -> X (Exact Miranda Style) */}
+          <div className="flex items-center justify-end">
             <button
               type="button"
               aria-expanded={menuOpen}
               aria-label={menuOpen ? "Close navigation menu" : "Open navigation menu"}
               onClick={() => setOpenForPath((prev) => (prev === pathname ? null : pathname))}
               data-cursor={menuOpen ? "CLOSE" : "MENU"}
-              className="group flex h-10 w-10 items-center justify-center rounded-full border border-current/25 transition-colors hover:border-[#C03F13]"
+              className="relative flex h-9 w-9 items-center justify-end focus:outline-none"
             >
-              <div className="relative flex h-3.5 w-5 flex-col items-center justify-center">
+              <div className="relative flex h-4 w-7 flex-col items-center justify-center">
                 <motion.span
                   animate={{
                     rotate: menuOpen ? 45 : 0,
-                    y: menuOpen ? 0 : -4,
+                    y: menuOpen ? 0 : -3.5,
                   }}
                   transition={{ duration: 0.28, ease: [0.785, 0.135, 0.15, 0.86] }}
-                  className="absolute h-[1.75px] w-5 bg-current"
+                  className="absolute h-[1.75px] w-7 bg-current"
                 />
                 <motion.span
                   animate={{
                     rotate: menuOpen ? -45 : 0,
-                    y: menuOpen ? 0 : 4,
+                    y: menuOpen ? 0 : 3.5,
                   }}
                   transition={{ duration: 0.28, ease: [0.785, 0.135, 0.15, 0.86] }}
-                  className="absolute h-[1.75px] w-5 bg-current"
+                  className="absolute h-[1.75px] w-7 bg-current"
                 />
               </div>
             </button>

@@ -1,8 +1,8 @@
 import type { Metadata } from "next";
 import {
-  Anton,
   Cormorant_Garamond,
   Instrument_Serif,
+  Playfair_Display,
   Space_Mono,
 } from "next/font/google";
 import "./globals.css";
@@ -11,15 +11,8 @@ import { CustomCursor } from "@/components/CustomCursor";
 import { Footer } from "@/components/Footer";
 import { Navbar } from "@/components/Navbar";
 import { PaperGrain } from "@/components/PaperGrain";
-import { Preloader } from "@/components/Preloader";
+import { PaperUnfold } from "@/components/PaperUnfold";
 import { SmoothScroll } from "@/components/SmoothScroll";
-
-const anton = Anton({
-  weight: "400",
-  subsets: ["latin"],
-  variable: "--font-display",
-  display: "swap",
-});
 
 const instrumentSerif = Instrument_Serif({
   weight: "400",
@@ -37,6 +30,14 @@ const cormorantGaramond = Cormorant_Garamond({
   display: "swap",
 });
 
+const playfairDisplay = Playfair_Display({
+  weight: ["400", "600", "700", "900"],
+  style: ["normal", "italic"],
+  subsets: ["latin"],
+  variable: "--font-playfair",
+  display: "swap",
+});
+
 const spaceMono = Space_Mono({
   weight: ["400", "700"],
   subsets: ["latin"],
@@ -45,7 +46,7 @@ const spaceMono = Space_Mono({
 });
 
 export const metadata: Metadata = {
-  title: `${PORTFOLIO_DATA.profile.fullName} — ${PORTFOLIO_DATA.profile.headline}`,
+  title: `${PORTFOLIO_DATA.profile.fullName} — The Paper Portfolio`,
   description: PORTFOLIO_DATA.profile.siteDescription,
 };
 
@@ -57,18 +58,19 @@ export default function RootLayout({
   return (
     <html
       lang="en"
-      className={`${anton.variable} ${instrumentSerif.variable} ${cormorantGaramond.variable} ${spaceMono.variable}`}
+      className={`${instrumentSerif.variable} ${cormorantGaramond.variable} ${playfairDisplay.variable} ${spaceMono.variable}`}
     >
-      <body className="min-h-screen bg-[#C4BCB3] text-[#1D1D1B] antialiased">
+      <body className="min-h-screen bg-[#1C1C19] text-[#1C1C19] antialiased">
         <PaperGrain />
         <SmoothScroll />
-        <Preloader />
         <CustomCursor />
-        <Navbar />
-        <div className="pt-[84px]">
-          <main>{children}</main>
-          <Footer />
-        </div>
+        <PaperUnfold>
+          <Navbar />
+          <div className="min-h-screen bg-[#C4BCB3] pt-[76px]">
+            <main>{children}</main>
+            <Footer />
+          </div>
+        </PaperUnfold>
       </body>
     </html>
   );

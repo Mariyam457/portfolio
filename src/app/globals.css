@@ -2,11 +2,13 @@
 
 :root {
   --paper-bg: #C4BCB3;
-  --paper-surface: #CDC6BE;
-  --paper-ink: #1D1D1B;
-  --paper-accent: #C03F13;
-  --paper-border: rgba(29, 29, 27, 0.35);
-  --paper-border-strong: rgba(29, 29, 27, 0.72);
+  --paper-bg-deep: #B7AFA4;
+  --paper-surface: #CBC3B9;
+  --paper-ink: #1C1C19;
+  --paper-accent: #B43B12;
+  --paper-border: rgba(28, 28, 25, 0.44);
+  --paper-border-soft: rgba(28, 28, 25, 0.26);
+  --paper-border-strong: rgba(28, 28, 25, 0.88);
 }
 
 @theme inline {
@@ -14,9 +16,10 @@
   --color-surface: var(--paper-surface);
   --color-ink: var(--paper-ink);
   --color-terracotta: var(--paper-accent);
-  --font-display: var(--font-display), "Anton", Impact, sans-serif;
+  --font-display: var(--font-serif), "Instrument Serif", Georgia, serif;
   --font-serif: var(--font-serif), "Instrument Serif", Georgia, serif;
   --font-editorial: var(--font-cormorant), "Cormorant Garamond", Georgia, serif;
+  --font-masthead: var(--font-playfair), "Playfair Display", Georgia, serif;
   --font-mono: var(--font-mono), "Space Mono", ui-monospace, monospace;
 }
 
@@ -44,16 +47,21 @@ body {
   color: var(--paper-bg);
 }
 
-/* Custom hairline utilities matching archival newspaper printing rules */
-.paper-border {
-  border-color: var(--paper-border);
+/*
+ * Canopee-matched Heavy Condensed Vintage Serif Display
+ * Uses Instrument Serif's narrow condensed proportions + proportional em ink-stroke
+ * so every headline has authentic sharp bracketed serifs and woodtype weight.
+ */
+.font-canopee-like {
+  font-family: var(--font-serif), "Instrument Serif", Georgia, serif;
+  font-weight: 400;
+  text-transform: uppercase;
+  letter-spacing: -0.03em;
+  -webkit-text-stroke: 0.022em currentColor;
+  paint-order: stroke fill;
 }
 
-.paper-border-strong {
-  border-color: var(--paper-border-strong);
-}
-
-/* Editorial inverted Drop Cap */
+/* Editorial Drop Cap matching Niccolo Miranda's solid ink square block */
 .paper-drop-cap {
   float: left;
   display: inline-flex;
@@ -61,17 +69,36 @@ body {
   justify-content: center;
   background-color: var(--paper-ink);
   color: var(--paper-bg);
-  font-family: var(--font-display), "Anton", sans-serif;
-  font-size: 2.75rem;
-  line-height: 0.9;
-  padding: 0.45rem 0.7rem 0.35rem;
-  margin-right: 0.75rem;
-  margin-top: 0.25rem;
+  font-family: var(--font-serif), "Instrument Serif", Georgia, serif;
+  -webkit-text-stroke: 0.022em currentColor;
+  font-size: 3.35rem;
+  line-height: 0.8;
+  padding: 0.45rem 0.72rem 0.34rem;
+  margin-right: 0.65rem;
+  margin-top: 0.18rem;
   text-transform: uppercase;
-  letter-spacing: -0.02em;
 }
 
-/* Infinite marquee ticker */
+/* Vintage newspaper image color-grading treatment */
+.paper-photo-plate {
+  filter: sepia(0.28) contrast(1.06) brightness(0.95);
+}
+
+/* Slow continuous rotation for circular postal ink stamp */
+@keyframes paper-stamp-spin {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.animate-paper-stamp {
+  animation: paper-stamp-spin 26s linear infinite;
+}
+
+/* Seamless infinite marquee ticker */
 @keyframes paper-marquee-scroll {
   0% {
     transform: translate3d(0%, 0, 0);
@@ -92,12 +119,21 @@ body {
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .animate-paper-marquee {
+  .animate-paper-marquee,
+  .animate-paper-stamp {
     animation: none;
   }
 }
 
-/* Hide default cursor only when fine desktop pointer cursor is active */
+/* Soft physical paper shadow for overlapping endorsement deck */
+.paper-deck-shadow {
+  box-shadow: -14px 6px 28px rgba(0, 0, 0, 0.24), 0 2px 6px rgba(0, 0, 0, 0.12);
+}
+
+.paper-deck-shadow-active {
+  box-shadow: -20px 12px 36px rgba(0, 0, 0, 0.3), 0 4px 10px rgba(0, 0, 0, 0.16);
+}
+
 @media (pointer: fine) {
   body.custom-cursor-ready a,
   body.custom-cursor-ready button,

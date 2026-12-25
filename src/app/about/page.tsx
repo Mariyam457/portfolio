@@ -39,38 +39,37 @@ export default function AboutPage() {
   };
 
   return (
-    <div className="bg-[#C4BCB3] text-[#1D1D1B]">
+    <div className="bg-[#C4BCB3] text-[#1C1C19]">
       {/* Asymmetric Editorial Hero */}
-      <section className="border-b border-[rgba(29,29,27,0.35)] px-5 pt-10 pb-14 sm:px-8 sm:pt-14 md:px-10">
-        <div className="mx-auto grid max-w-[1800px] grid-cols-1 gap-10 lg:grid-cols-12">
+      <section className="border-b border-[rgba(28,28,25,0.42)] px-[2.5%] pt-8 pb-12 sm:pt-10">
+        <div className="mx-auto grid max-w-[1920px] grid-cols-1 gap-10 lg:grid-cols-12">
           <div className="flex flex-col justify-between gap-8 lg:col-span-7">
             <div>
-              {/* Pulsing terracotta availability badge */}
-              <div className="inline-flex items-center gap-2.5 rounded-full border border-[#1D1D1B]/35 bg-[#CDC6BE] px-4 py-1.5">
-                <span className="relative flex h-2.5 w-2.5">
-                  <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-[#C03F13] opacity-75" />
-                  <span className="relative inline-flex h-2.5 w-2.5 rounded-full bg-[#C03F13]" />
+              <div className="inline-flex items-center gap-2.5 border border-[#1C1C19] px-3.5 py-1">
+                <span className="relative flex h-2 w-2">
+                  <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-[#B43B12] opacity-75" />
+                  <span className="relative inline-flex h-2 w-2 rounded-full bg-[#B43B12]" />
                 </span>
                 <span className="font-mono text-[10px] font-bold tracking-[0.14em] uppercase">
                   {profile.availabilityLabel}
                 </span>
               </div>
 
-              <h1 className="mt-6 font-display text-[clamp(3.2rem,8.5vw,8.2rem)] leading-[0.86] tracking-[-0.04em] uppercase">
+              <h1 className="mt-5 font-canopee-like text-[clamp(3.6rem,9.2vw,9rem)] leading-[0.84] tracking-[-0.04em]">
                 ABOUT &<br />
-                EXPERIENCE
+                BIOGRAPHY
               </h1>
 
-              <p className="mt-5 font-serif text-2xl leading-[1.2] italic text-[#1D1D1B]/85 sm:text-3xl">
+              <p className="mt-4 font-serif text-[clamp(1.6rem,2.5vw,2.35rem)] leading-[1.2] italic text-[#1C1C19]/85">
                 {profile.headline} — {profile.location}
               </p>
             </div>
 
-            <div className="space-y-5 border-t border-[rgba(29,29,27,0.35)] pt-6">
+            <div className="space-y-5 border-t border-[rgba(28,28,25,0.42)] pt-6">
               {profile.extendedBio.map((paragraph, idx) => (
                 <p
                   key={idx}
-                  className="font-editorial text-xl leading-[1.5] text-[#1D1D1B]/90 sm:text-2xl"
+                  className="font-editorial text-[1.25rem] leading-[1.42] text-[#1C1C19] sm:text-[1.42rem]"
                 >
                   {idx === 0 && (
                     <span aria-hidden="true" className="paper-drop-cap">
@@ -83,68 +82,65 @@ export default function AboutPage() {
             </div>
           </div>
 
-          <div className="lg:col-span-5 lg:border-l lg:border-[rgba(29,29,27,0.35)] lg:pl-10">
-            <div className="aspect-[4/5] w-full overflow-hidden border border-[#1D1D1B] bg-[#CDC6BE]">
+          <div className="lg:col-span-5 lg:border-l lg:border-[rgba(28,28,25,0.42)] lg:pl-10">
+            <div className="aspect-[4/5] w-full overflow-hidden border border-[#1C1C19] bg-[#B8AEA1]">
               <EditorialArtwork
                 variant="editorial-portrait"
+                imageSrc={profile.portraitImage}
                 caption={`${profile.fullName} — Studio Plate`}
               />
             </div>
-            <div className="mt-4 flex items-center justify-between border-b border-[rgba(29,29,27,0.35)] pb-3 font-mono text-[10px] tracking-[0.14em] uppercase">
+            <div className="mt-3 flex items-center justify-between border-b border-[rgba(28,28,25,0.42)] pb-2.5 font-editorial text-lg italic">
               <span>{profile.fullName}</span>
-              <span className="text-[#C03F13]">{profile.location}</span>
+              <span className="text-[#B43B12]">{profile.location}</span>
             </div>
           </div>
         </div>
       </section>
 
-      {/* Experience & Education Print-Table Timeline */}
-      <section className="border-b border-[rgba(29,29,27,0.35)] px-5 py-14 sm:px-8 md:px-10">
-        <div className="mx-auto max-w-[1800px]">
-          <div className="mb-8 flex flex-wrap items-end justify-between gap-4">
-            <div>
-              <span className="font-mono text-[11px] font-bold tracking-[0.16em] text-[#C03F13] uppercase">
-                CHRONICLE // CAREER LEDGER
-              </span>
-              <h2 className="mt-1 font-display text-4xl tracking-[-0.02em] uppercase sm:text-5xl">
-                WORK EXPERIENCE
-              </h2>
-            </div>
-          </div>
+      {/* Experience & Education Print-Table Ledger */}
+      <section className="border-b border-[rgba(28,28,25,0.42)] px-[2.5%] py-12">
+        <div className="mx-auto max-w-[1920px]">
+          <span className="font-mono text-[10px] font-bold tracking-[0.16em] text-[#B43B12] uppercase">
+            CHRONICLE // CAREER LEDGER
+          </span>
+          <h2 className="mt-1 mb-6 font-canopee-like text-4xl sm:text-5xl">
+            WORK EXPERIENCE
+          </h2>
 
-          <div className="divide-y divide-[rgba(29,29,27,0.35)] border-y border-[rgba(29,29,27,0.35)]">
+          <div className="divide-y divide-[rgba(28,28,25,0.4)] border-y-2 border-[#1C1C19]">
             {experience.map((item) => (
               <div
                 key={`${item.organization}-${item.period}`}
-                className="grid grid-cols-1 gap-4 py-7 lg:grid-cols-12 lg:gap-8"
+                className="grid grid-cols-1 gap-4 py-6 lg:grid-cols-12 lg:gap-8"
               >
                 <div className="lg:col-span-3">
-                  <p className="font-mono text-xs font-bold tracking-[0.14em] text-[#C03F13] uppercase">
+                  <p className="font-mono text-xs font-bold tracking-[0.12em] text-[#B43B12] uppercase">
                     {item.period}
                   </p>
-                  <p className="mt-1 font-mono text-[11px] tracking-[0.12em] text-[#1D1D1B]/65 uppercase">
+                  <p className="mt-0.5 font-editorial text-base italic text-[#1C1C19]/75">
                     {item.location}
                   </p>
                 </div>
 
                 <div className="lg:col-span-4">
-                  <h3 className="font-display text-3xl leading-none tracking-[-0.02em] uppercase">
+                  <h3 className="font-canopee-like text-3xl leading-[0.92]">
                     {item.role}
                   </h3>
-                  <p className="mt-1.5 font-serif text-2xl italic text-[#1D1D1B]/80">
+                  <p className="mt-1 font-serif text-2xl italic text-[#1C1C19]/80">
                     {item.organization}
                   </p>
                 </div>
 
                 <div className="lg:col-span-5">
-                  <p className="font-editorial text-xl leading-[1.45]">
+                  <p className="font-editorial text-[1.2rem] leading-[1.4]">
                     {item.summary}
                   </p>
-                  <ul className="mt-3 space-y-1.5 border-l-2 border-[#1D1D1B]/35 pl-4">
+                  <ul className="mt-3 space-y-1.5 border-l border-[#1C1C19]/50 pl-4">
                     {item.highlights.map((hl) => (
                       <li
                         key={hl}
-                        className="font-editorial text-lg leading-[1.35] text-[#1D1D1B]/80"
+                        className="font-editorial text-lg leading-[1.32] text-[#1C1C19]/82"
                       >
                         {hl}
                       </li>
@@ -155,61 +151,60 @@ export default function AboutPage() {
             ))}
           </div>
 
-          {/* Education subsection */}
-          <div className="mt-12">
-            <h3 className="mb-6 font-display text-3xl tracking-[-0.02em] uppercase sm:text-4xl">
+          <div className="mt-10">
+            <h3 className="mb-5 font-canopee-like text-3xl sm:text-4xl">
               EDUCATION
             </h3>
-            <div className="grid grid-cols-1 divide-y divide-[rgba(29,29,27,0.35)] border border-[#1D1D1B] bg-[#CDC6BE] md:grid-cols-2 md:divide-x md:divide-y-0">
-              {education.map((edu) => (
-                <div key={edu.degree} className="p-6 sm:p-8">
-                  <span className="font-mono text-[11px] font-bold tracking-[0.14em] text-[#C03F13] uppercase">
-                    {edu.period}
-                  </span>
-                  <h4 className="mt-2 font-display text-2xl tracking-[-0.02em] uppercase sm:text-3xl">
-                    {edu.degree}
-                  </h4>
-                  <p className="mt-1 font-serif text-xl italic text-[#1D1D1B]/80">
-                    {edu.institution}
-                  </p>
-                  <p className="mt-3 font-editorial text-lg leading-[1.4] text-[#1D1D1B]/85">
-                    {edu.focus}
-                  </p>
-                </div>
-              ))}
+            <div className="border-2 border-[#1C1C19] p-2">
+              <div className="grid grid-cols-1 divide-y divide-dashed divide-[#1C1C19]/55 border border-dashed border-[#1C1C19]/60 md:grid-cols-2 md:divide-x md:divide-y-0">
+                {education.map((edu) => (
+                  <div key={edu.degree} className="p-6 sm:p-7">
+                    <span className="font-mono text-[10px] font-bold tracking-[0.14em] text-[#B43B12] uppercase">
+                      {edu.period}
+                    </span>
+                    <h4 className="mt-1.5 font-canopee-like text-2xl sm:text-3xl">
+                      {edu.degree}
+                    </h4>
+                    <p className="mt-1 font-serif text-xl italic text-[#1C1C19]/80">
+                      {edu.institution}
+                    </p>
+                    <p className="mt-2 font-editorial text-lg leading-[1.35] text-[#1C1C19]/85">
+                      {edu.focus}
+                    </p>
+                  </div>
+                ))}
+              </div>
             </div>
           </div>
         </div>
       </section>
 
-      {/* Categorized Technical Skills Grid */}
-      <section className="border-b border-[rgba(29,29,27,0.35)] px-5 py-14 sm:px-8 md:px-10">
-        <div className="mx-auto max-w-[1800px]">
-          <span className="font-mono text-[11px] font-bold tracking-[0.16em] text-[#C03F13] uppercase">
-            TOOLKIT // CAPABILITIES
+      {/* Technical Skills Matrix */}
+      <section className="border-b border-[rgba(28,28,25,0.42)] px-[2.5%] py-12">
+        <div className="mx-auto max-w-[1920px]">
+          <span className="font-mono text-[10px] font-bold tracking-[0.16em] text-[#B43B12] uppercase">
+            TOOLKIT // DISCIPLINES
           </span>
-          <h2 className="mt-1 mb-8 font-display text-4xl tracking-[-0.02em] uppercase sm:text-5xl">
+          <h2 className="mt-1 mb-6 font-canopee-like text-4xl sm:text-5xl">
             TECHNICAL SKILLS
           </h2>
 
-          <div className="grid grid-cols-1 divide-y divide-[rgba(29,29,27,0.35)] border border-[#1D1D1B] lg:grid-cols-3 lg:divide-x lg:divide-y-0">
+          <div className="grid grid-cols-1 divide-y divide-[rgba(28,28,25,0.4)] border-y-2 border-[#1C1C19] lg:grid-cols-3 lg:divide-x lg:divide-y-0">
             {skills.map((group) => (
-              <div key={group.category} className="p-6 sm:p-8">
-                <div className="flex items-center justify-between border-b border-[rgba(29,29,27,0.35)] pb-4">
-                  <h3 className="font-display text-3xl tracking-[-0.02em] uppercase">
-                    {group.category}
-                  </h3>
-                  <span className="font-mono text-xs font-bold text-[#C03F13]">
+              <div key={group.category} className="p-6 sm:p-7">
+                <div className="flex items-center justify-between border-b border-dashed border-[#1C1C19]/50 pb-3">
+                  <h3 className="font-canopee-like text-3xl">{group.category}</h3>
+                  <span className="font-mono text-xs font-bold text-[#B43B12]">
                     {group.code}
                   </span>
                 </div>
-                <ul className="mt-5 grid grid-cols-1 gap-2.5 sm:grid-cols-2 lg:grid-cols-1 xl:grid-cols-2">
+                <ul className="mt-4 grid grid-cols-1 gap-2 sm:grid-cols-2 lg:grid-cols-1 xl:grid-cols-2">
                   {group.items.map((skill) => (
                     <li
                       key={skill}
-                      className="flex items-center gap-2 font-mono text-xs tracking-[0.06em] uppercase"
+                      className="flex items-center gap-2 font-editorial text-lg font-medium"
                     >
-                      <span className="h-1.5 w-1.5 shrink-0 bg-[#1D1D1B]" />
+                      <span className="h-1 w-1 shrink-0 bg-[#1C1C19]" />
                       <span>{skill}</span>
                     </li>
                   ))}
@@ -220,190 +215,178 @@ export default function AboutPage() {
         </div>
       </section>
 
-      {/* Interactive Copy Email + Contact Inquiry Form */}
+      {/* Copy Email + Contact Dispatch Form */}
       <section
         id="contact"
-        className="border-b border-[rgba(29,29,27,0.35)] px-5 py-16 sm:px-8 md:px-10"
+        className="border-b border-[rgba(28,28,25,0.42)] px-[2.5%] py-14"
       >
-        <div className="mx-auto grid max-w-[1800px] grid-cols-1 gap-12 lg:grid-cols-12">
-          {/* Left: Direct Dispatch / Copy Email */}
+        <div className="mx-auto grid max-w-[1920px] grid-cols-1 gap-10 lg:grid-cols-12">
           <div className="flex flex-col justify-between gap-8 lg:col-span-5">
             <div>
-              <span className="font-mono text-[11px] font-bold tracking-[0.16em] text-[#C03F13] uppercase">
+              <span className="font-mono text-[10px] font-bold tracking-[0.16em] text-[#B43B12] uppercase">
                 DISPATCH // DIRECT LINE
               </span>
-              <h2 className="mt-2 font-display text-[clamp(3rem,6vw,5.5rem)] leading-[0.86] tracking-[-0.03em] uppercase">
+              <h2 className="mt-2 font-canopee-like text-[clamp(3.2rem,6vw,5.6rem)] leading-[0.85]">
                 LET&apos;S BUILD
                 <br />
                 TOGETHER
               </h2>
-              <p className="mt-5 font-editorial text-xl leading-[1.45] text-[#1D1D1B]/85 sm:text-2xl">
-                Open to senior software engineering roles, AI product engineering, and
-                bespoke interactive collaborations. Copy my email directly or dispatch
-                a note using the form.
+              <p className="mt-4 font-editorial text-[1.22rem] leading-[1.4] text-[#1C1C19]/88">
+                Available for senior engineering roles, AI product builds, and bespoke
+                interactive web projects. Copy my email directly or write via the
+                dispatch sheet.
               </p>
 
-              <div className="mt-7 flex flex-wrap items-center gap-3">
-                <button
-                  type="button"
-                  onClick={handleCopyEmail}
-                  data-cursor="COPY"
-                  className="inline-flex items-center gap-3 border-2 border-[#1D1D1B] bg-[#CDC6BE] px-5 py-3 font-mono text-xs font-bold tracking-[0.1em] uppercase transition-colors hover:bg-[#1D1D1B] hover:text-[#C4BCB3]"
-                >
-                  {copied ? (
-                    <>
-                      <Check className="h-4 w-4 text-[#C03F13]" />
-                      <span>{profile.email}</span>
-                      <span className="rounded-sm bg-[#C03F13] px-2 py-0.5 text-[10px] text-[#C4BCB3]">
-                        COPIED!
-                      </span>
-                    </>
-                  ) : (
-                    <>
-                      <Copy className="h-4 w-4" />
-                      <span>{profile.email}</span>
-                    </>
-                  )}
-                </button>
-              </div>
+              <button
+                type="button"
+                onClick={handleCopyEmail}
+                data-cursor="COPY"
+                className="mt-6 inline-flex items-center gap-3 border-2 border-[#1C1C19] bg-[#C4BCB3] px-5 py-3 font-mono text-xs font-bold tracking-[0.08em] uppercase transition-colors hover:bg-[#1C1C19] hover:text-[#C4BCB3]"
+              >
+                {copied ? (
+                  <>
+                    <Check className="h-4 w-4 text-[#B43B12]" />
+                    <span>{profile.email}</span>
+                    <span className="bg-[#B43B12] px-2 py-0.5 text-[10px] text-[#C4BCB3]">
+                      COPIED!
+                    </span>
+                  </>
+                ) : (
+                  <>
+                    <Copy className="h-4 w-4" />
+                    <span>{profile.email}</span>
+                  </>
+                )}
+              </button>
             </div>
 
-            <div className="border-t border-[rgba(29,29,27,0.35)] pt-6">
-              <p className="mb-3 font-mono text-[10px] tracking-[0.16em] text-[#1D1D1B]/65 uppercase">
-                CHANNELS
-              </p>
-              <div className="flex flex-wrap gap-4">
-                {socials.map((s) => (
+            <div className="flex flex-wrap items-center gap-3 border-t border-[rgba(28,28,25,0.42)] pt-5">
+              {socials.map((s, idx) => (
+                <span key={s.label} className="inline-flex items-center gap-3">
+                  {idx > 0 && <span className="opacity-50">•</span>}
                   <a
-                    key={s.label}
                     href={s.href}
                     target="_blank"
                     rel="noreferrer"
-                    className="font-mono text-xs font-bold tracking-[0.12em] uppercase underline-offset-4 hover:text-[#C03F13] hover:underline"
+                    className="font-canopee-like text-xl transition-colors hover:text-[#B43B12]"
                   >
-                    {s.label} ↗
+                    {s.label}
                   </a>
-                ))}
-              </div>
+                </span>
+              ))}
             </div>
           </div>
 
-          {/* Right: Editorial Contact Form (100% client-side, zero backend) */}
-          <div className="border border-[#1D1D1B] bg-[#CDC6BE] p-6 sm:p-8 lg:col-span-7">
-            {submitted ? (
-              <div className="flex min-h-[340px] flex-col items-start justify-center gap-4">
-                <span className="rounded-sm bg-[#C03F13] px-3 py-1 font-mono text-xs font-bold tracking-[0.16em] text-[#C4BCB3] uppercase">
-                  DISPATCH LOGGED
-                </span>
-                <h3 className="font-display text-4xl tracking-[-0.02em] uppercase sm:text-5xl">
-                  THANK YOU, {name.toUpperCase()}!
-                </h3>
-                <p className="max-w-lg font-editorial text-xl leading-[1.45] text-[#1D1D1B]/85">
-                  Your message has been drafted cleanly in this static preview. Because
-                  this portfolio runs 100% serverless with zero backend, you can wire
-                  this form to Formspree/Resend later—or reach out directly at{" "}
-                  <a
-                    href={`mailto:${profile.email}`}
-                    className="font-bold text-[#C03F13] underline"
-                  >
-                    {profile.email}
-                  </a>
-                  .
-                </p>
-                <button
-                  type="button"
-                  onClick={() => {
-                    setSubmitted(false);
-                    setName("");
-                    setEmail("");
-                    setMessage("");
-                  }}
-                  className="mt-2 border border-[#1D1D1B] px-5 py-2.5 font-mono text-xs font-bold tracking-[0.12em] uppercase transition-colors hover:bg-[#1D1D1B] hover:text-[#C4BCB3]"
-                >
-                  SEND ANOTHER NOTE
-                </button>
-              </div>
-            ) : (
-              <form onSubmit={handleSubmit} className="space-y-6">
-                <div className="flex items-center justify-between border-b border-[rgba(29,29,27,0.35)] pb-3">
-                  <span className="font-mono text-xs font-bold tracking-[0.14em] uppercase">
-                    INQUIRY FORM
+          {/* Dashed Broadsheet Dispatch Form */}
+          <div className="border-2 border-[#1C1C19] bg-[#C4BCB3] p-2.5 lg:col-span-7">
+            <div className="h-full border-2 border-dashed border-[#1C1C19]/55 p-6 sm:p-8">
+              {submitted ? (
+                <div className="flex min-h-[300px] flex-col items-start justify-center gap-4">
+                  <span className="bg-[#B43B12] px-3 py-1 font-mono text-[10px] font-bold tracking-[0.16em] text-[#C4BCB3] uppercase">
+                    DISPATCH RECEIVED
                   </span>
-                  <span className="font-mono text-[10px] tracking-[0.14em] text-[#1D1D1B]/65 uppercase">
-                    STATIC FRONTEND PREVIEW
-                  </span>
-                </div>
-
-                <div className="grid grid-cols-1 gap-6 sm:grid-cols-2">
-                  <div>
-                    <label
-                      htmlFor="contact-name"
-                      className="block font-mono text-[11px] font-bold tracking-[0.14em] uppercase"
+                  <h3 className="font-canopee-like text-4xl sm:text-5xl">
+                    THANK YOU, {name.toUpperCase()}!
+                  </h3>
+                  <p className="max-w-lg font-editorial text-xl leading-[1.4]">
+                    This portfolio runs 100% static with zero backend. Connect this form
+                    to Formspree or Resend anytime—or email directly at{" "}
+                    <a
+                      href={`mailto:${profile.email}`}
+                      className="font-bold text-[#B43B12] underline"
                     >
-                      YOUR NAME *
-                    </label>
-                    <input
-                      id="contact-name"
-                      type="text"
-                      required
-                      value={name}
-                      onChange={(e) => setName(e.target.value)}
-                      placeholder="Ada Lovelace"
-                      className="mt-2 w-full border border-[#1D1D1B]/45 bg-[#C4BCB3]/70 px-4 py-3 font-editorial text-xl text-[#1D1D1B] placeholder:text-[#1D1D1B]/45 focus:border-[#C03F13] focus:outline-none"
-                    />
-                  </div>
-                  <div>
-                    <label
-                      htmlFor="contact-email"
-                      className="block font-mono text-[11px] font-bold tracking-[0.14em] uppercase"
-                    >
-                      EMAIL ADDRESS *
-                    </label>
-                    <input
-                      id="contact-email"
-                      type="email"
-                      required
-                      value={email}
-                      onChange={(e) => setEmail(e.target.value)}
-                      placeholder="ada@studio.dev"
-                      className="mt-2 w-full border border-[#1D1D1B]/45 bg-[#C4BCB3]/70 px-4 py-3 font-editorial text-xl text-[#1D1D1B] placeholder:text-[#1D1D1B]/45 focus:border-[#C03F13] focus:outline-none"
-                    />
-                  </div>
-                </div>
-
-                <div>
-                  <label
-                    htmlFor="contact-message"
-                    className="block font-mono text-[11px] font-bold tracking-[0.14em] uppercase"
-                  >
-                    PROJECT OR ROLE DETAILS *
-                  </label>
-                  <textarea
-                    id="contact-message"
-                    rows={5}
-                    required
-                    value={message}
-                    onChange={(e) => setMessage(e.target.value)}
-                    placeholder="Share a brief overview, timeline, or engineering challenge..."
-                    className="mt-2 w-full resize-none border border-[#1D1D1B]/45 bg-[#C4BCB3]/70 px-4 py-3 font-editorial text-xl text-[#1D1D1B] placeholder:text-[#1D1D1B]/45 focus:border-[#C03F13] focus:outline-none"
-                  />
-                </div>
-
-                <div className="flex flex-wrap items-center justify-between gap-4 pt-2">
-                  <span className="font-mono text-[10px] tracking-[0.12em] text-[#1D1D1B]/65 uppercase">
-                    ZERO BACKEND · INSTANT PREVIEW
-                  </span>
+                      {profile.email}
+                    </a>
+                    .
+                  </p>
                   <button
-                    type="submit"
-                    data-cursor="SEND"
-                    className="inline-flex items-center gap-2.5 bg-[#1D1D1B] px-7 py-3.5 font-mono text-xs font-bold tracking-[0.14em] text-[#C4BCB3] uppercase transition-colors hover:bg-[#C03F13]"
+                    type="button"
+                    onClick={() => {
+                      setSubmitted(false);
+                      setName("");
+                      setEmail("");
+                      setMessage("");
+                    }}
+                    className="border border-[#1C1C19] px-5 py-2 font-mono text-xs font-bold uppercase hover:bg-[#1C1C19] hover:text-[#C4BCB3]"
                   >
-                    <span>DISPATCH MESSAGE</span>
-                    <Send className="h-3.5 w-3.5" />
+                    WRITE ANOTHER NOTE
                   </button>
                 </div>
-              </form>
-            )}
+              ) : (
+                <form onSubmit={handleSubmit} className="space-y-5">
+                  <div className="flex items-center justify-between border-b border-[rgba(28,28,25,0.4)] pb-3 font-mono text-[10px] font-bold tracking-[0.14em] uppercase">
+                    <span>CORRESPONDENCE SHEET</span>
+                    <span className="text-[#1C1C19]/60">FRONTEND ONLY</span>
+                  </div>
+
+                  <div className="grid grid-cols-1 gap-5 sm:grid-cols-2">
+                    <div>
+                      <label
+                        htmlFor="contact-name"
+                        className="block font-mono text-[10px] font-bold tracking-[0.14em] uppercase"
+                      >
+                        NAME *
+                      </label>
+                      <input
+                        id="contact-name"
+                        type="text"
+                        required
+                        value={name}
+                        onChange={(e) => setName(e.target.value)}
+                        placeholder="Ada Lovelace"
+                        className="mt-1.5 w-full border-b-2 border-[#1C1C19]/50 bg-transparent px-1 py-2.5 font-editorial text-xl text-[#1C1C19] placeholder:text-[#1C1C19]/40 focus:border-[#B43B12] focus:outline-none"
+                      />
+                    </div>
+                    <div>
+                      <label
+                        htmlFor="contact-email"
+                        className="block font-mono text-[10px] font-bold tracking-[0.14em] uppercase"
+                      >
+                        EMAIL *
+                      </label>
+                      <input
+                        id="contact-email"
+                        type="email"
+                        required
+                        value={email}
+                        onChange={(e) => setEmail(e.target.value)}
+                        placeholder="ada@studio.dev"
+                        className="mt-1.5 w-full border-b-2 border-[#1C1C19]/50 bg-transparent px-1 py-2.5 font-editorial text-xl text-[#1C1C19] placeholder:text-[#1C1C19]/40 focus:border-[#B43B12] focus:outline-none"
+                      />
+                    </div>
+                  </div>
+
+                  <div>
+                    <label
+                      htmlFor="contact-message"
+                      className="block font-mono text-[10px] font-bold tracking-[0.14em] uppercase"
+                    >
+                      MESSAGE *
+                    </label>
+                    <textarea
+                      id="contact-message"
+                      rows={4}
+                      required
+                      value={message}
+                      onChange={(e) => setMessage(e.target.value)}
+                      placeholder="Write a brief note about your role, project, or timeline..."
+                      className="mt-1.5 w-full resize-none border-b-2 border-[#1C1C19]/50 bg-transparent px-1 py-2.5 font-editorial text-xl text-[#1C1C19] placeholder:text-[#1C1C19]/40 focus:border-[#B43B12] focus:outline-none"
+                    />
+                  </div>
+
+                  <div className="flex justify-end pt-2">
+                    <button
+                      type="submit"
+                      data-cursor="SEND"
+                      className="inline-flex items-center gap-2.5 bg-[#1C1C19] px-7 py-3 font-mono text-xs font-bold tracking-[0.14em] text-[#C4BCB3] uppercase transition-colors hover:bg-[#B43B12]"
+                    >
+                      <span>DISPATCH NOTE</span>
+                      <Send className="h-3.5 w-3.5" />
+                    </button>
+                  </div>
+                </form>
+              )}
+            </div>
           </div>
         </div>
       </section>

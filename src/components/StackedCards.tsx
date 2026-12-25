@@ -1,109 +1,84 @@
 "use client";
 
 import { useState } from "react";
-import { motion } from "framer-motion";
 import { PORTFOLIO_DATA } from "@/data/portfolio";
 
+/**
+ * Exact Niccolo Miranda 4-card overlapping vintage paper deck:
+ * - Outer 2px solid #1C1C19 border, rounded-[10px], #C4BCB3 paper stock
+ * - Inner FULL 4-sided 2px dashed border wrapping the entire card
+ * - Soft realistic paper drop shadow (not comic hard offset)
+ * - Hovering any card smoothly slides all cards to its RIGHT sideways (translateX),
+ *   parting the physical deck like archival index cards!
+ */
 export function StackedCards() {
-  const [activeId, setActiveId] = useState<string | null>(null);
+  const [hoveredIdx, setHoveredIdx] = useState<number | null>(null);
   const cards = PORTFOLIO_DATA.endorsements;
 
   return (
     <section
-      aria-label="Endorsements & Highlights"
-      className="border-b border-[rgba(29,29,27,0.35)] px-5 py-16 sm:px-8 sm:py-20 md:px-10 md:py-24"
+      aria-label="Testimonials card deck"
+      className="overflow-x-clip border-b border-[rgba(28,28,25,0.42)] px-[2.5%] py-14 sm:py-16 md:py-20"
     >
-      <div className="mx-auto max-w-[1800px]">
-        <div className="mb-10 flex flex-col gap-3 sm:flex-row sm:items-end sm:justify-between">
-          <div>
-            <p className="font-mono text-[11px] tracking-[0.18em] text-[#C03F13] uppercase">
-              SECTION VII — ENDORSEMENTS
-            </p>
-            <h2 className="mt-1 font-display text-4xl leading-none tracking-[-0.03em] uppercase sm:text-5xl md:text-6xl">
-              WORDS IN PRINT
-            </h2>
-          </div>
-          <p className="font-mono text-[11px] tracking-[0.14em] text-[#1D1D1B]/70 uppercase">
-            HOVER OR TAP A CARD TO EXPAND
-          </p>
-        </div>
-
-        {/* Desktop overlapping horizontal stack with Framer Motion spring fanning */}
+      <div className="mx-auto max-w-[1920px]">
         <div
-          className="relative flex flex-col gap-5 lg:flex-row lg:items-stretch lg:gap-0 lg:py-4"
-          data-cursor="DRAG"
+          className="flex flex-col gap-5 lg:flex-row lg:items-stretch lg:gap-0 lg:py-4"
+          data-cursor="OPEN"
         >
           {cards.map((card, index) => {
-            const isActive = activeId === card.id;
-            const activeIndex = cards.findIndex((c) => c.id === activeId);
-            const pushRight = activeId !== null && index > activeIndex;
+            const isActive = hoveredIdx === index;
+            const shiftRight = hoveredIdx !== null && index > hoveredIdx;
 
             return (
-              <motion.article
+              <article
                 key={card.id}
-                layout
-                onMouseEnter={() => setActiveId(card.id)}
-                onMouseLeave={() => setActiveId(null)}
+                onMouseEnter={() => setHoveredIdx(index)}
+                onMouseLeave={() => setHoveredIdx(null)}
                 onClick={() =>
-                  setActiveId((prev) => (prev === card.id ? null : card.id))
+                  setHoveredIdx((prev) => (prev === index ? null : index))
                 }
-                animate={{
-                  y: isActive ? -14 : 0,
-                  x: pushRight ? 64 : 0,
-                  rotate: isActive ? 0 : index % 2 === 0 ? -0.9 : 0.9,
-                }}
-                transition={{
-                  type: "spring",
-                  stiffness: 290,
-                  damping: 26,
-                  mass: 0.85,
-                }}
                 style={{
-                  zIndex: isActive ? 30 : 10 + index,
+                  zIndex: 10 + index,
+                  transform: shiftRight
+                    ? "translateX(54%)"
+                    : isActive
+                      ? "translateY(-10px)"
+                      : "translateX(0%)",
+                  transition: "transform 0.55s cubic-bezier(0.22, 1, 0.36, 1), background-color 0.3s ease",
                 }}
-                className={`relative flex min-h-[280px] w-full flex-col justify-between rounded-xl border-2 border-[#1D1D1B] bg-[#C4BCB3] p-6 transition-shadow duration-300 sm:p-7 lg:min-h-[340px] lg:w-[32%] lg:flex-shrink-0 ${
-                  index > 0 ? "lg:-ml-20" : ""
+                className={`relative w-full rounded-[10px] border-2 border-[#1C1C19] bg-[#C4BCB3] p-[10px] lg:w-[39%] lg:flex-shrink-0 ${
+                  index > 0 ? "lg:-ml-[19%]" : ""
                 } ${
                   isActive
-                    ? "bg-[#CDC6BE] shadow-[10px_14px_0px_#1D1D1B]"
-                    : "shadow-[5px_7px_0px_rgba(29,29,27,0.85)]"
+                    ? "bg-[#CDC6BE] paper-deck-shadow-active"
+                    : "paper-deck-shadow"
                 }`}
               >
-                {/* Inner dashed print frame */}
-                <div className="flex flex-col gap-4 border-b border-dashed border-[#1D1D1B]/45 pb-5">
-                  <div className="flex items-center justify-between">
-                    <span className="rounded-sm bg-[#1D1D1B] px-2 py-0.5 font-mono text-[10px] font-bold tracking-[0.14em] text-[#C4BCB3] uppercase">
-                      {card.issueNumber}
-                    </span>
-                    <span
-                      className={`h-2.5 w-2.5 rounded-full transition-colors duration-200 ${
-                        isActive ? "bg-[#C03F13]" : "bg-[#1D1D1B]/30"
-                      }`}
-                    />
-                  </div>
-                  <p className="font-editorial text-xl leading-[1.36] font-medium text-[#1D1D1B] sm:text-2xl">
+                {/* Inner FULL 4-sided dashed print frame */}
+                <div className="flex h-full min-h-[280px] flex-col justify-between rounded-[6px] border-2 border-dashed border-[#1C1C19]/60 p-6 sm:p-7 lg:min-h-[320px]">
+                  <p className="font-editorial text-[1.45rem] leading-[1.3] font-medium text-[#1C1C19] underline decoration-[#1C1C19]/25 decoration-1 underline-offset-[5px] sm:text-[1.72rem]">
                     “{card.quote}”
                   </p>
-                </div>
 
-                <div className="mt-5 flex items-center gap-3.5 pt-1">
-                  <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-full border border-[#1D1D1B] bg-[#1D1D1B] font-display text-lg text-[#C4BCB3]">
-                    {card.author
-                      .split(" ")
-                      .map((part) => part[0])
-                      .join("")
-                      .slice(0, 2)}
-                  </div>
-                  <div>
-                    <p className="font-display text-lg tracking-[0.02em] text-[#1D1D1B] uppercase">
-                      {card.author}
-                    </p>
-                    <p className="font-mono text-[10px] tracking-[0.12em] text-[#1D1D1B]/70 uppercase">
-                      {card.role} · {card.company}
-                    </p>
+                  <div className="mt-8 flex items-center gap-3.5">
+                    <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-full border border-[#1C1C19] bg-[#282622] font-serif text-lg italic text-[#C4BCB3]">
+                      {card.author
+                        .split(" ")
+                        .map((part) => part[0])
+                        .join("")
+                        .slice(0, 2)}
+                    </div>
+                    <div className="leading-tight">
+                      <p className="font-canopee-like text-[1.3rem] text-[#1C1C19]">
+                        {card.author}
+                      </p>
+                      <p className="mt-0.5 font-editorial text-[15px] text-[#1C1C19]/80">
+                        {card.role}, <span className="font-semibold">{card.company}</span>
+                      </p>
+                    </div>
                   </div>
                 </div>
-              </motion.article>
+              </article>
             );
           })}
         </div>

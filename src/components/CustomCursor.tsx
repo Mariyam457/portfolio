@@ -105,10 +105,10 @@ export function CustomCursor() {
         transition={{ type: "spring", stiffness: 450, damping: 32 }}
         className={`flex items-center justify-center rounded-full border transition-colors duration-200 ${
           hasLabel
-            ? "min-w-[68px] border-[#C03F13] bg-[#1D1D1B] px-3.5 py-1.5 text-[#C4BCB3] shadow-[0_6px_20px_rgba(29,29,27,0.28)]"
+            ? "min-w-[68px] border-[#B43B12] bg-[#1C1C19] px-3.5 py-1.5 text-[#C4BCB3] shadow-[0_6px_20px_rgba(28,28,25,0.28)]"
             : isInteractive
-              ? "h-4 w-4 border-[#C03F13] bg-[#C03F13]/20"
-              : "h-3 w-3 border-[#1D1D1B] bg-[#1D1D1B]"
+              ? "h-4 w-4 border-[#B43B12] bg-[#B43B12]/20"
+              : "h-3 w-3 border-[#1C1C19] bg-[#1C1C19]"
         }`}
       >
         {hasLabel && (

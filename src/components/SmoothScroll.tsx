@@ -58,7 +58,7 @@ export function SmoothScroll() {
       if (target) {
         setTimeout(() => {
           if (lenisRef.current) {
-            lenisRef.current.scrollTo(target as HTMLElement, { offset: -84 });
+            lenisRef.current.scrollTo(target as HTMLElement, { offset: -76 });
           } else {
             target.scrollIntoView({ behavior: "smooth" });
           }
