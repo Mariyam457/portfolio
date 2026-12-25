@@ -1,242 +1,211 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import Link from "next/link";
-import { AnimatePresence, motion, useMotionValue, useSpring } from "framer-motion";
-import { ArrowUpRight, LayoutGrid, List } from "lucide-react";
-import { PORTFOLIO_DATA, type Project, type ProjectCategory } from "@/data/portfolio";
+import gsap from "gsap";
+import { ScrollTrigger } from "gsap/ScrollTrigger";
+import { PORTFOLIO_DATA, type Project } from "@/data/portfolio";
 import { EditorialArtwork } from "@/components/EditorialArtwork";
 import { Marquee } from "@/components/Marquee";
 import { ProjectCard } from "@/components/ProjectCard";
 
-const CATEGORIES: Array<"ALL" | ProjectCategory> = [
-  "ALL",
-  "AI & ML",
-  "FULL-STACK",
-  "3D & MOTION",
-];
+gsap.registerPlugin(ScrollTrigger);
 
 export default function WorkPage() {
-  const [selectedCategory, setSelectedCategory] = useState<"ALL" | ProjectCategory>("ALL");
-  const [viewMode, setViewMode] = useState<"grid" | "list">("grid");
-  const [hoveredProject, setHoveredProject] = useState<Project | null>(null);
+  const rootRef = useRef<HTMLDivElement | null>(null);
+  const previewRef = useRef<HTMLDivElement | null>(null);
+  const xTo = useRef<gsap.QuickToFunc | null>(null);
+  const yTo = useRef<gsap.QuickToFunc | null>(null);
+  const [hovered, setHovered] = useState<Project | null>(null);
 
-  const previewX = useMotionValue(0);
-  const previewY = useMotionValue(0);
-  const smoothX = useSpring(previewX, { stiffness: 260, damping: 28 });
-  const smoothY = useSpring(previewY, { stiffness: 260, damping: 28 });
+  const { projects } = PORTFOLIO_DATA;
+  const total = projects.length.toString().padStart(2, "0");
 
-  const filteredProjects =
-    selectedCategory === "ALL"
-      ? PORTFOLIO_DATA.projects
-      : PORTFOLIO_DATA.projects.filter((p) => p.category === selectedCategory);
+  useEffect(() => {
+    const root = rootRef.current;
+    const preview = previewRef.current;
+    if (!root) return;
 
-  const totalCount = PORTFOLIO_DATA.projects.length.toString().padStart(2, "0");
+    if (preview) {
+      xTo.current = gsap.quickTo(preview, "x", { duration: 0.55, ease: "power3.out" });
+      yTo.current = gsap.quickTo(preview, "y", { duration: 0.55, ease: "power3.out" });
+    }
 
-  const handleRowMouseMove = (event: React.MouseEvent<HTMLDivElement>) => {
-    previewX.set(event.clientX + 26);
-    previewY.set(event.clientY - 95);
+    const prefersReducedMotion = window.matchMedia(
+      "(prefers-reduced-motion: reduce)"
+    ).matches;
+    if (prefersReducedMotion) return;
+
+    const ctx = gsap.context(() => {
+      gsap.fromTo(
+        "[data-work-mask]",
+        { yPercent: 110 },
+        { yPercent: 0, duration: 1, stagger: 0.08, ease: "power4.out", delay: 0.1 }
+      );
+
+      gsap.fromTo(
+        "[data-work-row]",
+        { yPercent: 40, opacity: 0 },
+        {
+          yPercent: 0,
+          opacity: 1,
+          duration: 0.8,
+          stagger: 0.06,
+          ease: "power3.out",
+          delay: 0.35,
+        }
+      );
+
+      gsap.utils.toArray<HTMLElement>("[data-plate-reveal]").forEach((el) => {
+        const img = el.querySelector("img");
+        const tl = gsap.timeline({
+          scrollTrigger: { trigger: el, start: "top 88%", once: true },
+        });
+        tl.fromTo(
+          el,
+          { clipPath: "inset(100% 0% 0% 0%)" },
+          {
+            clipPath: "inset(0% 0% 0% 0%)",
+            duration: 1,
+            ease: "power4.out",
+            clearProps: "clipPath",
+          }
+        );
+        if (img) {
+          tl.fromTo(img, { scale: 1.18 }, { scale: 1, duration: 1.2, ease: "power3.out" }, 0);
+        }
+      });
+    }, root);
+
+    return () => ctx.revert();
+  }, []);
+
+  const handleListMove = (e: React.MouseEvent<HTMLDivElement>) => {
+    xTo.current?.(e.clientX + 28);
+    yTo.current?.(e.clientY - 110);
   };
 
   return (
-    <div className="bg-[#C4BCB3] text-[#1C1C19]">
-      {/* Broadsheet Archive Masthead */}
-      <section className="border-b border-[rgba(28,28,25,0.42)] px-[2.5%] pt-8 pb-7 sm:pt-10">
+    <div ref={rootRef} className="bg-[#C4BCB3] text-[#1C1C19]">
+      {/* Masthead */}
+      <section className="border-b border-[rgba(28,28,25,0.42)] px-[2.5%] pt-8 pb-6 sm:pt-10">
         <div className="mx-auto max-w-[1920px]">
-          <div className="flex flex-wrap items-center justify-between gap-3 border-b border-[rgba(28,28,25,0.42)] pb-3 font-editorial text-lg">
-            <span>Complete Index — Archival Edition</span>
-            <span className="font-mono text-[11px] tracking-[0.14em] text-[#1C1C19]/70 uppercase">
-              {filteredProjects.length.toString().padStart(2, "0")} / {totalCount} ENTRIES
-            </span>
+          <div className="flex items-center justify-between border-b border-[rgba(28,28,25,0.42)] pb-3 font-editorial text-lg">
+            <span>A selection of the latest work</span>
+            <span>({total}) Projects</span>
           </div>
 
           <div className="mt-5 overflow-hidden bg-[#1C1C19] px-4 py-3 text-center text-[#C4BCB3] sm:py-4">
-            <h1 className="font-canopee-like text-[clamp(3.6rem,11vw,11rem)] leading-[0.84] tracking-[-0.04em]">
-              SELECTED WORK ({totalCount})
-            </h1>
+            <div className="overflow-hidden">
+              <h1
+                data-work-mask
+                className="font-canopee-like text-[clamp(4rem,15vw,15rem)] leading-[0.82] tracking-[-0.035em] whitespace-nowrap"
+              >
+                ALL WORK!
+              </h1>
+            </div>
           </div>
 
-          {/* Sharp editorial controls: inverted ink tabs w/ layoutId + view toggle */}
-          <div className="mt-6 flex flex-col gap-4 border-t border-[rgba(28,28,25,0.3)] pt-5 sm:flex-row sm:items-center sm:justify-between">
-            <div
-              role="tablist"
-              aria-label="Filter projects by category"
-              className="flex flex-wrap items-center gap-2"
-            >
-              {CATEGORIES.map((category) => {
-                const isActive = selectedCategory === category;
-                return (
-                  <button
-                    key={category}
-                    type="button"
-                    role="tab"
-                    aria-selected={isActive}
-                    onClick={() => setSelectedCategory(category)}
-                    className={`relative border border-[#1C1C19] px-4 py-1.5 font-mono text-[11px] font-bold tracking-[0.12em] uppercase transition-colors ${
-                      isActive ? "text-[#C4BCB3]" : "text-[#1C1C19] hover:bg-[#1C1C19]/10"
-                    }`}
-                  >
-                    {isActive && (
-                      <motion.span
-                        layoutId="work-filter-pill"
-                        transition={{ type: "spring", stiffness: 400, damping: 32 }}
-                        className="absolute inset-0 bg-[#1C1C19]"
-                      />
-                    )}
-                    <span className="relative z-10">{category}</span>
-                  </button>
-                );
-              })}
-            </div>
+          <p className="mt-4 text-center font-editorial text-[15px] text-[#1C1C19]/80">
+            <strong className="font-bold uppercase tracking-[0.04em]">TIP!</strong>{" "}
+            Hover a title to preview, click to read the full story
+          </p>
+        </div>
+      </section>
 
-            <div className="inline-flex items-center self-start border border-[#1C1C19]">
-              <button
-                type="button"
-                onClick={() => setViewMode("grid")}
-                className={`inline-flex items-center gap-1.5 px-3.5 py-1.5 font-mono text-[11px] font-bold tracking-[0.12em] uppercase transition-colors ${
-                  viewMode === "grid"
-                    ? "bg-[#1C1C19] text-[#C4BCB3]"
-                    : "text-[#1C1C19] hover:text-[#B43B12]"
-                }`}
-              >
-                <LayoutGrid className="h-3.5 w-3.5" />
-                <span>GRID</span>
-              </button>
-              <button
-                type="button"
-                onClick={() => setViewMode("list")}
-                className={`inline-flex items-center gap-1.5 border-l border-[#1C1C19] px-3.5 py-1.5 font-mono text-[11px] font-bold tracking-[0.12em] uppercase transition-colors ${
-                  viewMode === "list"
-                    ? "bg-[#1C1C19] text-[#C4BCB3]"
-                    : "text-[#1C1C19] hover:text-[#B43B12]"
-                }`}
-              >
-                <List className="h-3.5 w-3.5" />
-                <span>LEDGER</span>
-              </button>
+      {/* Editorial index list with cursor-following preview plate */}
+      <section className="border-b border-[rgba(28,28,25,0.42)] px-[2.5%] py-8 sm:py-10">
+        <div
+          className="relative mx-auto max-w-[1920px]"
+          onMouseMove={handleListMove}
+          onMouseLeave={() => setHovered(null)}
+        >
+          <div className="hidden grid-cols-12 border-b border-[#1C1C19] pb-2 font-editorial text-[15px] italic text-[#1C1C19]/70 md:grid">
+            <span className="col-span-1">No.</span>
+            <span className="col-span-6">Project</span>
+            <span className="col-span-3">Client</span>
+            <span className="col-span-2 text-right">Year</span>
+          </div>
+
+          <ul>
+            {projects.map((project, idx) => {
+              const isDimmed = hovered !== null && hovered.slug !== project.slug;
+              return (
+                <li
+                  key={project.slug}
+                  className="overflow-hidden border-b border-[rgba(28,28,25,0.38)]"
+                >
+                  <div data-work-row>
+                    <Link
+                      href={`/work/${project.slug}`}
+                      data-cursor="VIEW"
+                      onMouseEnter={() => setHovered(project)}
+                      className={`group grid grid-cols-12 items-baseline gap-2 py-4 transition-opacity duration-300 sm:py-5 ${
+                        isDimmed ? "opacity-35" : "opacity-100"
+                      }`}
+                    >
+                      <span className="col-span-2 font-editorial text-lg text-[#1C1C19]/60 md:col-span-1">
+                        {(idx + 1).toString().padStart(2, "0")}
+                      </span>
+                      <span className="col-span-10 flex items-center gap-3 md:col-span-6">
+                        <span className="font-canopee-like text-[clamp(2.2rem,5.2vw,5.4rem)] leading-[0.9] transition-transform duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:translate-x-3">
+                          {project.title}
+                        </span>
+                        {project.isNew && (
+                          <span className="rounded-[2px] bg-[#B43B12] px-1.5 py-[3px] font-mono text-[9px] font-bold leading-none tracking-[0.08em] text-[#C4BCB3]">
+                            NEW
+                          </span>
+                        )}
+                      </span>
+                      <span className="col-span-8 col-start-3 font-editorial text-lg italic md:col-span-3 md:col-start-auto">
+                        {project.client}
+                      </span>
+                      <span className="col-span-2 text-right font-editorial text-lg">
+                        {project.year}
+                      </span>
+                    </Link>
+                  </div>
+                </li>
+              );
+            })}
+          </ul>
+
+          {/* Floating preview */}
+          <div
+            ref={previewRef}
+            aria-hidden="true"
+            className="pointer-events-none fixed top-0 left-0 z-30 hidden w-[320px] lg:block"
+          >
+            <div
+              className={`aspect-[16/10] w-full overflow-hidden border border-[#1C1C19] bg-[#B8AEA1] shadow-[0_18px_40px_rgba(28,28,25,0.28)] transition-[opacity,transform] duration-300 ease-out ${
+                hovered ? "scale-100 opacity-100" : "scale-90 opacity-0"
+              }`}
+            >
+              {hovered && (
+                <EditorialArtwork
+                  variant={hovered.artworkVariant}
+                  imageSrc={hovered.imagePath}
+                  caption={hovered.artworkCaption}
+                />
+              )}
             </div>
           </div>
         </div>
       </section>
 
-      {/* Projects Grid / Ledger */}
-      <section className="relative border-b border-[rgba(28,28,25,0.42)] px-[2.5%] py-10 sm:py-12">
-        <div className="mx-auto max-w-[1920px]">
-          {viewMode === "grid" ? (
-            <motion.div
-              layout
-              className="grid grid-cols-1 gap-x-8 gap-y-10 md:grid-cols-2 lg:grid-cols-3"
+      {/* Broadsheet plates grid — 3 columns separated by hairline rules */}
+      <section className="border-b border-[rgba(28,28,25,0.42)] px-[2.5%] py-8 sm:py-10">
+        <div className="mx-auto grid max-w-[1920px] grid-cols-1 gap-y-10 md:grid-cols-2 lg:grid-cols-3">
+          {projects.map((project, idx) => (
+            <div
+              key={project.slug}
+              className={`md:px-6 ${
+                idx % 3 !== 0 ? "lg:border-l lg:border-[rgba(28,28,25,0.42)]" : "lg:pl-0"
+              } ${idx % 3 === 2 ? "lg:pr-0" : ""}`}
             >
-              <AnimatePresence mode="popLayout">
-                {filteredProjects.map((project, idx) => (
-                  <motion.div
-                    key={project.slug}
-                    layout
-                    initial={{ opacity: 0, y: 16 }}
-                    animate={{ opacity: 1, y: 0 }}
-                    exit={{ opacity: 0, scale: 0.96 }}
-                    transition={{ duration: 0.32, delay: idx * 0.04 }}
-                    className="border-b border-dashed border-[rgba(28,28,25,0.4)] pb-7"
-                  >
-                    <ProjectCard project={project} />
-                    <div className="mt-3 flex flex-wrap gap-2 font-mono text-[10px] tracking-[0.1em] text-[#1C1C19]/70 uppercase">
-                      {project.techStack.slice(0, 3).map((tag, i) => (
-                        <span key={tag} className="inline-flex items-center gap-2">
-                          {i > 0 && <span aria-hidden="true">·</span>}
-                          <span>{tag}</span>
-                        </span>
-                      ))}
-                    </div>
-                  </motion.div>
-                ))}
-              </AnimatePresence>
-            </motion.div>
-          ) : (
-            <div onMouseMove={handleRowMouseMove} className="relative">
-              <div className="hidden grid-cols-12 border-b-2 border-[#1C1C19] pb-2.5 font-mono text-[10px] font-bold tracking-[0.16em] text-[#1C1C19]/70 uppercase md:grid">
-                <span className="col-span-1">NO.</span>
-                <span className="col-span-4">PROJECT</span>
-                <span className="col-span-2">CATEGORY</span>
-                <span className="col-span-3">STACK</span>
-                <span className="col-span-1">YEAR</span>
-                <span className="col-span-1 text-right">OPEN</span>
-              </div>
-
-              <div className="divide-y divide-[rgba(28,28,25,0.38)]">
-                {filteredProjects.map((project, idx) => (
-                  <Link
-                    key={project.slug}
-                    href={`/work/${project.slug}`}
-                    data-cursor="VIEW"
-                    onMouseEnter={() => setHoveredProject(project)}
-                    onMouseLeave={() => setHoveredProject(null)}
-                    className="group grid grid-cols-1 items-center gap-3 py-5 transition-colors duration-200 hover:bg-[#1C1C19]/[0.05] md:grid-cols-12 md:px-2"
-                  >
-                    <span className="font-mono text-xs text-[#1C1C19]/60 md:col-span-1">
-                      {(idx + 1).toString().padStart(2, "0")}
-                    </span>
-
-                    <div className="flex items-center gap-2.5 md:col-span-4">
-                      <span className="font-canopee-like text-3xl leading-none transition-colors group-hover:text-[#B43B12] sm:text-4xl">
-                        {project.title}
-                      </span>
-                      {project.isNew && (
-                        <span className="rounded-[2px] bg-[#B43B12] px-1.5 py-[2px] font-mono text-[9px] font-bold text-[#C4BCB3] uppercase">
-                          NEW
-                        </span>
-                      )}
-                    </div>
-
-                    <span className="font-mono text-xs font-bold tracking-[0.1em] uppercase md:col-span-2">
-                      {project.category}
-                    </span>
-
-                    <div className="flex flex-wrap gap-1.5 font-editorial text-base text-[#1C1C19]/80 md:col-span-3">
-                      {project.techStack.slice(0, 3).join(" · ")}
-                    </div>
-
-                    <span className="font-mono text-xs md:col-span-1">{project.year}</span>
-
-                    <span className="flex items-center justify-end gap-1 font-mono text-xs font-bold tracking-[0.1em] uppercase group-hover:text-[#B43B12] md:col-span-1">
-                      <span>CASE</span>
-                      <ArrowUpRight className="h-4 w-4 transition-transform duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
-                    </span>
-                  </Link>
-                ))}
-              </div>
-
-              {/* Soft paper floating preview card in Ledger mode */}
-              <AnimatePresence>
-                {hoveredProject && (
-                  <motion.div
-                    aria-hidden="true"
-                    style={{ x: smoothX, y: smoothY }}
-                    initial={{ opacity: 0, scale: 0.92 }}
-                    animate={{ opacity: 1, scale: 1 }}
-                    exit={{ opacity: 0, scale: 0.92 }}
-                    transition={{ duration: 0.16 }}
-                    className="paper-deck-shadow pointer-events-none fixed top-0 left-0 z-30 hidden w-[300px] border-2 border-[#1C1C19] bg-[#C4BCB3] p-2 lg:block"
-                  >
-                    <div className="border border-dashed border-[#1C1C19]/60 p-1.5">
-                      <div className="aspect-[16/10] w-full overflow-hidden border border-[#1C1C19]">
-                        <EditorialArtwork
-                          variant={hoveredProject.artworkVariant}
-                          imageSrc={hoveredProject.imagePath}
-                          caption={hoveredProject.artworkCaption}
-                        />
-                      </div>
-                      <div className="mt-1.5 flex items-center justify-between font-editorial text-sm">
-                        <span className="font-semibold">{hoveredProject.client}</span>
-                        <span className="font-mono text-[10px] text-[#B43B12]">
-                          {hoveredProject.year}
-                        </span>
-                      </div>
-                    </div>
-                  </motion.div>
-                )}
-              </AnimatePresence>
+              <ProjectCard project={project} />
             </div>
-          )}
+          ))}
         </div>
       </section>
 

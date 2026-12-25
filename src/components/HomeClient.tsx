@@ -29,29 +29,96 @@ function DropCapText({ text }: { text: string }) {
 
 export function HomeClient() {
   const rootRef = useRef<HTMLDivElement | null>(null);
+  const carouselTrackRef = useRef<HTMLDivElement | null>(null);
   const stampId = useId().replace(/:/g, "");
   const { profile, projects, ledgerStats, collageSection } = PORTFOLIO_DATA;
 
-  // Draggable Top 3-Column Carousel
+  // Draggable Top 3-Column Carousel with live elastic pointer tracking
   const pairCount = Math.max(1, Math.floor(projects.length / 2));
   const [pairIndex, setPairIndex] = useState(0);
   const dragStartXRef = useRef<number | null>(null);
+  const didDragRef = useRef(false);
 
-  const cycleNext = () => setPairIndex((prev) => (prev + 1) % pairCount);
+  // Only the two project card columns move — the centre "ALL WORK!" panel stays fixed.
+  const getCarouselCards = () =>
+    carouselTrackRef.current
+      ? Array.from(
+          carouselTrackRef.current.querySelectorAll<HTMLElement>("[data-carousel-card]")
+        )
+      : [];
+
+  const animatePairChange = (nextIdx: number, direction: number) => {
+    const cards = getCarouselCards();
+    const prefersReducedMotion = window.matchMedia(
+      "(prefers-reduced-motion: reduce)"
+    ).matches;
+    if (cards.length === 0 || prefersReducedMotion) {
+      setPairIndex(nextIdx);
+      return;
+    }
+
+    gsap.to(cards, {
+      x: direction * -48,
+      opacity: 0,
+      duration: 0.22,
+      ease: "power2.in",
+      overwrite: true,
+      onComplete: () => {
+        setPairIndex(nextIdx);
+        gsap.fromTo(
+          cards,
+          { x: direction * 48, opacity: 0 },
+          {
+            x: 0,
+            opacity: 1,
+            duration: 0.55,
+            stagger: 0.06,
+            ease: "power3.out",
+          }
+        );
+      },
+    });
+  };
+
+  const cycleNext = () => animatePairChange((pairIndex + 1) % pairCount, 1);
   const cyclePrev = () =>
-    setPairIndex((prev) => (prev - 1 + pairCount) % pairCount);
+    animatePairChange((pairIndex - 1 + pairCount) % pairCount, -1);
 
   const handlePointerDown = (e: React.PointerEvent<HTMLDivElement>) => {
     dragStartXRef.current = e.clientX;
+    didDragRef.current = false;
+  };
+
+  const handlePointerMove = (e: React.PointerEvent<HTMLDivElement>) => {
+    if (dragStartXRef.current === null) return;
+    const delta = e.clientX - dragStartXRef.current;
+    if (Math.abs(delta) > 8) didDragRef.current = true;
+    const damped = gsap.utils.clamp(-90, 90, delta * 0.4);
+    gsap.set(getCarouselCards(), { x: damped });
   };
 
   const handlePointerUp = (e: React.PointerEvent<HTMLDivElement>) => {
     if (dragStartXRef.current === null) return;
     const delta = e.clientX - dragStartXRef.current;
     dragStartXRef.current = null;
+
     if (Math.abs(delta) > 45) {
       if (delta < 0) cycleNext();
       else cyclePrev();
+    } else {
+      gsap.to(getCarouselCards(), {
+        x: 0,
+        duration: 0.5,
+        ease: "elastic.out(1, 0.75)",
+      });
+    }
+  };
+
+  const handleCarouselClickCapture = (e: React.MouseEvent<HTMLDivElement>) => {
+    if (didDragRef.current) {
+      didDragRef.current = false;
+      e.preventDefault();
+      e.stopPropagation();
     }
   };
 
@@ -67,16 +134,70 @@ export function HomeClient() {
     ).matches;
     if (prefersReducedMotion || !rootRef.current) return;
 
+    // First fold (top strip + masthead) is NOT hidden: it must be fully printed on the
+    // sheet while the paper unfold spins in, exactly like a real broadsheet.
     const ctx = gsap.context(() => {
+
+      // Masked Display Headline Unmasks
+      gsap.utils.toArray<HTMLElement>("[data-headline-mask]").forEach((el) => {
+        gsap.fromTo(
+          el,
+          { yPercent: 108 },
+          {
+            yPercent: 0,
+            duration: 0.95,
+            ease: "power4.out",
+            clearProps: "transform",
+            scrollTrigger: {
+              trigger: el.parentElement ?? el,
+              start: "top 90%",
+              once: true,
+            },
+          }
+        );
+      });
+
+      // Clip-Path Curtain Reveals on Editorial Plates + Image Scale Settle
+      gsap.utils.toArray<HTMLElement>("[data-plate-reveal]").forEach((el) => {
+        const innerImg = el.querySelector("img");
+        const tl = gsap.timeline({
+          scrollTrigger: {
+            trigger: el,
+            start: "top 88%",
+            once: true,
+          },
+        });
+        tl.fromTo(
+          el,
+          { clipPath: "inset(100% 0% 0% 0%)" },
+          {
+            clipPath: "inset(0% 0% 0% 0%)",
+            duration: 1.0,
+            ease: "power4.out",
+            clearProps: "clipPath",
+          }
+        );
+        if (innerImg) {
+          tl.fromTo(
+            innerImg,
+            { scale: 1.18 },
+            { scale: 1, duration: 1.2, ease: "power3.out" },
+            0
+          );
+        }
+      });
+
+      // Editorial Block Reveals (keep opacity clean without 3D tilt distortion)
       gsap.utils.toArray<HTMLElement>("[data-reveal]").forEach((el) => {
         gsap.fromTo(
           el,
-          { y: 24, opacity: 0 },
+          { y: 28, opacity: 0 },
           {
             y: 0,
             opacity: 1,
-            duration: 0.72,
+            duration: 0.75,
             ease: "power3.out",
+            clearProps: "transform",
             scrollTrigger: {
               trigger: el,
               start: "top 88%",
@@ -86,12 +207,13 @@ export function HomeClient() {
         );
       });
 
+      // Smooth Scroll-Scrubbed Parallax
       gsap.utils.toArray<HTMLElement>("[data-parallax]").forEach((el) => {
         gsap.fromTo(
           el,
-          { yPercent: -5 },
+          { yPercent: -8 },
           {
-            yPercent: 5,
+            yPercent: 8,
             ease: "none",
             scrollTrigger: {
               trigger: el.parentElement ?? el,
@@ -102,9 +224,31 @@ export function HomeClient() {
           }
         );
       });
+
+      // Scoreboard Numeral Roll-Up Animation
+      gsap.utils.toArray<HTMLElement>("[data-stat-num]").forEach((el) => {
+        const targetVal = Number.parseInt(el.dataset.statNum || "0", 10);
+        if (Number.isNaN(targetVal)) return;
+        const counter = { val: 0 };
+        gsap.to(counter, {
+          val: targetVal,
+          duration: 1.25,
+          ease: "power3.out",
+          scrollTrigger: {
+            trigger: el,
+            start: "top 90%",
+            once: true,
+          },
+          onUpdate: () => {
+            el.textContent = String(Math.round(counter.val));
+          },
+        });
+      });
     }, rootRef);
 
-    return () => ctx.revert();
+    return () => {
+      ctx.revert();
+    };
   }, []);
 
   const leftFeatured = projects[(pairIndex * 2) % projects.length];
@@ -114,7 +258,10 @@ export function HomeClient() {
   const bottomRightProject = projects[4];
 
   return (
-    <div ref={rootRef} className="bg-[#C4BCB3] text-[#1C1C19]">
+    <div
+      ref={rootRef}
+      className="bg-[#C4BCB3] text-[#1C1C19]"
+    >
       {/* =====================================================================
           FIRST FOLD (100vh): TOP 3-COLUMN DRAGGABLE STRIP + GIANT MASTHEAD
          ===================================================================== */}
@@ -123,13 +270,19 @@ export function HomeClient() {
         <section
           aria-label="Featured releases carousel"
           onPointerDown={handlePointerDown}
+          onPointerMove={handlePointerMove}
           onPointerUp={handlePointerUp}
+          onPointerCancel={handlePointerUp}
+          onClickCapture={handleCarouselClickCapture}
           data-cursor="DRAG"
-          className="px-[2%] py-5 sm:py-6"
+          className="overflow-x-clip px-[2%] py-5 sm:py-6"
         >
-          <div className="mx-auto grid max-w-[1920px] grid-cols-1 gap-7 lg:grid-cols-12 lg:gap-0">
-            <div className="lg:col-span-4 lg:pr-7">
-              {leftFeatured && <ProjectCard project={leftFeatured} />}
+          <div
+            ref={carouselTrackRef}
+            className="mx-auto grid max-w-[1920px] grid-cols-1 gap-7 lg:grid-cols-12 lg:gap-0"
+          >
+            <div data-carousel-card className="lg:col-span-4 lg:pr-7">
+              {leftFeatured && <ProjectCard project={leftFeatured} firstFold />}
             </div>
 
             {/* Center Column: ALL WORK! */}
@@ -173,8 +326,8 @@ export function HomeClient() {
               </div>
             </div>
 
-            <div className="lg:col-span-4 lg:pl-7">
-              {rightFeatured && <ProjectCard project={rightFeatured} />}
+            <div data-carousel-card className="lg:col-span-4 lg:pl-7">
+              {rightFeatured && <ProjectCard project={rightFeatured} firstFold />}
             </div>
           </div>
         </section>
@@ -189,7 +342,7 @@ export function HomeClient() {
               style={{
                 fontSize: `clamp(4.4rem, ${mastheadVw}vw, 27rem)`,
               }}
-              className="font-canopee-like leading-[0.78] tracking-[-0.035em] whitespace-nowrap select-none"
+              className="font-canopee-like leading-[0.78] tracking-[-0.035em] whitespace-nowrap select-none will-change-transform"
             >
               {masthead}
             </h1>
@@ -206,25 +359,32 @@ export function HomeClient() {
       >
         <div className="mx-auto grid max-w-[1920px] grid-cols-1 gap-10 lg:grid-cols-12 lg:gap-0">
           {/* Left 35% (~4 cols): Stacked Display + Portrait + Drop-Cap Bio */}
-          <div
-            data-reveal
-            className="flex flex-col gap-6 lg:col-span-4 lg:border-r lg:border-[rgba(28,28,25,0.44)] lg:pr-8"
-          >
-            <h2 className="text-center font-canopee-like leading-[0.82] text-[#1C1C19]">
-              <span className="relative inline-block text-[clamp(3.3rem,5.4vw,5.4rem)]">
-                {profile.aboutHeadlineTop}
+          <div className="flex flex-col gap-6 lg:col-span-4 lg:border-r lg:border-[rgba(28,28,25,0.44)] lg:pr-8">
+            <h2 className="text-center font-canopee-like text-[#1C1C19]">
+              <span className="block overflow-hidden py-[0.04em]">
                 <span
-                  aria-hidden="true"
-                  className="pointer-events-none absolute right-0 top-[54%] left-0 h-[2px] bg-[#1C1C19]/45"
-                />
+                  data-headline-mask
+                  className="relative inline-block text-[clamp(3.3rem,5.4vw,5.4rem)] leading-[0.88] will-change-transform"
+                >
+                  {profile.aboutHeadlineTop}
+                </span>
               </span>
-              <span className="block text-[clamp(4.8rem,8.4vw,8.6rem)]">
-                {profile.aboutHeadlineBottom}
+              <span className="block overflow-hidden py-[0.04em]">
+                <span
+                  data-headline-mask
+                  className="block text-[clamp(4.8rem,8.4vw,8.6rem)] leading-[0.88] will-change-transform"
+                >
+                  {profile.aboutHeadlineBottom}
+                </span>
               </span>
             </h2>
 
-            <div className="aspect-[3/4] w-full overflow-hidden border border-[#1C1C19] bg-[#B8AEA1]">
-              <div data-parallax className="h-[110%] w-full -translate-y-[5%]">
+            <div
+              data-plate-reveal
+              data-velocity-skew
+              className="aspect-[3/4] w-full overflow-hidden border border-[#1C1C19] bg-[#B8AEA1]"
+            >
+              <div data-parallax className="h-[116%] w-full -translate-y-[8%]">
                 <EditorialArtwork
                   variant="editorial-portrait"
                   imageSrc={profile.portraitImage}
@@ -239,12 +399,13 @@ export function HomeClient() {
           </div>
 
           {/* Right 65% (~8 cols): Large Framed Studio Photo + 4 Stacked Manifesto Lines */}
-          <div
-            data-reveal
-            className="flex flex-col justify-between gap-8 lg:col-span-8 lg:pl-8"
-          >
-            <div className="aspect-[16/10] w-full overflow-hidden border border-[#1C1C19] bg-[#B8AEA1]">
-              <div data-parallax className="h-[110%] w-full -translate-y-[5%]">
+          <div className="flex flex-col justify-between gap-8 lg:col-span-8 lg:pl-8">
+            <div
+              data-plate-reveal
+              data-velocity-skew
+              className="aspect-[16/10] w-full overflow-hidden border border-[#1C1C19] bg-[#B8AEA1]"
+            >
+              <div data-parallax className="h-[116%] w-full -translate-y-[8%]">
                 <EditorialArtwork
                   variant="manifesto-plate"
                   imageSrc={profile.heroStudioImage}
@@ -255,12 +416,17 @@ export function HomeClient() {
 
             <div className="flex flex-col">
               {profile.manifestoLines.map((line) => (
-                <p
+                <div
                   key={line}
-                  className="border-b border-[rgba(28,28,25,0.28)] py-1 font-canopee-like text-[clamp(2.8rem,6.5vw,7.1rem)] leading-[0.86] text-[#1C1C19] last:border-b-0"
+                  className="overflow-hidden border-b border-[rgba(28,28,25,0.28)] py-1 last:border-b-0"
                 >
-                  {line}
-                </p>
+                  <p
+                    data-headline-mask
+                    className="font-canopee-like text-[clamp(2.8rem,6.5vw,7.1rem)] leading-[0.86] text-[#1C1C19] will-change-transform"
+                  >
+                    {line}
+                  </p>
+                </div>
               ))}
             </div>
           </div>
@@ -275,11 +441,11 @@ export function HomeClient() {
         className="border-b border-[rgba(28,28,25,0.44)] px-[2%] py-8 sm:py-10"
       >
         <div className="mx-auto grid max-w-[1920px] grid-cols-1 items-center gap-8 lg:grid-cols-12">
-          <div
-            data-reveal
-            className="overflow-hidden bg-[#1C1C19] px-4 py-3 text-center text-[#C4BCB3] lg:col-span-9"
-          >
-            <p className="font-canopee-like text-[clamp(5rem,17.5vw,19rem)] leading-[0.78] tracking-[-0.04em] select-none">
+          <div className="overflow-hidden bg-[#1C1C19] px-4 py-3 text-center text-[#C4BCB3] lg:col-span-9">
+            <p
+              data-headline-mask
+              className="font-canopee-like text-[clamp(5rem,17.5vw,19rem)] leading-[0.78] tracking-[-0.04em] select-none will-change-transform"
+            >
               {profile.sectionWordmark}
             </p>
           </div>
@@ -367,10 +533,7 @@ export function HomeClient() {
       >
         <div className="mx-auto grid max-w-[1920px] grid-cols-1 gap-10 lg:grid-cols-12 lg:gap-0">
           {/* Left 65% (~8 cols) */}
-          <div
-            data-reveal
-            className="flex flex-col justify-between gap-9 lg:col-span-8 lg:border-r lg:border-[rgba(28,28,25,0.44)] lg:pr-8"
-          >
+          <div className="flex flex-col justify-between gap-9 lg:col-span-8 lg:border-r lg:border-[rgba(28,28,25,0.44)] lg:pr-8">
             {/* Top 2-Column Sub-Grid */}
             <div className="grid grid-cols-1 gap-8 md:grid-cols-12 md:gap-0">
               <div className="flex flex-col justify-between md:col-span-5 md:border-r md:border-[rgba(28,28,25,0.44)] md:pr-6">
@@ -400,8 +563,12 @@ export function HomeClient() {
             </div>
 
             {/* Bottom Panoramic Architectural Plate */}
-            <div className="aspect-[16/10] w-full overflow-hidden border border-[#1C1C19] bg-[#B8AEA1]">
-              <div data-parallax className="h-[110%] w-full -translate-y-[5%]">
+            <div
+              data-plate-reveal
+              data-velocity-skew
+              className="aspect-[16/10] w-full overflow-hidden border border-[#1C1C19] bg-[#B8AEA1]"
+            >
+              <div data-parallax className="h-[116%] w-full -translate-y-[8%]">
                 <EditorialArtwork
                   variant="atelier-orbit"
                   imageSrc={profile.panoramicImage}
@@ -412,21 +579,24 @@ export function HomeClient() {
           </div>
 
           {/* Right 35% (~4 cols): THINK, CREATE / DELIVER + Copy + Giant Oval Stamp */}
-          <div
-            data-reveal
-            className="flex flex-col justify-between gap-7 lg:col-span-4 lg:pl-8"
-          >
+          <div className="flex flex-col justify-between gap-7 lg:col-span-4 lg:pl-8">
             <div>
-              <h2 className="font-canopee-like leading-[0.83] text-[#1C1C19]">
-                <span className="relative inline-block text-[clamp(3.1rem,5vw,5.1rem)]">
-                  {profile.processHeadlineTop}
+              <h2 className="font-canopee-like text-[#1C1C19]">
+                <span className="block overflow-hidden py-[0.04em]">
                   <span
-                    aria-hidden="true"
-                    className="pointer-events-none absolute right-0 top-[54%] left-0 h-[2px] bg-[#1C1C19]/45"
-                  />
+                    data-headline-mask
+                    className="relative inline-block text-[clamp(3.1rem,5vw,5.1rem)] leading-[0.88] will-change-transform"
+                  >
+                    {profile.processHeadlineTop}
+                  </span>
                 </span>
-                <span className="block text-[clamp(4.6rem,7.8vw,8rem)]">
-                  {profile.processHeadlineBottom}
+                <span className="block overflow-hidden py-[0.04em]">
+                  <span
+                    data-headline-mask
+                    className="block text-[clamp(4.6rem,7.8vw,8rem)] leading-[0.88] will-change-transform"
+                  >
+                    {profile.processHeadlineBottom}
+                  </span>
                 </span>
               </h2>
 
@@ -497,7 +667,10 @@ export function HomeClient() {
                   {stat.bottomLabel}
                 </span>
               </div>
-              <span className="font-canopee-like text-[clamp(4.4rem,7.8vw,8.2rem)] leading-[0.78] text-[#1C1C19]">
+              <span
+                data-stat-num={stat.numeral}
+                className="font-canopee-like text-[clamp(4.4rem,7.8vw,8.2rem)] leading-[0.78] text-[#1C1C19]"
+              >
                 {stat.numeral}
               </span>
             </div>
@@ -515,33 +688,45 @@ export function HomeClient() {
         <div className="mx-auto max-w-[1920px] space-y-7">
           {/* Top Half: [Photo + THE / PIXEL] on Left 50% | [Big Studio Photo] on Right 50% */}
           <div className="grid grid-cols-1 gap-8 lg:grid-cols-12 lg:items-stretch">
-            <div
-              data-reveal
-              className="flex flex-col justify-between gap-4 lg:col-span-6"
-            >
+            <div className="flex flex-col justify-between gap-4 lg:col-span-6">
               <div className="grid grid-cols-12 items-center gap-4 sm:gap-6">
-                <div className="col-span-5 aspect-[4/3] overflow-hidden border border-[#1C1C19] bg-[#B8AEA1]">
+                <div
+                  data-plate-reveal
+                  className="col-span-5 aspect-[4/3] overflow-hidden border border-[#1C1C19] bg-[#B8AEA1]"
+                >
                   <EditorialArtwork
                     variant="collage-detail"
                     imageSrc={collageSection.topLeftImage}
                     caption="Architectural Detail"
                   />
                 </div>
-                <div className="col-span-7">
-                  <p className="font-canopee-like text-[clamp(5.4rem,16vw,17rem)] leading-[0.74] tracking-[-0.04em]">
+                <div className="col-span-7 overflow-hidden py-[0.05em]">
+                  <p
+                    data-headline-mask
+                    className="font-canopee-like text-[clamp(5.4rem,16vw,17rem)] leading-[0.82] tracking-[-0.04em] will-change-transform"
+                  >
                     {collageSection.wordOne}
                   </p>
                 </div>
               </div>
 
-              <p className="font-canopee-like text-[clamp(5.8rem,17.5vw,18.5rem)] leading-[0.75] tracking-[-0.04em]">
-                {collageSection.wordTwo}
-              </p>
+              <div className="overflow-hidden py-[0.05em]">
+                <p
+                  data-headline-mask
+                  className="font-canopee-like text-[clamp(5.8rem,17.5vw,18.5rem)] leading-[0.82] tracking-[-0.04em] will-change-transform"
+                >
+                  {collageSection.wordTwo}
+                </p>
+              </div>
             </div>
 
-            <div data-reveal className="lg:col-span-6">
-              <div className="aspect-[4/3] h-full w-full overflow-hidden border border-[#1C1C19] bg-[#B8AEA1]">
-                <div data-parallax className="h-[110%] w-full -translate-y-[5%]">
+            <div className="lg:col-span-6">
+              <div
+                data-plate-reveal
+                data-velocity-skew
+                className="aspect-[4/3] h-full w-full overflow-hidden border border-[#1C1C19] bg-[#B8AEA1]"
+              >
+                <div data-parallax className="h-[116%] w-full -translate-y-[8%]">
                   <EditorialArtwork
                     variant="collage-specimen"
                     imageSrc={collageSection.topRightImage}
@@ -553,31 +738,34 @@ export function HomeClient() {
           </div>
 
           {/* Lower Row 1: [Trophy/Instrument Plate] + Colossal "PERFECT" */}
-          <div
-            data-reveal
-            className="grid grid-cols-1 items-center gap-6 pt-2 md:grid-cols-12"
-          >
-            <div className="aspect-[16/10] overflow-hidden border border-[#1C1C19] bg-[#B8AEA1] md:col-span-4">
+          <div className="grid grid-cols-1 items-center gap-6 pt-2 md:grid-cols-12">
+            <div
+              data-plate-reveal
+              className="aspect-[16/10] overflow-hidden border border-[#1C1C19] bg-[#B8AEA1] md:col-span-4"
+            >
               <EditorialArtwork
                 variant="kinetic-prism"
                 imageSrc={collageSection.trophyImage}
                 caption="Craft Instrument Plate"
               />
             </div>
-            <div className="md:col-span-8">
-              <p className="font-canopee-like text-[clamp(5.2rem,16.5vw,18rem)] leading-[0.75] tracking-[-0.04em]">
+            <div className="overflow-hidden py-[0.05em] md:col-span-8">
+              <p
+                data-headline-mask
+                className="font-canopee-like text-[clamp(5.2rem,16.5vw,18rem)] leading-[0.82] tracking-[-0.04em] will-change-transform"
+              >
                 {collageSection.wordThree}
               </p>
             </div>
           </div>
 
           {/* Lower Row 2: Inverted Dark Block "ARTISAN" (66%) + AWWWARDS Credits (34%) */}
-          <div
-            data-reveal
-            className="grid grid-cols-1 items-stretch gap-7 lg:grid-cols-12"
-          >
-            <div className="flex items-center justify-center overflow-hidden bg-[#1C1C19] px-4 py-3 text-[#C4BCB3] lg:col-span-8">
-              <p className="font-canopee-like text-[clamp(4.8rem,14.5vw,15.5rem)] leading-[0.78] tracking-[-0.04em] select-none">
+          <div className="grid grid-cols-1 items-stretch gap-7 lg:grid-cols-12">
+            <div className="flex items-center justify-center overflow-hidden bg-[#1C1C19] px-4 py-4 text-[#C4BCB3] lg:col-span-8">
+              <p
+                data-headline-mask
+                className="font-canopee-like text-[clamp(4.8rem,14.5vw,15.5rem)] leading-[0.84] tracking-[-0.04em] select-none will-change-transform"
+              >
                 {collageSection.wordFour}
               </p>
             </div>

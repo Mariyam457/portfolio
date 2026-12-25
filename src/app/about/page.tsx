@@ -1,12 +1,17 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useRef, useState } from "react";
+import gsap from "gsap";
+import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { Check, Copy, Send } from "lucide-react";
 import { PORTFOLIO_DATA } from "@/data/portfolio";
 import { EditorialArtwork } from "@/components/EditorialArtwork";
 import { Marquee } from "@/components/Marquee";
 
+gsap.registerPlugin(ScrollTrigger);
+
 export default function AboutPage() {
+  const rootRef = useRef<HTMLDivElement | null>(null);
   const [copied, setCopied] = useState(false);
   const [name, setName] = useState("");
   const [email, setEmail] = useState("");
@@ -14,6 +19,72 @@ export default function AboutPage() {
   const [submitted, setSubmitted] = useState(false);
 
   const { profile, experience, education, skills, socials } = PORTFOLIO_DATA;
+
+  useEffect(() => {
+    const root = rootRef.current;
+    if (!root) return;
+    const prefersReducedMotion = window.matchMedia(
+      "(prefers-reduced-motion: reduce)"
+    ).matches;
+    if (prefersReducedMotion) return;
+
+    const ctx = gsap.context(() => {
+      gsap.fromTo(
+        "[data-about-mask]",
+        { yPercent: 108 },
+        {
+          yPercent: 0,
+          duration: 0.92,
+          stagger: 0.08,
+          ease: "power4.out",
+          clearProps: "transform",
+          delay: 0.12,
+        }
+      );
+
+      gsap.utils.toArray<HTMLElement>("[data-about-plate]").forEach((el) => {
+        const innerImg = el.querySelector("img");
+        gsap.fromTo(
+          el,
+          { clipPath: "inset(100% 0% 0% 0%)" },
+          {
+            clipPath: "inset(0% 0% 0% 0%)",
+            duration: 1.05,
+            delay: 0.18,
+            ease: "power4.out",
+            clearProps: "clipPath",
+          }
+        );
+        if (innerImg) {
+          gsap.fromTo(
+            innerImg,
+            { scale: 1.16 },
+            { scale: 1, duration: 1.2, delay: 0.18, ease: "power3.out" }
+          );
+        }
+      });
+
+      gsap.utils.toArray<HTMLElement>("[data-about-reveal]").forEach((el) => {
+        gsap.fromTo(
+          el,
+          { y: 30, opacity: 0 },
+          {
+            y: 0,
+            opacity: 1,
+            duration: 0.78,
+            ease: "power3.out",
+            scrollTrigger: {
+              trigger: el,
+              start: "top 88%",
+              once: true,
+            },
+          }
+        );
+      });
+    }, root);
+
+    return () => ctx.revert();
+  }, []);
 
   const handleCopyEmail = async () => {
     try {
@@ -39,7 +110,7 @@ export default function AboutPage() {
   };
 
   return (
-    <div className="bg-[#C4BCB3] text-[#1C1C19]">
+    <div ref={rootRef} className="bg-[#C4BCB3] text-[#1C1C19]">
       {/* Asymmetric Editorial Hero */}
       <section className="border-b border-[rgba(28,28,25,0.42)] px-[2.5%] pt-8 pb-12 sm:pt-10">
         <div className="mx-auto grid max-w-[1920px] grid-cols-1 gap-10 lg:grid-cols-12">
@@ -55,9 +126,17 @@ export default function AboutPage() {
                 </span>
               </div>
 
-              <h1 className="mt-5 font-canopee-like text-[clamp(3.6rem,9.2vw,9rem)] leading-[0.84] tracking-[-0.04em]">
-                ABOUT &<br />
-                BIOGRAPHY
+              <h1 className="mt-5 font-canopee-like text-[clamp(3.6rem,9.2vw,9rem)] leading-[0.9] tracking-[-0.04em]">
+                <span className="block overflow-hidden py-[0.04em]">
+                  <span data-about-mask className="block will-change-transform">
+                    ABOUT &amp;
+                  </span>
+                </span>
+                <span className="block overflow-hidden py-[0.04em]">
+                  <span data-about-mask className="block will-change-transform">
+                    BIOGRAPHY
+                  </span>
+                </span>
               </h1>
 
               <p className="mt-4 font-serif text-[clamp(1.6rem,2.5vw,2.35rem)] leading-[1.2] italic text-[#1C1C19]/85">
@@ -83,7 +162,11 @@ export default function AboutPage() {
           </div>
 
           <div className="lg:col-span-5 lg:border-l lg:border-[rgba(28,28,25,0.42)] lg:pl-10">
-            <div className="aspect-[4/5] w-full overflow-hidden border border-[#1C1C19] bg-[#B8AEA1]">
+            <div
+              data-about-plate
+              data-velocity-skew
+              className="aspect-[4/5] w-full overflow-hidden border border-[#1C1C19] bg-[#B8AEA1]"
+            >
               <EditorialArtwork
                 variant="editorial-portrait"
                 imageSrc={profile.portraitImage}
@@ -112,6 +195,7 @@ export default function AboutPage() {
             {experience.map((item) => (
               <div
                 key={`${item.organization}-${item.period}`}
+                data-about-reveal
                 className="grid grid-cols-1 gap-4 py-6 lg:grid-cols-12 lg:gap-8"
               >
                 <div className="lg:col-span-3">
@@ -191,7 +275,7 @@ export default function AboutPage() {
 
           <div className="grid grid-cols-1 divide-y divide-[rgba(28,28,25,0.4)] border-y-2 border-[#1C1C19] lg:grid-cols-3 lg:divide-x lg:divide-y-0">
             {skills.map((group) => (
-              <div key={group.category} className="p-6 sm:p-7">
+              <div key={group.category} data-about-reveal className="p-6 sm:p-7">
                 <div className="flex items-center justify-between border-b border-dashed border-[#1C1C19]/50 pb-3">
                   <h3 className="font-canopee-like text-3xl">{group.category}</h3>
                   <span className="font-mono text-xs font-bold text-[#B43B12]">

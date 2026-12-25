@@ -22,7 +22,7 @@ export function SmoothScroll() {
     }
 
     const lenis = new Lenis({
-      duration: 1.15,
+      duration: 1.2,
       easing: (t) => Math.min(1, 1.001 - Math.pow(2, -10 * t)),
       smoothWheel: true,
       touchMultiplier: 1.5,
@@ -30,8 +30,22 @@ export function SmoothScroll() {
 
     lenisRef.current = lenis;
 
-    const handleLenisScroll = () => {
+    const handleLenisScroll = ({ velocity }: { velocity: number }) => {
       ScrollTrigger.update();
+      window.dispatchEvent(
+        new CustomEvent<number>("lenis-velocity", { detail: velocity })
+      );
+
+      const clampedSkew = gsap.utils.clamp(-2.8, 2.8, velocity * 0.14);
+      const skewTargets = document.querySelectorAll<HTMLElement>("[data-velocity-skew]");
+      if (skewTargets.length > 0) {
+        gsap.to(skewTargets, {
+          skewY: clampedSkew,
+          duration: 0.35,
+          ease: "power3.out",
+          overwrite: "auto",
+        });
+      }
     };
 
     lenis.on("scroll", handleLenisScroll);

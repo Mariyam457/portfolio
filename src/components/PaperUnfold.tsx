@@ -4,10 +4,9 @@ import { useEffect, useRef } from "react";
 import { usePathname } from "next/navigation";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
+import { consumeMenuClosingDelay } from "@/lib/routeTransition";
 
 gsap.registerPlugin(ScrollTrigger);
-
-const SESSION_KEY = "paper-portfolio-unfold-seen-v2";
 
 interface PaperUnfoldProps {
   children: React.ReactNode;
@@ -15,60 +14,80 @@ interface PaperUnfoldProps {
 
 export function PaperUnfold({ children }: PaperUnfoldProps) {
   const pathname = usePathname();
+  const wrapperRef = useRef<HTMLDivElement | null>(null);
   const sheetRef = useRef<HTMLDivElement | null>(null);
 
   useEffect(() => {
     const el = sheetRef.current;
-    if (!el || pathname !== "/") return;
+    const wrapper = wrapperRef.current;
+    if (!el || !wrapper) return;
+
+    const clearTransformProps = () => {
+      gsap.set(el, {
+        clearProps: "transform,boxShadow,borderRadius,willChange,transformStyle",
+      });
+      wrapper.style.perspective = "";
+    };
+
+    if (pathname !== "/") {
+      clearTransformProps();
+      return;
+    }
 
     const prefersReducedMotion = window.matchMedia(
       "(prefers-reduced-motion: reduce)"
     ).matches;
-    if (prefersReducedMotion) return;
+    if (prefersReducedMotion) {
+      clearTransformProps();
+      window.dispatchEvent(new Event("paper-unfold-complete"));
+      return;
+    }
 
-    const runUnfold = () => {
+    const runUnfold = (startDelay = 0) => {
       document.body.style.overflow = "hidden";
       window.scrollTo({ top: 0, behavior: "auto" });
 
       const tl = gsap.timeline({
+        delay: startDelay,
         onComplete: () => {
-          gsap.set(el, { clearProps: "transform,boxShadow,borderRadius" });
+          clearTransformProps();
           document.body.style.overflow = "";
           ScrollTrigger.refresh();
+          window.dispatchEvent(new Event("paper-unfold-complete"));
         },
       });
 
+      // Signature broadsheet unfold: rises from below at 0.42 scale, then spins 360deg
+      // while scaling up to fill the screen. Runs on every landing onto "/".
       tl.set(el, {
-        y: "95vh",
-        scale: 0.48,
+        y: "100vh",
+        scale: 0.42,
         rotate: 0,
-        borderRadius: "8px",
-        boxShadow: "0 40px 120px rgba(0, 0, 0, 0.65)",
-        transformOrigin: "50% 35vh",
+        borderRadius: "6px",
+        boxShadow: "0 40px 120px rgba(0, 0, 0, 0.6)",
+        transformOrigin: "50% 50vh",
+        willChange: "transform",
       })
         .to(el, {
           y: "0vh",
-          scale: 0.48,
-          duration: 0.8,
+          duration: 0.85,
           ease: "power3.out",
         })
         .to(el, {
           rotate: 360,
           scale: 1,
           borderRadius: "0px",
-          duration: 1.05,
+          boxShadow: "0 0px 0px rgba(0, 0, 0, 0)",
+          duration: 1.2,
           ease: "power4.inOut",
         });
 
       return tl;
     };
 
-    let activeTimeline: gsap.core.Timeline | null = null;
-
-    if (!sessionStorage.getItem(SESSION_KEY)) {
-      sessionStorage.setItem(SESSION_KEY, "1");
-      activeTimeline = runUnfold();
-    }
+    let activeTimeline: gsap.core.Timeline | null = runUnfold(
+      consumeMenuClosingDelay()
+    );
 
     const handleReplay = () => {
       activeTimeline?.kill();
@@ -80,17 +99,20 @@ export function PaperUnfold({ children }: PaperUnfoldProps) {
     return () => {
       window.removeEventListener("replay-paper-preloader", handleReplay);
       activeTimeline?.kill();
-      gsap.set(el, { clearProps: "transform,boxShadow,borderRadius" });
+      clearTransformProps();
       document.body.style.overflow = "";
     };
   }, [pathname]);
 
   return (
-    <div
-      ref={sheetRef}
-      className="relative min-h-screen w-full bg-[#C4BCB3] will-change-transform"
-    >
-      {children}
+    <div ref={wrapperRef} className="w-full overflow-x-clip">
+      <div
+        ref={sheetRef}
+        id="paper-page-shell"
+        className="relative min-h-screen w-full bg-[#C4BCB3]"
+      >
+        {children}
+      </div>
     </div>
   );
 }

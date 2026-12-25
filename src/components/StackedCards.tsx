@@ -1,27 +1,67 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useRef, useState } from "react";
+import gsap from "gsap";
+import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { PORTFOLIO_DATA } from "@/data/portfolio";
+
+gsap.registerPlugin(ScrollTrigger);
 
 /**
  * Exact Niccolo Miranda 4-card overlapping vintage paper deck:
  * - Outer 2px solid #1C1C19 border, rounded-[10px], #C4BCB3 paper stock
  * - Inner FULL 4-sided 2px dashed border wrapping the entire card
- * - Soft realistic paper drop shadow (not comic hard offset)
- * - Hovering any card smoothly slides all cards to its RIGHT sideways (translateX),
- *   parting the physical deck like archival index cards!
+ * - Soft realistic paper drop shadow + 3D perspective fan-in & sideways parting
  */
 export function StackedCards() {
   const [hoveredIdx, setHoveredIdx] = useState<number | null>(null);
+  const deckRef = useRef<HTMLDivElement | null>(null);
   const cards = PORTFOLIO_DATA.endorsements;
+
+  useEffect(() => {
+    const deck = deckRef.current;
+    if (!deck) return;
+
+    const prefersReducedMotion = window.matchMedia(
+      "(prefers-reduced-motion: reduce)"
+    ).matches;
+    if (prefersReducedMotion) return;
+
+    const ctx = gsap.context(() => {
+      const cardEls = deck.querySelectorAll<HTMLElement>("[data-deck-card]");
+      gsap.fromTo(
+        cardEls,
+        { y: 60, opacity: 0, rotateX: 12, rotateZ: -3 },
+        {
+          y: 0,
+          opacity: 1,
+          rotateX: 0,
+          rotateZ: 0,
+          duration: 0.85,
+          stagger: 0.1,
+          ease: "power3.out",
+          clearProps: "transform,opacity",
+          scrollTrigger: {
+            trigger: deck,
+            start: "top 82%",
+            once: true,
+          },
+        }
+      );
+    }, deck);
+
+    return () => ctx.revert();
+  }, []);
 
   return (
     <section
       aria-label="Testimonials card deck"
+      style={{ perspective: "1400px" }}
       className="overflow-x-clip border-b border-[rgba(28,28,25,0.42)] px-[2.5%] py-14 sm:py-16 md:py-20"
     >
       <div className="mx-auto max-w-[1920px]">
         <div
+          ref={deckRef}
           className="flex flex-col gap-5 lg:flex-row lg:items-stretch lg:gap-0 lg:py-4"
           data-cursor="OPEN"
         >
@@ -32,6 +72,7 @@ export function StackedCards() {
             return (
               <article
                 key={card.id}
+                data-deck-card
                 onMouseEnter={() => setHoveredIdx(index)}
                 onMouseLeave={() => setHoveredIdx(null)}
                 onClick={() =>
@@ -40,11 +81,13 @@ export function StackedCards() {
                 style={{
                   zIndex: 10 + index,
                   transform: shiftRight
-                    ? "translateX(54%)"
+                    ? "translateX(54%) rotateY(-5deg) rotateZ(1.2deg)"
                     : isActive
-                      ? "translateY(-10px)"
-                      : "translateX(0%)",
-                  transition: "transform 0.55s cubic-bezier(0.22, 1, 0.36, 1), background-color 0.3s ease",
+                      ? "translateY(-14px) rotateX(3deg) scale(1.015)"
+                      : "translateX(0%) rotateY(0deg)",
+                  transition:
+                    "transform 0.58s cubic-bezier(0.22, 1, 0.36, 1), background-color 0.3s ease",
+                  transformStyle: "preserve-3d",
                 }}
                 className={`relative w-full rounded-[10px] border-2 border-[#1C1C19] bg-[#C4BCB3] p-[10px] lg:w-[39%] lg:flex-shrink-0 ${
                   index > 0 ? "lg:-ml-[19%]" : ""

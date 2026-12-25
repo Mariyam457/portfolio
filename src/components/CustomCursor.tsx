@@ -30,6 +30,7 @@ export function CustomCursor() {
   const [visible, setVisible] = useState(false);
   const [cursorLabel, setCursorLabel] = useState<string>("");
   const [isInteractive, setIsInteractive] = useState(false);
+  const [isPressed, setIsPressed] = useState(false);
 
   const mouseX = useMotionValue(-100);
   const mouseY = useMotionValue(-100);
@@ -73,14 +74,22 @@ export function CustomCursor() {
 
     const onMouseLeave = () => {
       setVisible(false);
+      setIsPressed(false);
     };
 
+    const onPointerDown = () => setIsPressed(true);
+    const onPointerUp = () => setIsPressed(false);
+
     window.addEventListener("mousemove", onMouseMove, { passive: true });
+    window.addEventListener("pointerdown", onPointerDown, { passive: true });
+    window.addEventListener("pointerup", onPointerUp, { passive: true });
     document.addEventListener("mouseleave", onMouseLeave);
 
     return () => {
       document.body.classList.remove("custom-cursor-ready");
       window.removeEventListener("mousemove", onMouseMove);
+      window.removeEventListener("pointerdown", onPointerDown);
+      window.removeEventListener("pointerup", onPointerUp);
       document.removeEventListener("mouseleave", onMouseLeave);
     };
   }, [enabled, mouseX, mouseY]);
@@ -95,7 +104,7 @@ export function CustomCursor() {
       style={{ x, y }}
       animate={{
         opacity: visible ? 1 : 0,
-        scale: isInteractive && !hasLabel ? 1.85 : 1,
+        scale: isPressed ? 0.82 : isInteractive && !hasLabel ? 1.85 : 1,
       }}
       transition={{ duration: 0.18, ease: "easeOut" }}
       className="pointer-events-none fixed top-0 left-0 z-[9995] -translate-x-1/2 -translate-y-1/2"

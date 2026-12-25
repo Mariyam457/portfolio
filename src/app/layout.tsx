@@ -12,6 +12,7 @@ import { Footer } from "@/components/Footer";
 import { Navbar } from "@/components/Navbar";
 import { PaperGrain } from "@/components/PaperGrain";
 import { PaperUnfold } from "@/components/PaperUnfold";
+import { RouteCurtain } from "@/components/RouteCurtain";
 import { SmoothScroll } from "@/components/SmoothScroll";
 
 const instrumentSerif = Instrument_Serif({
@@ -64,6 +65,7 @@ export default function RootLayout({
         <PaperGrain />
         <SmoothScroll />
         <CustomCursor />
+        <RouteCurtain />
         <PaperUnfold>
           <Navbar />
           <div className="min-h-screen bg-[#C4BCB3] pt-[76px]">

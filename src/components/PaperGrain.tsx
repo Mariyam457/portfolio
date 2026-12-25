@@ -3,31 +3,17 @@
 export function PaperGrain() {
   return (
     <>
-      {/* Tactile aged newsprint cellulose grain */}
+      {/* Lightweight tiled CSS cellulose dot/grain texture (no live SVG filter rasterization lag) */}
       <div
         aria-hidden="true"
-        className="pointer-events-none fixed inset-0 z-[9990] opacity-[0.14] mix-blend-multiply"
-      >
-        <svg className="h-full w-full" xmlns="http://www.w3.org/2000/svg">
-          <filter id="paper-newsprint-grain">
-            <feTurbulence
-              type="fractalNoise"
-              baseFrequency="0.92"
-              numOctaves="4"
-              stitchTiles="stitch"
-            />
-            <feColorMatrix
-              type="matrix"
-              values="0.55 0 0 0 0.22  0.5 0 0 0 0.2  0.42 0 0 0 0.16  0 0 0 0.85 0"
-            />
-          </filter>
-          <rect
-            width="100%"
-            height="100%"
-            filter="url(#paper-newsprint-grain)"
-          />
-        </svg>
-      </div>
+        className="pointer-events-none fixed inset-0 z-[9990] opacity-[0.045]"
+        style={{
+          backgroundImage:
+            "radial-gradient(#1C1C19 0.55px, transparent 0.55px), radial-gradient(#1C1C19 0.45px, transparent 0.45px)",
+          backgroundSize: "18px 18px, 13px 13px",
+          backgroundPosition: "0 0, 7px 6px",
+        }}
+      />
 
       {/* Subtle aged-edge broadsheet vignette & warm paper toning */}
       <div
@@ -35,14 +21,14 @@ export function PaperGrain() {
         className="pointer-events-none fixed inset-0 z-[9989]"
         style={{
           background:
-            "radial-gradient(ellipse at 50% 45%, rgba(215, 206, 194, 0.14) 0%, rgba(162, 151, 138, 0.16) 72%, rgba(92, 83, 74, 0.22) 100%)",
+            "radial-gradient(ellipse at 50% 45%, rgba(215, 206, 194, 0.12) 0%, rgba(162, 151, 138, 0.14) 72%, rgba(92, 83, 74, 0.2) 100%)",
         }}
       />
 
       {/* Whisper-soft broadsheet center fold crease */}
       <div
         aria-hidden="true"
-        className="pointer-events-none fixed inset-x-0 top-1/2 z-[9988] h-[2px] -translate-y-1/2 opacity-[0.12]"
+        className="pointer-events-none fixed inset-x-0 top-1/2 z-[9988] h-[2px] -translate-y-1/2 opacity-[0.1]"
         style={{
           background:
             "linear-gradient(180deg, rgba(255,255,255,0.45) 0%, rgba(28,28,25,0.5) 100%)",
