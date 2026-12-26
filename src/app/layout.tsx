@@ -65,9 +65,9 @@ export default function RootLayout({
         <PaperGrain />
         <SmoothScroll />
         <CustomCursor />
+        <Navbar />
         <RouteCurtain />
         <PaperUnfold>
-          <Navbar />
           <div className="min-h-screen bg-[#C4BCB3] pt-[76px]">
             <main>{children}</main>
             <Footer />

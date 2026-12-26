@@ -254,8 +254,6 @@ export function HomeClient() {
   const leftFeatured = projects[(pairIndex * 2) % projects.length];
   const rightFeatured = projects[(pairIndex * 2 + 1) % projects.length];
   const upcomingProject = projects[2];
-  const bottomLeftProject = projects[3];
-  const bottomRightProject = projects[4];
 
   return (
     <div
@@ -300,29 +298,34 @@ export function HomeClient() {
                 of the last years.
               </p>
 
-              <div className="mt-5 flex items-center gap-2.5 font-editorial text-[15px] text-[#1C1C19]/85">
-                <button
-                  type="button"
-                  onClick={cyclePrev}
-                  aria-label="Previous featured projects"
-                  className="inline-flex h-6 w-6 items-center justify-center border border-[#1C1C19]/35 transition-colors hover:bg-[#1C1C19] hover:text-[#C4BCB3]"
-                >
-                  <ChevronLeft className="h-3.5 w-3.5" />
-                </button>
-                <span>
-                  <strong className="font-bold uppercase tracking-[0.04em]">
-                    TIP!
-                  </strong>{" "}
-                  Drag sideways to navigate
+              <div className="mt-5 flex flex-col items-center gap-2">
+                <div className="flex items-center gap-2.5 font-editorial text-[15px] text-[#1C1C19]/85">
+                  <button
+                    type="button"
+                    onClick={cyclePrev}
+                    aria-label="Previous featured projects"
+                    className="inline-flex h-6 w-6 items-center justify-center border border-[#1C1C19]/35 transition-colors hover:bg-[#1C1C19] hover:text-[#C4BCB3]"
+                  >
+                    <ChevronLeft className="h-3.5 w-3.5" />
+                  </button>
+                  <span>
+                    <strong className="font-bold uppercase tracking-[0.04em]">
+                      TIP!
+                    </strong>{" "}
+                    Drag sideways to navigate
+                  </span>
+                  <button
+                    type="button"
+                    onClick={cycleNext}
+                    aria-label="Next featured projects"
+                    className="inline-flex h-6 w-6 items-center justify-center border border-[#1C1C19]/35 transition-colors hover:bg-[#1C1C19] hover:text-[#C4BCB3]"
+                  >
+                    <ChevronRight className="h-3.5 w-3.5" />
+                  </button>
+                </div>
+                <span className="font-mono text-[10px] tracking-[0.16em] text-[#1C1C19]/60 uppercase tabular-nums">
+                  {`0${pairIndex + 1} / 0${pairCount}`}
                 </span>
-                <button
-                  type="button"
-                  onClick={cycleNext}
-                  aria-label="Next featured projects"
-                  className="inline-flex h-6 w-6 items-center justify-center border border-[#1C1C19]/35 transition-colors hover:bg-[#1C1C19] hover:text-[#C4BCB3]"
-                >
-                  <ChevronRight className="h-3.5 w-3.5" />
-                </button>
               </div>
             </div>
 
@@ -409,7 +412,7 @@ export function HomeClient() {
                 <EditorialArtwork
                   variant="manifesto-plate"
                   imageSrc={profile.heroStudioImage}
-                  caption="Studio Editorial Plate"
+                  caption="Web & Hardware Engineering Studio"
                 />
               </div>
             </div>
@@ -572,7 +575,7 @@ export function HomeClient() {
                 <EditorialArtwork
                   variant="atelier-orbit"
                   imageSrc={profile.panoramicImage}
-                  caption="Architectural Courtyard Plate"
+                  caption="Responsive Systems Architecture Plate"
                 />
               </div>
             </div>
@@ -697,7 +700,7 @@ export function HomeClient() {
                   <EditorialArtwork
                     variant="collage-detail"
                     imageSrc={collageSection.topLeftImage}
-                    caption="Architectural Detail"
+                    caption="AI SaaS Web Template"
                   />
                 </div>
                 <div className="col-span-7 overflow-hidden py-[0.05em]">
@@ -730,7 +733,7 @@ export function HomeClient() {
                   <EditorialArtwork
                     variant="collage-specimen"
                     imageSrc={collageSection.topRightImage}
-                    caption="Editorial Fashion Specimen"
+                    caption="Developer IDE App Template"
                   />
                 </div>
               </div>
@@ -746,7 +749,7 @@ export function HomeClient() {
               <EditorialArtwork
                 variant="kinetic-prism"
                 imageSrc={collageSection.trophyImage}
-                caption="Craft Instrument Plate"
+                caption="Audio DSP App Template"
               />
             </div>
             <div className="overflow-hidden py-[0.05em] md:col-span-8">
@@ -764,7 +767,7 @@ export function HomeClient() {
             <div className="flex items-center justify-center overflow-hidden bg-[#1C1C19] px-4 py-4 text-[#C4BCB3] lg:col-span-8">
               <p
                 data-headline-mask
-                className="font-canopee-like text-[clamp(4.8rem,14.5vw,15.5rem)] leading-[0.84] tracking-[-0.04em] select-none will-change-transform"
+                className="font-canopee-like text-[clamp(4.2rem,12.5vw,13.6rem)] leading-[0.84] tracking-[-0.04em] select-none will-change-transform"
               >
                 {collageSection.wordFour}
               </p>
@@ -789,45 +792,6 @@ export function HomeClient() {
           SECTION 8: 4 OVERLAPPING DASHED-BORDER ENDORSEMENT CARDS
          ===================================================================== */}
       <StackedCards />
-
-      {/* =====================================================================
-          SECTION 9: BOTTOM 3-COLUMN FEATURED STRIP + MARQUEE
-         ===================================================================== */}
-      <section
-        aria-label="More archival works"
-        className="border-b border-[rgba(28,28,25,0.44)] px-[2%] py-7 sm:py-9"
-      >
-        <div className="mx-auto grid max-w-[1920px] grid-cols-1 gap-7 lg:grid-cols-12 lg:gap-0">
-          <div className="lg:col-span-4 lg:pr-7">
-            {bottomLeftProject && <ProjectCard project={bottomLeftProject} />}
-          </div>
-
-          <div className="flex flex-col items-center justify-center border-y border-[rgba(28,28,25,0.44)] py-6 text-center lg:col-span-4 lg:border-x lg:border-y-0 lg:px-7 lg:py-2">
-            <Link href="/work" data-cursor="OPEN" className="group inline-block">
-              <h2 className="font-canopee-like text-[clamp(2.9rem,4.5vw,4.5rem)] leading-[0.84] transition-colors group-hover:text-[#B43B12]">
-                ALL WORK!
-              </h2>
-            </Link>
-            <p className="mt-3 max-w-[300px] font-serif text-[clamp(1.6rem,2.3vw,2.3rem)] leading-[1.08] text-[#1C1C19]">
-              A Handpicked selection
-              <br />
-              whose craftsmanship –
-              <br />
-              stands the test of time.
-            </p>
-            <p className="mt-4 font-editorial text-[15px] text-[#1C1C19]/80">
-              <strong className="font-bold uppercase tracking-[0.04em]">
-                TIP!
-              </strong>{" "}
-              Click on a project to explore
-            </p>
-          </div>
-
-          <div className="lg:col-span-4 lg:pl-7">
-            {bottomRightProject && <ProjectCard project={bottomRightProject} />}
-          </div>
-        </div>
-      </section>
 
       <Marquee />
     </div>

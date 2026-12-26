@@ -2,6 +2,7 @@
 
 import { usePathname } from "next/navigation";
 import { PORTFOLIO_DATA } from "@/data/portfolio";
+import { isMainUnfoldRoute } from "@/lib/routeTransition";
 
 export function Footer() {
   const pathname = usePathname();
@@ -37,7 +38,7 @@ export function Footer() {
             {PORTFOLIO_DATA.footer.copyrightYear} · Legal
           </span>
 
-          {pathname === "/" && (
+          {isMainUnfoldRoute(pathname) && (
             <button
               type="button"
               onClick={replayIntro}

@@ -4,7 +4,10 @@ import { useEffect, useRef } from "react";
 import { usePathname } from "next/navigation";
 import gsap from "gsap";
 import { PORTFOLIO_DATA } from "@/data/portfolio";
-import { consumeSkipNextRouteCurtain } from "@/lib/routeTransition";
+import {
+  consumeSkipNextRouteCurtain,
+  isMainUnfoldRoute,
+} from "@/lib/routeTransition";
 
 export function RouteCurtain() {
   const pathname = usePathname();
@@ -18,7 +21,7 @@ export function RouteCurtain() {
       return;
     }
 
-    if (consumeSkipNextRouteCurtain() || pathname === "/") {
+    if (consumeSkipNextRouteCurtain() || isMainUnfoldRoute(pathname)) {
       return;
     }
 
@@ -65,7 +68,7 @@ export function RouteCurtain() {
       ref={curtainRef}
       aria-hidden="true"
       style={{ display: "none" }}
-      className="pointer-events-none fixed inset-0 z-[9985] flex-col items-center justify-center bg-[#1C1C19] px-6 text-[#C4BCB3] will-change-[clip-path]"
+      className="pointer-events-none fixed inset-0 z-[9980] flex-col items-center justify-center bg-[#1C1C19] px-6 text-[#C4BCB3] will-change-[clip-path]"
     >
       <span className="font-mono text-[10px] tracking-[0.22em] text-[#B43B12] uppercase">
         {PORTFOLIO_DATA.footer.editionNote}

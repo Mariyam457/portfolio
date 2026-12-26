@@ -4,7 +4,10 @@ import { useEffect, useRef } from "react";
 import { usePathname } from "next/navigation";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
-import { consumeMenuClosingDelay } from "@/lib/routeTransition";
+import {
+  consumeMenuClosingDelay,
+  isMainUnfoldRoute,
+} from "@/lib/routeTransition";
 
 gsap.registerPlugin(ScrollTrigger);
 
@@ -29,7 +32,7 @@ export function PaperUnfold({ children }: PaperUnfoldProps) {
       wrapper.style.perspective = "";
     };
 
-    if (pathname !== "/") {
+    if (!isMainUnfoldRoute(pathname)) {
       clearTransformProps();
       return;
     }
@@ -58,7 +61,7 @@ export function PaperUnfold({ children }: PaperUnfoldProps) {
       });
 
       // Signature broadsheet unfold: rises from below at 0.42 scale, then spins 360deg
-      // while scaling up to fill the screen. Runs on every landing onto "/".
+      // while scaling up to fill the screen. Runs on every load/navigation on /, /work, and /about.
       tl.set(el, {
         y: "100vh",
         scale: 0.42,

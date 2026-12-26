@@ -29,15 +29,14 @@ export function Navbar() {
   return (
     <>
       {/*
-        The header becomes transparent while the menu is open so the dark curtain
-        (which slides down underneath it) reads as one continuous sheet — no seam.
-        Colour swaps are delayed to land exactly when the curtain passes the header.
+        Rendered outside <PaperUnfold> so no transform/spin ancestor can break
+        position: fixed or push the menu bar off-screen. Solid background at all
+        times guarantees crisp text contrast during rapid toggles and navigation.
       */}
       <header
-        style={{ transitionDelay: menuOpen ? "0.26s" : "0.78s" }}
-        className={`fixed top-0 right-0 left-0 z-50 h-[76px] border-b transition-[background-color,color,border-color] duration-300 ease-out ${
+        className={`fixed top-0 right-0 left-0 z-[9986] h-[76px] border-b transition-colors duration-300 ease-out ${
           menuOpen
-            ? "border-[#C4BCB3]/15 bg-transparent text-[#C4BCB3]"
+            ? "border-[#C4BCB3]/15 bg-[#1C1C19] text-[#C4BCB3]"
             : "border-[rgba(28,28,25,0.38)] bg-[#C4BCB3] text-[#1C1C19]"
         }`}
       >
@@ -58,7 +57,6 @@ export function Navbar() {
                 }
                 closeMenu();
               }}
-              data-cursor="HOME"
               className="inline-flex items-center whitespace-nowrap transition-opacity duration-200 hover:opacity-70"
             >
               <span
@@ -80,27 +78,26 @@ export function Navbar() {
               }
               onMouseEnter={() => setIsHoveringToggle(true)}
               onMouseLeave={() => setIsHoveringToggle(false)}
-              data-cursor={menuOpen ? "CLOSE" : "MENU"}
               className="relative flex h-10 w-10 items-center justify-end focus:outline-none"
             >
-              <div className="relative flex h-4 w-7 items-center justify-center">
+              <div className="relative flex h-6 w-7 items-center justify-center">
                 <motion.span
                   animate={{
                     rotate: menuOpen ? 45 : 0,
-                    y: menuOpen ? 0 : -3.5,
-                    scaleX: !menuOpen && isHoveringToggle ? 0.7 : 1,
+                    y: menuOpen ? 0 : -4,
+                    x: !menuOpen && isHoveringToggle ? 2 : 0,
                   }}
-                  style={{ originX: 1 }}
-                  transition={{ duration: 0.4, ease: [0.785, 0.135, 0.15, 0.86] }}
-                  className="absolute right-0 h-[1.5px] w-7 bg-current"
+                  transition={{ duration: 0.35, ease: [0.785, 0.135, 0.15, 0.86] }}
+                  className="absolute left-0 right-0 h-[1.75px] w-7 origin-center bg-current"
                 />
                 <motion.span
                   animate={{
                     rotate: menuOpen ? -45 : 0,
-                    y: menuOpen ? 0 : 3.5,
+                    y: menuOpen ? 0 : 4,
+                    x: !menuOpen && isHoveringToggle ? -2 : 0,
                   }}
-                  transition={{ duration: 0.4, ease: [0.785, 0.135, 0.15, 0.86] }}
-                  className="absolute right-0 h-[1.5px] w-7 bg-current"
+                  transition={{ duration: 0.35, ease: [0.785, 0.135, 0.15, 0.86] }}
+                  className="absolute left-0 right-0 h-[1.75px] w-7 origin-center bg-current"
                 />
               </div>
             </button>

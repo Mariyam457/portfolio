@@ -85,8 +85,13 @@ export function ProjectCard({
           </div>
         </div>
 
+        {/* Plate caption tag */}
+        <p className="mt-2.5 truncate font-mono text-[10px] tracking-[0.12em] text-[#1C1C19]/65 uppercase">
+          {project.artworkCaption}
+        </p>
+
         {/* Inline Canopee-matched serif title + tight brick-red NEW badge */}
-        <div className="mt-3 flex flex-wrap items-center gap-2">
+        <div className="mt-1.5 flex flex-wrap items-center gap-2">
           <h3
             className={`font-canopee-like leading-none text-[#1C1C19] transition-colors duration-200 group-hover:text-[#B43B12] ${
               compact ? "text-[1.35rem] sm:text-[1.5rem]" : "text-[1.45rem] sm:text-[1.65rem]"

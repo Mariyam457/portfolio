@@ -7,6 +7,7 @@ import { usePathname } from "next/navigation";
 import gsap from "gsap";
 import { PORTFOLIO_DATA } from "@/data/portfolio";
 import {
+  isMainUnfoldRoute,
   markMenuClosingToHome,
   markSkipNextRouteCurtain,
 } from "@/lib/routeTransition";
@@ -168,7 +169,7 @@ export function CurtainMenu({ isOpen, onClose }: CurtainMenuProps) {
     setHoveredHref(null);
     if (href !== pathname) {
       markSkipNextRouteCurtain();
-      if (href === "/") {
+      if (isMainUnfoldRoute(href)) {
         markMenuClosingToHome();
       }
     }
@@ -185,7 +186,7 @@ export function CurtainMenu({ isOpen, onClose }: CurtainMenuProps) {
       aria-hidden={!isOpen}
       aria-label="Site navigation"
       style={{ visibility: "hidden" }}
-      className={`fixed inset-0 z-40 flex flex-col bg-[#1C1C19] px-[2.5%] pt-[76px] text-[#C4BCB3] ${
+      className={`fixed inset-0 z-[9984] flex flex-col bg-[#1C1C19] px-[2.5%] pt-[76px] text-[#C4BCB3] ${
         isOpen ? "pointer-events-auto" : "pointer-events-none"
       }`}
     >

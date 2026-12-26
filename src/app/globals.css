@@ -85,9 +85,9 @@ body {
   text-transform: uppercase;
 }
 
-/* Vintage newspaper image color-grading treatment */
+/* Subtle studio color polish so crisp web & app template mockups stay vibrant */
 .paper-photo-plate {
-  filter: sepia(0.28) contrast(1.06) brightness(0.95);
+  filter: contrast(1.03) saturate(1.04);
 }
 
 /* Slow continuous rotation for circular postal ink stamp */

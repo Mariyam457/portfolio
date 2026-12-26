@@ -7,6 +7,7 @@ import { Check, Copy, Send } from "lucide-react";
 import { PORTFOLIO_DATA } from "@/data/portfolio";
 import { EditorialArtwork } from "@/components/EditorialArtwork";
 import { Marquee } from "@/components/Marquee";
+import { StackedCards } from "@/components/StackedCards";
 
 gsap.registerPlugin(ScrollTrigger);
 
@@ -18,7 +19,7 @@ export default function AboutPage() {
   const [message, setMessage] = useState("");
   const [submitted, setSubmitted] = useState(false);
 
-  const { profile, experience, education, skills, socials } = PORTFOLIO_DATA;
+  const { profile, experience, education, socials } = PORTFOLIO_DATA;
 
   useEffect(() => {
     const root = rootRef.current;
@@ -29,41 +30,8 @@ export default function AboutPage() {
     if (prefersReducedMotion) return;
 
     const ctx = gsap.context(() => {
-      gsap.fromTo(
-        "[data-about-mask]",
-        { yPercent: 108 },
-        {
-          yPercent: 0,
-          duration: 0.92,
-          stagger: 0.08,
-          ease: "power4.out",
-          clearProps: "transform",
-          delay: 0.12,
-        }
-      );
-
-      gsap.utils.toArray<HTMLElement>("[data-about-plate]").forEach((el) => {
-        const innerImg = el.querySelector("img");
-        gsap.fromTo(
-          el,
-          { clipPath: "inset(100% 0% 0% 0%)" },
-          {
-            clipPath: "inset(0% 0% 0% 0%)",
-            duration: 1.05,
-            delay: 0.18,
-            ease: "power4.out",
-            clearProps: "clipPath",
-          }
-        );
-        if (innerImg) {
-          gsap.fromTo(
-            innerImg,
-            { scale: 1.16 },
-            { scale: 1, duration: 1.2, delay: 0.18, ease: "power3.out" }
-          );
-        }
-      });
-
+      // Hero headline & portrait remain fully printed during PaperUnfold spin;
+      // lower timeline sections reveal smoothly as the user scrolls.
       gsap.utils.toArray<HTMLElement>("[data-about-reveal]").forEach((el) => {
         gsap.fromTo(
           el,
@@ -170,11 +138,11 @@ export default function AboutPage() {
               <EditorialArtwork
                 variant="editorial-portrait"
                 imageSrc={profile.portraitImage}
-                caption={`${profile.fullName} — Studio Plate`}
+                caption={`${profile.fullName} — Portrait`}
               />
             </div>
             <div className="mt-3 flex items-center justify-between border-b border-[rgba(28,28,25,0.42)] pb-2.5 font-editorial text-lg italic">
-              <span>{profile.fullName}</span>
+              <span>{profile.fullName} — Web &amp; Computer Engineer</span>
               <span className="text-[#B43B12]">{profile.location}</span>
             </div>
           </div>
@@ -263,39 +231,24 @@ export default function AboutPage() {
         </div>
       </section>
 
-      {/* Technical Skills Matrix */}
+      {/* Technical Skills — Homepage Fanning Card Deck Reused for Tech Stack */}
       <section className="border-b border-[rgba(28,28,25,0.42)] px-[2.5%] py-12">
         <div className="mx-auto max-w-[1920px]">
-          <span className="font-mono text-[10px] font-bold tracking-[0.16em] text-[#B43B12] uppercase">
-            TOOLKIT // DISCIPLINES
-          </span>
-          <h2 className="mt-1 mb-6 font-canopee-like text-4xl sm:text-5xl">
-            TECHNICAL SKILLS
-          </h2>
-
-          <div className="grid grid-cols-1 divide-y divide-[rgba(28,28,25,0.4)] border-y-2 border-[#1C1C19] lg:grid-cols-3 lg:divide-x lg:divide-y-0">
-            {skills.map((group) => (
-              <div key={group.category} data-about-reveal className="p-6 sm:p-7">
-                <div className="flex items-center justify-between border-b border-dashed border-[#1C1C19]/50 pb-3">
-                  <h3 className="font-canopee-like text-3xl">{group.category}</h3>
-                  <span className="font-mono text-xs font-bold text-[#B43B12]">
-                    {group.code}
-                  </span>
-                </div>
-                <ul className="mt-4 grid grid-cols-1 gap-2 sm:grid-cols-2 lg:grid-cols-1 xl:grid-cols-2">
-                  {group.items.map((skill) => (
-                    <li
-                      key={skill}
-                      className="flex items-center gap-2 font-editorial text-lg font-medium"
-                    >
-                      <span className="h-1 w-1 shrink-0 bg-[#1C1C19]" />
-                      <span>{skill}</span>
-                    </li>
-                  ))}
-                </ul>
-              </div>
-            ))}
+          <div className="mb-2 flex flex-wrap items-end justify-between gap-4">
+            <div>
+              <span className="font-mono text-[10px] font-bold tracking-[0.16em] text-[#B43B12] uppercase">
+                TOOLKIT // DISCIPLINES
+              </span>
+              <h2 className="mt-1 font-canopee-like text-4xl sm:text-5xl">
+                TECHNICAL SKILLS
+              </h2>
+            </div>
+            <span className="font-editorial text-base italic text-[#1C1C19]/75">
+              Hover or tap any card to fan out the engineering stack
+            </span>
           </div>
+
+          <StackedCards mode="tech" />
         </div>
       </section>
 
@@ -316,9 +269,9 @@ export default function AboutPage() {
                 TOGETHER
               </h2>
               <p className="mt-4 font-editorial text-[1.22rem] leading-[1.4] text-[#1C1C19]/88">
-                Available for senior engineering roles, AI product builds, and bespoke
-                interactive web projects. Copy my email directly or write via the
-                dispatch sheet.
+                Available for software engineering roles, systems architecture, and
+                full-stack interactive web builds. Copy my email directly or write via
+                the dispatch sheet.
               </p>
 
               <button

@@ -37,25 +37,8 @@ export default function WorkPage() {
     if (prefersReducedMotion) return;
 
     const ctx = gsap.context(() => {
-      gsap.fromTo(
-        "[data-work-mask]",
-        { yPercent: 110 },
-        { yPercent: 0, duration: 1, stagger: 0.08, ease: "power4.out", delay: 0.1 }
-      );
-
-      gsap.fromTo(
-        "[data-work-row]",
-        { yPercent: 40, opacity: 0 },
-        {
-          yPercent: 0,
-          opacity: 1,
-          duration: 0.8,
-          stagger: 0.06,
-          ease: "power3.out",
-          delay: 0.35,
-        }
-      );
-
+      // Masthead & index rows remain fully printed while PaperUnfold spins in;
+      // below-the-fold project plates reveal smoothly on scroll.
       gsap.utils.toArray<HTMLElement>("[data-plate-reveal]").forEach((el) => {
         const img = el.querySelector("img");
         const tl = gsap.timeline({

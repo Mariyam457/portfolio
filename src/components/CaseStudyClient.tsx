@@ -8,6 +8,7 @@ import { ArrowLeft, ArrowRight } from "lucide-react";
 import type { Project } from "@/data/portfolio";
 import { EditorialArtwork } from "./EditorialArtwork";
 import { Marquee } from "./Marquee";
+import { TechLogo } from "./TechLogo";
 
 gsap.registerPlugin(ScrollTrigger);
 
@@ -44,8 +45,8 @@ export function CaseStudyClient({ project, nextProject }: CaseStudyClientProps) 
     if (prefersReducedMotion) return;
 
     const ctx = gsap.context(() => {
-      // Master Entrance Timeline (Masked headline + staggered metadata + hero curtain unveil)
-      const introTl = gsap.timeline({ delay: 0.12 });
+      // Master Entrance Timeline (timed right as RouteCurtain clears)
+      const introTl = gsap.timeline({ delay: 0.28 });
 
       introTl
         .fromTo(
@@ -267,9 +268,17 @@ export function CaseStudyClient({ project, nextProject }: CaseStudyClientProps) 
             <p className="font-mono text-[10px] tracking-[0.16em] text-[#1C1C19]/65 uppercase">
               STACK
             </p>
-            <p className="mt-1.5 font-editorial text-lg leading-[1.3]">
-              {project.techStack.join(" · ")}
-            </p>
+            <div className="mt-2 flex flex-wrap gap-2">
+              {project.techStack.map((tech) => (
+                <span
+                  key={tech}
+                  className="inline-flex items-center gap-1.5 border border-[#1C1C19]/30 bg-[#CBC3B9]/70 px-2 py-0.5 font-mono text-[11px] font-bold tracking-[0.04em] text-[#1C1C19]"
+                >
+                  <TechLogo name={tech} size={14} className="shrink-0" />
+                  <span>{tech}</span>
+                </span>
+              ))}
+            </div>
           </div>
         </div>
       </section>
@@ -339,16 +348,14 @@ export function CaseStudyClient({ project, nextProject }: CaseStudyClientProps) 
               data-velocity-skew
               className="aspect-[16/10] w-full overflow-hidden border border-[#1C1C19] bg-[#B8AEA1]"
             >
-              <div className="h-full w-full scale-[1.25] [&_img]:object-[30%_60%]">
-                <EditorialArtwork
-                  variant={project.artworkVariant}
-                  imageSrc={project.imagePath}
-                  caption={`${project.title} — detail`}
-                />
-              </div>
+              <EditorialArtwork
+                variant={project.artworkVariant}
+                imageSrc={project.detailImagePath ?? project.imagePath}
+                caption={`${project.title} — engineering specimen`}
+              />
             </div>
             <p className="mt-2.5 font-editorial text-sm italic text-[#1C1C19]/70">
-              Detail — {project.artworkCaption}
+              Engineering Specimen — {project.artworkCaption}
             </p>
           </div>
 
@@ -375,35 +382,47 @@ export function CaseStudyClient({ project, nextProject }: CaseStudyClientProps) 
               </ul>
             </div>
 
-            <a
-              href={project.liveUrl}
-              target="_blank"
-              rel="noreferrer"
-              data-cursor="OPEN"
-              className="group relative flex h-[150px] w-full items-center justify-center overflow-hidden rounded-[50%] border border-[#1C1C19] bg-[#CBC3B9]/80"
-            >
-              <span className="inline-flex items-center gap-2 font-serif text-[clamp(2rem,3vw,3rem)] leading-none transition-transform duration-500 ease-[cubic-bezier(0.785,0.135,0.15,0.86)] group-hover:translate-x-[185%]">
-                Visit website
-              </span>
-
-              <span
-                aria-hidden="true"
-                className="pointer-events-none absolute inset-0 flex -translate-x-[120%] items-center justify-center transition-transform duration-500 ease-[cubic-bezier(0.785,0.135,0.15,0.86)] group-hover:translate-x-0"
+            <div className="space-y-4">
+              <a
+                href={project.liveUrl}
+                target="_blank"
+                rel="noreferrer"
+                data-cursor="OPEN"
+                className="group relative flex h-[150px] w-full items-center justify-center overflow-hidden rounded-[50%] border border-[#1C1C19] bg-[#CBC3B9]/80"
               >
-                <svg
-                  viewBox="0 0 220 48"
-                  className="w-[56%] text-[#1C1C19]"
-                  fill="none"
-                  stroke="currentColor"
-                  strokeWidth="2.4"
-                  strokeLinecap="round"
-                  strokeLinejoin="round"
+                <span className="inline-flex items-center gap-2 font-serif text-[clamp(2rem,3vw,3rem)] leading-none transition-transform duration-500 ease-[cubic-bezier(0.785,0.135,0.15,0.86)] group-hover:translate-x-[185%]">
+                  Visit project
+                </span>
+
+                <span
+                  aria-hidden="true"
+                  className="pointer-events-none absolute inset-0 flex -translate-x-[120%] items-center justify-center transition-transform duration-500 ease-[cubic-bezier(0.785,0.135,0.15,0.86)] group-hover:translate-x-0"
                 >
-                  <line x1="6" y1="24" x2="210" y2="24" />
-                  <polyline points="184 6 210 24 184 42" />
-                </svg>
-              </span>
-            </a>
+                  <svg
+                    viewBox="0 0 220 48"
+                    className="w-[56%] text-[#1C1C19]"
+                    fill="none"
+                    stroke="currentColor"
+                    strokeWidth="2.4"
+                    strokeLinecap="round"
+                    strokeLinejoin="round"
+                  >
+                    <line x1="6" y1="24" x2="210" y2="24" />
+                    <polyline points="184 6 210 24 184 42" />
+                  </svg>
+                </span>
+              </a>
+
+              <a
+                href={project.githubUrl}
+                target="_blank"
+                rel="noreferrer"
+                data-cursor="CODE"
+                className="flex w-full items-center justify-center border border-[#1C1C19] py-2.5 font-mono text-[11px] font-bold tracking-[0.14em] text-[#1C1C19] uppercase transition-colors hover:bg-[#1C1C19] hover:text-[#C4BCB3]"
+              >
+                VIEW SOURCE ON GITHUB ↗
+              </a>
+            </div>
           </div>
         </div>
       </section>
