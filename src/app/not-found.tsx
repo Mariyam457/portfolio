@@ -10,7 +10,7 @@ export default function NotFound() {
       <h1 className="mt-5 font-canopee-like text-[clamp(4rem,12vw,10rem)] leading-[0.84]">
         PAGE NOT PRINTED
       </h1>
-      <p className="mt-4 max-w-md font-editorial text-2xl leading-[1.35] text-[#1C1C19]/80">
+      <p className="mt-4 max-w-md font-editorial text-2xl leading-[1.35] text-[#262520]">
         This dispatch edition does not exist or has moved elsewhere in the broadsheet.
       </p>
       <Link

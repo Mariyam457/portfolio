@@ -164,7 +164,7 @@ export function StackedCards({ mode = "endorsements" }: StackedCardsProps) {
                   <div className="flex h-full min-h-[300px] flex-col justify-between rounded-[6px] border-2 border-dashed border-[#1C1C19]/60 p-6 sm:p-7 lg:min-h-[340px]">
                     <div>
                       <div className="flex items-center justify-between gap-2 border-b border-dashed border-[#1C1C19]/40 pb-2.5">
-                        <span className="font-mono text-[10px] font-bold tracking-[0.14em] text-[#B43B12] uppercase">
+                        <span className="font-mono text-[10px] font-bold tracking-[0.14em] text-[#9E310D] uppercase">
                           {card.code}
                         </span>
                         <span className="bg-[#1C1C19] px-1.5 py-0.5 font-mono text-[9px] font-bold tracking-[0.08em] text-[#C4BCB3] uppercase">
@@ -176,7 +176,7 @@ export function StackedCards({ mode = "endorsements" }: StackedCardsProps) {
                         {card.title}
                       </h3>
 
-                      <p className="mt-3 font-editorial text-[1.12rem] leading-[1.35] text-[#1C1C19]/85">
+                      <p className="mt-3 font-editorial text-[1.12rem] leading-[1.35] text-[#262520]">
                         {card.summary}
                       </p>
                     </div>
@@ -227,7 +227,7 @@ export function StackedCards({ mode = "endorsements" }: StackedCardsProps) {
                       <p className="font-canopee-like text-[1.3rem] text-[#1C1C19]">
                         {card.author}
                       </p>
-                      <p className="mt-0.5 font-editorial text-[15px] text-[#1C1C19]/80">
+                      <p className="mt-0.5 font-editorial text-[15px] text-[#262520]">
                         {card.role},{" "}
                         <span className="font-semibold">{card.company}</span>
                       </p>

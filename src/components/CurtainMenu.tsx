@@ -18,6 +18,7 @@ const NAV_ITEMS = [
   { label: "INDEX", href: "/" },
   { label: "WORK", href: "/work" },
   { label: "ABOUT", href: "/about" },
+  { label: "CONTACT", href: "/contact" },
 ];
 
 interface CurtainMenuProps {
@@ -218,7 +219,7 @@ export function CurtainMenu({ isOpen, onClose }: CurtainMenuProps) {
                     }`}
                   >
                     <span
-                      className={`relative font-canopee-like text-[clamp(4.6rem,13vw,12rem)] leading-[0.9] transition-colors duration-300 ${
+                      className={`relative font-canopee-like text-[clamp(3.6rem,10.5vw,9.2rem)] leading-[0.9] transition-colors duration-300 ${
                         isHovered ? "text-[#B43B12]" : "text-[#C4BCB3]"
                       }`}
                     >
@@ -242,17 +243,17 @@ export function CurtainMenu({ isOpen, onClose }: CurtainMenuProps) {
       <div className="mx-auto flex w-full max-w-[1920px] flex-col gap-3 border-t border-[#C4BCB3]/15 py-6 sm:flex-row sm:items-center sm:justify-between">
         <div
           data-curtain-meta
-          className="flex items-center gap-3 font-editorial text-lg text-[#C4BCB3]/80"
+          className="flex items-center gap-3 font-editorial text-lg text-[#C4BCB3]"
         >
           <span>{PORTFOLIO_DATA.profile.location}</span>
-          <span className="opacity-40">—</span>
+          <span className="text-[#C4BCB3]/70">—</span>
           <span className="tabular-nums">{localTime}</span>
         </div>
 
         <a
           data-curtain-meta
           href={`mailto:${PORTFOLIO_DATA.profile.email}`}
-          className="font-editorial text-lg text-[#C4BCB3]/80 underline decoration-[#C4BCB3]/30 underline-offset-4 transition-colors hover:text-[#C4BCB3]"
+          className="font-editorial text-lg text-[#C4BCB3] underline decoration-[#C4BCB3]/55 underline-offset-4 transition-colors hover:text-[#E5DED4]"
         >
           {PORTFOLIO_DATA.profile.email}
         </a>
@@ -261,7 +262,7 @@ export function CurtainMenu({ isOpen, onClose }: CurtainMenuProps) {
           {PORTFOLIO_DATA.socials.map((social, idx) => (
             <span key={social.label} className="inline-flex items-center gap-2.5">
               {idx > 0 && (
-                <span aria-hidden="true" className="text-[10px] opacity-40">
+                <span aria-hidden="true" className="text-[10px] text-[#C4BCB3]/70">
                   •
                 </span>
               )}
@@ -269,7 +270,7 @@ export function CurtainMenu({ isOpen, onClose }: CurtainMenuProps) {
                 href={social.href}
                 target="_blank"
                 rel="noreferrer"
-                className="font-canopee-like text-[1.05rem] text-[#C4BCB3]/80 transition-colors hover:text-[#C4BCB3]"
+                className="font-canopee-like text-[1.05rem] text-[#C4BCB3] transition-colors hover:text-[#E5DED4]"
               >
                 {social.label}
               </a>

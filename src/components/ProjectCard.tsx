@@ -86,7 +86,7 @@ export function ProjectCard({
         </div>
 
         {/* Plate caption tag */}
-        <p className="mt-2.5 truncate font-mono text-[10px] tracking-[0.12em] text-[#1C1C19]/65 uppercase">
+        <p className="mt-2.5 truncate font-mono text-[10px] font-medium tracking-[0.12em] text-[#2E2C27] uppercase">
           {project.artworkCaption}
         </p>
 
@@ -107,7 +107,7 @@ export function ProjectCard({
         </div>
 
         {/* Compact 2-3 line editorial serif summary */}
-        <p className="mt-1.5 line-clamp-3 font-editorial text-[1.06rem] leading-[1.28] text-[#1C1C19]/85 sm:text-[1.14rem]">
+        <p className="mt-1.5 line-clamp-3 font-editorial text-[1.06rem] leading-[1.28] text-[#262520] sm:text-[1.14rem]">
           {project.summary}
         </p>
       </article>

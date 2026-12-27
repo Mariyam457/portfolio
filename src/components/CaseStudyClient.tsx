@@ -207,7 +207,7 @@ export function CaseStudyClient({ project, nextProject }: CaseStudyClientProps) 
                   NEW
                 </span>
               )}
-              <span className="font-editorial text-lg italic text-[#1C1C19]/80">
+              <span className="font-editorial text-lg italic text-[#262520]">
                 Client: {project.client}
               </span>
             </div>
@@ -225,7 +225,7 @@ export function CaseStudyClient({ project, nextProject }: CaseStudyClientProps) 
           <div className="mt-4 overflow-hidden">
             <p
               data-case-mask
-              className="max-w-3xl font-serif text-[clamp(1.6rem,2.5vw,2.4rem)] leading-[1.18] italic text-[#1C1C19]/85 will-change-transform"
+              className="max-w-3xl font-serif text-[clamp(1.6rem,2.5vw,2.4rem)] leading-[1.18] italic text-[#262520] will-change-transform"
             >
               {project.summary}
             </p>
@@ -237,13 +237,13 @@ export function CaseStudyClient({ project, nextProject }: CaseStudyClientProps) 
       <section className="border-b border-[rgba(28,28,25,0.42)] px-[2.5%]">
         <div className="mx-auto grid max-w-[1920px] grid-cols-1 divide-y divide-[rgba(28,28,25,0.38)] sm:grid-cols-2 sm:divide-x sm:divide-y-0 lg:grid-cols-4">
           <div data-case-meta className="py-5 sm:pr-6">
-            <p className="font-mono text-[10px] tracking-[0.16em] text-[#1C1C19]/65 uppercase">
+            <p className="font-mono text-[10px] font-semibold tracking-[0.16em] text-[#2E2C27] uppercase">
               YEAR
             </p>
             <p className="mt-1 font-canopee-like text-3xl">{project.year}</p>
           </div>
           <div data-case-meta className="py-5 sm:px-6">
-            <p className="font-mono text-[10px] tracking-[0.16em] text-[#1C1C19]/65 uppercase">
+            <p className="font-mono text-[10px] font-semibold tracking-[0.16em] text-[#2E2C27] uppercase">
               ROLE
             </p>
             <p className="mt-1 font-canopee-like text-2xl sm:text-3xl">
@@ -254,10 +254,10 @@ export function CaseStudyClient({ project, nextProject }: CaseStudyClientProps) 
             data-case-meta
             className="border-t border-[rgba(28,28,25,0.38)] py-5 sm:pr-6 lg:border-t-0 lg:px-6"
           >
-            <p className="font-mono text-[10px] tracking-[0.16em] text-[#1C1C19]/65 uppercase">
+            <p className="font-mono text-[10px] font-semibold tracking-[0.16em] text-[#2E2C27] uppercase">
               CATEGORY
             </p>
-            <p className="mt-1 font-canopee-like text-3xl text-[#B43B12]">
+            <p className="mt-1 font-canopee-like text-3xl text-[#9E310D]">
               {project.category}
             </p>
           </div>
@@ -265,7 +265,7 @@ export function CaseStudyClient({ project, nextProject }: CaseStudyClientProps) 
             data-case-meta
             className="border-t border-[rgba(28,28,25,0.38)] py-5 sm:px-6 lg:border-t-0 lg:pr-0"
           >
-            <p className="font-mono text-[10px] tracking-[0.16em] text-[#1C1C19]/65 uppercase">
+            <p className="font-mono text-[10px] font-semibold tracking-[0.16em] text-[#2E2C27] uppercase">
               STACK
             </p>
             <div className="mt-2 flex flex-wrap gap-2">
@@ -301,7 +301,7 @@ export function CaseStudyClient({ project, nextProject }: CaseStudyClientProps) 
               </div>
             </div>
           </div>
-          <div className="mt-2.5 flex flex-wrap items-center justify-between gap-2 font-editorial text-sm italic text-[#1C1C19]/70">
+          <div className="mt-2.5 flex flex-wrap items-center justify-between gap-2 font-editorial text-sm italic text-[#2E2C27]">
             <span>{project.artworkCaption}</span>
             <span>Archival Plate — Full Resolution</span>
           </div>
@@ -315,7 +315,7 @@ export function CaseStudyClient({ project, nextProject }: CaseStudyClientProps) 
             data-case-reveal
             className="lg:col-span-6 lg:border-r lg:border-[rgba(28,28,25,0.42)] lg:pr-10"
           >
-            <span className="font-mono text-[10px] font-bold tracking-[0.16em] text-[#B43B12] uppercase">
+            <span className="font-mono text-[10px] font-bold tracking-[0.16em] text-[#9E310D] uppercase">
               I. OVERVIEW & CHALLENGE
             </span>
             <h2 className="mt-1 mb-5 font-canopee-like text-4xl sm:text-5xl">
@@ -325,7 +325,7 @@ export function CaseStudyClient({ project, nextProject }: CaseStudyClientProps) 
           </div>
 
           <div data-case-reveal className="lg:col-span-6 lg:pl-2">
-            <span className="font-mono text-[10px] font-bold tracking-[0.16em] text-[#B43B12] uppercase">
+            <span className="font-mono text-[10px] font-bold tracking-[0.16em] text-[#9E310D] uppercase">
               II. ARCHITECTURE & CRAFT
             </span>
             <h2 className="mt-1 mb-5 font-canopee-like text-4xl sm:text-5xl">
@@ -354,7 +354,7 @@ export function CaseStudyClient({ project, nextProject }: CaseStudyClientProps) 
                 caption={`${project.title} — engineering specimen`}
               />
             </div>
-            <p className="mt-2.5 font-editorial text-sm italic text-[#1C1C19]/70">
+            <p className="mt-2.5 font-editorial text-sm italic text-[#2E2C27]">
               Engineering Specimen — {project.artworkCaption}
             </p>
           </div>
@@ -371,7 +371,7 @@ export function CaseStudyClient({ project, nextProject }: CaseStudyClientProps) 
                     data-case-metric
                     className="flex items-baseline justify-between gap-4 border-b border-[rgba(28,28,25,0.38)] py-3"
                   >
-                    <span className="font-editorial text-lg italic text-[#1C1C19]/80">
+                    <span className="font-editorial text-lg italic text-[#262520]">
                       {metric.label.charAt(0) + metric.label.slice(1).toLowerCase()}
                     </span>
                     <span className="font-canopee-like text-[clamp(2rem,3vw,3rem)] leading-none">
@@ -435,7 +435,7 @@ export function CaseStudyClient({ project, nextProject }: CaseStudyClientProps) 
       >
         <div className="mx-auto flex max-w-[1920px] flex-col gap-6 sm:flex-row sm:items-center sm:justify-between">
           <div>
-            <span className="font-mono text-xs tracking-[0.18em] text-[#C4BCB3]/75 uppercase">
+            <span className="font-mono text-xs tracking-[0.18em] text-[#C4BCB3] uppercase">
               NEXT PROJECT →
             </span>
             <p className="mt-2 font-canopee-like text-[clamp(3rem,8vw,7.5rem)] leading-[0.84] transition-transform duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:translate-x-2">

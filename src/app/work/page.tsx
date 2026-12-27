@@ -89,7 +89,7 @@ export default function WorkPage() {
             </div>
           </div>
 
-          <p className="mt-4 text-center font-editorial text-[15px] text-[#1C1C19]/80">
+          <p className="mt-4 text-center font-editorial text-[15px] text-[#262520]">
             <strong className="font-bold uppercase tracking-[0.04em]">TIP!</strong>{" "}
             Hover a title to preview, click to read the full story
           </p>
@@ -103,7 +103,7 @@ export default function WorkPage() {
           onMouseMove={handleListMove}
           onMouseLeave={() => setHovered(null)}
         >
-          <div className="hidden grid-cols-12 border-b border-[#1C1C19] pb-2 font-editorial text-[15px] italic text-[#1C1C19]/70 md:grid">
+          <div className="hidden grid-cols-12 border-b border-[#1C1C19] pb-2 font-editorial text-[15px] italic text-[#2E2C27] md:grid">
             <span className="col-span-1">No.</span>
             <span className="col-span-6">Project</span>
             <span className="col-span-3">Client</span>
@@ -127,7 +127,7 @@ export default function WorkPage() {
                         isDimmed ? "opacity-35" : "opacity-100"
                       }`}
                     >
-                      <span className="col-span-2 font-editorial text-lg text-[#1C1C19]/60 md:col-span-1">
+                      <span className="col-span-2 font-editorial text-lg font-medium text-[#2E2C27] md:col-span-1">
                         {(idx + 1).toString().padStart(2, "0")}
                       </span>
                       <span className="col-span-10 flex items-center gap-3 md:col-span-6">

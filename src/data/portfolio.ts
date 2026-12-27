@@ -96,7 +96,7 @@ export const PORTFOLIO_DATA = {
   // 1. PERSONAL IDENTITY & EDITORIAL HEADLINES
   // --------------------------------------------------------------------------
   profile: {
-    fullName: "Mariyam",
+    fullName: "Engr. Mariyam Bushra",
     wordmark: "The Paper Portfolio",
     // 7-letter masthead fills the full-bleed inverted nameplate just like MIRANDA
     mastheadTitle: "MARIYAM",

@@ -1,7 +1,7 @@
 let shouldSkipNextCurtain = false;
 let menuReturnDelayMs = 0;
 
-const MAIN_UNFOLD_ROUTES = new Set(["/", "/work", "/about"]);
+const MAIN_UNFOLD_ROUTES = new Set(["/", "/work", "/about", "/contact"]);
 
 export function isMainUnfoldRoute(pathname: string): boolean {
   const normalized = pathname !== "/" ? pathname.replace(/\/+$/, "") : "/";

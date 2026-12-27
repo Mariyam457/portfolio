@@ -80,7 +80,7 @@ export function Marquee() {
               {PORTFOLIO_DATA.marquee.prefixText}
             </span>
             <Link
-              href="/about#contact"
+              href="/contact"
               data-cursor="OPEN"
               className="inline-flex items-center bg-[#1C1C19] px-4 py-1.5 font-canopee-like text-[clamp(2.2rem,4.4vw,4rem)] leading-[0.88] text-[#C4BCB3] transition-colors duration-200 hover:bg-[#B43B12]"
             >
@@ -98,7 +98,7 @@ export function Marquee() {
               {PORTFOLIO_DATA.marquee.prefixText}
             </span>
             <Link
-              href="/about#contact"
+              href="/contact"
               tabIndex={-1}
               data-cursor="OPEN"
               className="inline-flex items-center bg-[#1C1C19] px-4 py-1.5 font-canopee-like text-[clamp(2.2rem,4.4vw,4rem)] leading-[0.88] text-[#C4BCB3] transition-colors duration-200 hover:bg-[#B43B12]"
